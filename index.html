@@ -700,12 +700,63 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      touch-action: pan-y;
       transition: opacity 0.2s ease, transform 0.22s ease;
+    }
+
+    .reader-sheet.is-dragging {
+      transition: none;
     }
 
     .reader-sheet.swapping {
       opacity: 0;
       transform: translateY(8px) scale(0.99);
+    }
+
+    .reader-sheet.slide-out-left {
+      opacity: 0;
+      transform: translateX(-44px) scale(0.985);
+    }
+
+    .reader-sheet.slide-out-right {
+      opacity: 0;
+      transform: translateX(44px) scale(0.985);
+    }
+
+    .swipe-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+      user-select: none;
+    }
+
+    .swipe-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .swipe-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(110, 101, 201, 0.22);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .swipe-dot.active {
+      width: 18px;
+      background: linear-gradient(90deg, #6E65C9, #8C7EE0);
+    }
+
+    .swipe-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(54, 48, 98, 0.56);
+      letter-spacing: -0.01em;
     }
 
     @media (min-width: 760px) {
@@ -2017,38 +2068,130 @@
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:14px;">
-
-
-          <div class="nav-row">
-            <button type="button" class="pill-nav" id="prevBookBtn" aria-label="이전 책 보기">
-              ← 이전
-            </button>
-            <button type="button" class="pill-nav primary" id="nextBookBtn" aria-label="같은 기분 다른 책 보기">
-              같은 기분 다른 책 →
-            </button>
+        <div class="swipe-footer" aria-label="좌우로 밀어서 다른 책 보기">
+          <div class="swipe-dots" aria-hidden="true">
+            ${moodObj.books.map((_, i) => `<span class="swipe-dot${i === idx ? " active" : ""}"></span>`).join("")}
           </div>
+          <span class="swipe-hint">‹ 좌우로 밀어 책 넘기기 ›</span>
         </div>
       `;
 
       document.getElementById("inlineFavBtn").addEventListener("click", () => toggleFav(book.id));
-      document.getElementById("prevBookBtn").addEventListener("click", () => {
-        swapReader(() => {
-          currentIndex = (currentIndex - 1 + moodObj.books.length) % moodObj.books.length;
-          sessionStorage.setItem("moodlib_idx", String(currentIndex));
-          renderReader();
-          renderTopbar();
-        });
-      });
-      document.getElementById("nextBookBtn").addEventListener("click", () => {
-        swapReader(() => {
-          currentIndex = (currentIndex + 1) % moodObj.books.length;
-          sessionStorage.setItem("moodlib_idx", String(currentIndex));
-          renderReader();
-          renderTopbar();
-        });
-      });
     }
+
+    function stepBook(delta) {
+      const moodObj = MOODS[currentMood];
+      const outClass = delta > 0 ? "slide-out-left" : "slide-out-right";
+      const inShift = delta > 0 ? "translateX(36px) scale(0.985)" : "translateX(-36px) scale(0.985)";
+      readerSheet.classList.remove("is-dragging", "slide-out-left", "slide-out-right");
+      readerSheet.style.transform = "";
+      readerSheet.style.opacity = "";
+      readerSheet.classList.add(outClass);
+      window.setTimeout(() => {
+        currentIndex = (currentIndex + delta + moodObj.books.length) % moodObj.books.length;
+        sessionStorage.setItem("moodlib_idx", String(currentIndex));
+        renderReader();
+        renderTopbar();
+        readerSheet.classList.remove(outClass);
+        readerSheet.style.transition = "none";
+        readerSheet.style.opacity = "0";
+        readerSheet.style.transform = inShift;
+        void readerSheet.offsetWidth;
+        readerSheet.style.transition = "";
+        readerSheet.style.opacity = "";
+        readerSheet.style.transform = "";
+      }, 160);
+    }
+
+    (function bindReaderSwipe() {
+      let startX = 0;
+      let startY = 0;
+      let dx = 0;
+      let tracking = false;
+      let axisLocked = null;
+      let activePointerId = null;
+
+      function begin(x, y, target) {
+        if (target && target.closest("button, a, input, textarea, select")) return false;
+        startX = x;
+        startY = y;
+        dx = 0;
+        tracking = true;
+        axisLocked = null;
+        return true;
+      }
+
+      function move(x, y) {
+        if (!tracking) return;
+        const curDx = x - startX;
+        const curDy = y - startY;
+        if (!axisLocked) {
+          if (Math.abs(curDx) < 8 && Math.abs(curDy) < 8) return;
+          axisLocked = Math.abs(curDx) > Math.abs(curDy) * 1.1 ? "x" : "y";
+        }
+        if (axisLocked !== "x") return;
+        dx = curDx;
+        readerSheet.classList.add("is-dragging");
+        const clamped = Math.max(-90, Math.min(90, dx * 0.65));
+        readerSheet.style.transform = `translateX(${clamped}px)`;
+        readerSheet.style.opacity = String(Math.max(0.55, 1 - Math.abs(clamped) / 220));
+      }
+
+      function end() {
+        if (!tracking) return;
+        tracking = false;
+        const movedX = dx;
+        const wasHorizontal = axisLocked === "x";
+        axisLocked = null;
+        dx = 0;
+        readerSheet.classList.remove("is-dragging");
+        if (wasHorizontal && Math.abs(movedX) >= 46) {
+          stepBook(movedX < 0 ? 1 : -1);
+        } else {
+          readerSheet.style.transform = "";
+          readerSheet.style.opacity = "";
+        }
+      }
+
+      readerSheet.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        begin(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      readerSheet.addEventListener("touchmove", (e) => {
+        if (!tracking || e.touches.length !== 1) return;
+        move(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      readerSheet.addEventListener("touchend", end, { passive: true });
+      readerSheet.addEventListener("touchcancel", end, { passive: true });
+
+      readerSheet.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        if (begin(e.clientX, e.clientY, e.target)) {
+          activePointerId = e.pointerId;
+        }
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== activePointerId) return;
+        move(e.clientX, e.clientY);
+      });
+      window.addEventListener("pointerup", (e) => {
+        if (e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        end();
+      });
+      window.addEventListener("pointercancel", (e) => {
+        if (e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        end();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (currentView !== "reader" && window.innerWidth < 760) return;
+        if (currentView === "shelf") return;
+        if (e.key === "ArrowRight") stepBook(1);
+        else if (e.key === "ArrowLeft") stepBook(-1);
+      });
+    })();
 
     function renderShelf() {
       const items = getAllFavBooks();
