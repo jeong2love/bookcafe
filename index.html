@@ -97,7 +97,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 14px 16px calc(34px + env(safe-area-inset-bottom));
+      padding: 14px 16px calc(84px + env(safe-area-inset-bottom));
       min-width: 0;
     }
 
@@ -1099,6 +1099,80 @@
       color: rgba(31, 36, 66, 0.72);
       line-height: 1.6;
     }
+
+    /* Cafe BGM floating pill */
+    .bgm-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px rgba(74, 68, 130, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      color: #363062;
+      font-family: "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 140ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .bgm-fab:active {
+      transform: scale(0.95);
+    }
+
+    .bgm-fab.is-playing {
+      background: linear-gradient(135deg, rgba(110, 101, 201, 0.94), rgba(140, 126, 224, 0.94));
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(96, 86, 184, 0.34);
+    }
+
+    .bgm-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .bgm-eq {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      width: 14px;
+    }
+
+    .bgm-eq span {
+      display: block;
+      width: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      animation: bgmBounce 0.9s ease-in-out infinite alternate;
+    }
+
+    .bgm-eq span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .bgm-eq span:nth-child(2) { height: 12px; animation-delay: 0.25s; }
+    .bgm-eq span:nth-child(3) { height: 8px; animation-delay: 0.45s; }
+
+    .bgm-fab.is-playing .bgm-note { display: none; }
+    .bgm-fab.is-playing .bgm-eq { display: inline-flex; }
+
+    @keyframes bgmBounce {
+      0% { height: 4px; opacity: 0.7; }
+      100% { height: 13px; opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -1133,6 +1207,19 @@
 
     <p class="footnote">기분별 10권씩 총 50권 · 확인된 출판사·쪽수만 적었어요. 쪽수는 인쇄·전자책 판본에 따라 다를 수 있습니다.</p>
   </div>
+
+  <audio id="cafeBgm" src="cafe-bgm.mp3" loop preload="metadata"></audio>
+  <button type="button" class="bgm-fab" id="bgmToggle" aria-pressed="false" aria-label="카페 배경음악 켜기 또는 끄기">
+    <span class="bgm-icon">
+      <svg class="bgm-note" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span class="bgm-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+    </span>
+    <span id="bgmLabel">카페 음악</span>
+  </button>
 
   <script>
     const MOODS = {
@@ -2038,6 +2125,29 @@
     }
 
     renderAll();
+
+    // Cafe background music toggle
+    const cafeBgm = document.getElementById("cafeBgm");
+    const bgmToggle = document.getElementById("bgmToggle");
+    const bgmLabel = document.getElementById("bgmLabel");
+    if (cafeBgm && bgmToggle && bgmLabel) {
+      cafeBgm.volume = 0.45;
+      const syncBgmUI = (playing) => {
+        bgmToggle.classList.toggle("is-playing", playing);
+        bgmToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+        bgmLabel.textContent = playing ? "음악 끄기" : "카페 음악";
+      };
+      bgmToggle.addEventListener("click", () => {
+        if (cafeBgm.paused) {
+          cafeBgm.play().then(() => syncBgmUI(true)).catch(() => syncBgmUI(false));
+        } else {
+          cafeBgm.pause();
+          syncBgmUI(false);
+        }
+      });
+      cafeBgm.addEventListener("pause", () => syncBgmUI(false));
+      cafeBgm.addEventListener("play", () => syncBgmUI(true));
+    }
   </script>
 </body>
 </html>
