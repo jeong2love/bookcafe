@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>정2 BOoK카페:기분따라책한잔</title>
+  <meta name="description" content="오늘 기분에 어울리는 책 한 권과 한 줄 — 기분별 10권씩 총 50권을 실제 책 문장과 출처와 함께 처방해 드려요." />
+  <meta name="theme-color" content="#9EB0DC" />
+
+  <!-- 공유 미리보기 (카카오톡·SNS) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="정2 BOoK카페" />
+  <meta property="og:title" content="정2 BOoK카페:기분따라책한잔" />
+  <meta property="og:description" content="오늘 기분에 어울리는 책 한 권과 한 줄 — 기분별 10권씩 총 50권을 실제 책 문장과 출처와 함께 처방해 드려요." />
+  <meta property="og:url" content="https://jeong2love.github.io/bookcafe/" />
+  <meta property="og:image" content="https://jeong2love.github.io/bookcafe/character.png" />
+  <meta property="og:image:alt" content="연보라 책을 펼친 나무늘보와 병아리 캐릭터" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="정2 BOoK카페:기분따라책한잔" />
+  <meta name="twitter:description" content="오늘 기분에 어울리는 책 한 권과 한 줄 — 기분별 10권씩 총 50권을 실제 책 문장과 출처와 함께 처방해 드려요." />
+  <meta name="twitter:image" content="https://jeong2love.github.io/bookcafe/character.png" />
+
+  <!-- 웹폰트: Pretendard (본문) · Jua (로고 배지) · Hahmlet (제목/문장) · Gaegu (손글씨) · Bodoni Moda (BOoK 로고) · JetBrains Mono (번호) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Hahmlet:wght@100..900&family=Gaegu:wght@300;400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@100..800&display=swap" />
+  <style>
+    /*
+      Dreamy Periwinkle-Lavender Glassmorphism Palette
+      Inspired by 순정님's translucent mist-blue & soft-violet reference:
+      - Backdrop silk waves: periwinkle blue, lavender mist, pearl white
+      - Cards: frosted white glass with crisp white hairline border & ambient blur
+      - Accent: glowing violet-indigo gradient (#8F82F2 -> #6A5AE0)
+      - Ink: crisp deep slate-navy (#1F2442) for easy readability on glass
+    */
+
+    :root {
+      --bg-top: #7E93C8;
+      --bg-mid: #B4BAE4;
+      --bg-lav: #D8D1F2;
+      --bg-ice: #E9EEF9;
+      --glass: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.72);
+      --glass-soft: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.8);
+      --glass-border-sub: rgba(114, 122, 180, 0.22);
+      --accent: #6A5AE0;
+      --accent-light: #9184F4;
+      --accent-grad: linear-gradient(135deg, #9588F5 0%, #6A5AE0 100%);
+      --accent-soft: rgba(106, 90, 224, 0.12);
+      --denim: #4C5899;
+      --denim-soft: rgba(255, 255, 255, 0.65);
+      --ink: #1F2442;
+      --ink-soft: #4F567A;
+      --shadow-card: 0 12px 32px rgba(72, 76, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-frame: 0 26px 64px rgba(64, 70, 128, 0.22);
+      --shadow-glow: 0 8px 22px rgba(106, 90, 224, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: "Pretendard", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background-color: #9EB0DC;
+      background-image:
+        radial-gradient(ellipse 85% 55% at 15% 12%, rgba(255, 255, 255, 0.72) 0%, transparent 60%),
+        radial-gradient(ellipse 75% 55% at 88% 18%, rgba(196, 178, 245, 0.78) 0%, transparent 62%),
+        radial-gradient(ellipse 80% 60% at 78% 72%, rgba(226, 214, 252, 0.82) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 55% at 18% 82%, rgba(126, 149, 206, 0.75) 0%, transparent 62%),
+        linear-gradient(160deg, #7C92C8 0%, #9FAEDD 34%, #C8C4EE 66%, #DFE5F7 100%);
+      background-attachment: fixed;
+    }
+
+    @media (min-width: 760px) {
+      body {
+        padding: 28px 24px calc(32px + env(safe-area-inset-bottom));
+        align-items: flex-start;
+      }
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px calc(34px + env(safe-area-inset-bottom));
+      min-width: 0;
+    }
+
+    @media (min-width: 760px) {
+      .app-shell {
+        max-width: 980px;
+        min-height: auto;
+        background: rgba(255, 255, 255, 0.24);
+        backdrop-filter: blur(28px) saturate(140%);
+        -webkit-backdrop-filter: blur(28px) saturate(140%);
+        border-radius: 32px;
+        padding: 24px 26px 28px;
+        box-shadow: var(--shadow-frame);
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
+      }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 16px;
+      min-height: 60px;
+      position: relative;
+    }
+
+    .topbar.is-home {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 18px;
+    }
+
+    .icon-btn.is-compact {
+      min-height: 36px;
+      padding: 0 11px;
+      font-size: 12px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.is-compact svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .icon-btn.is-compact .count-dot {
+      min-width: 18px;
+      height: 18px;
+      font-size: 10.5px;
+      padding: 0 5px;
+    }
+
+    .topbar-action-row {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      text-align: center;
+      flex: 1;
+    }
+
+    .brand-group.align-left {
+      text-align: left;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: "Pretendard", sans-serif;
+      font-size: clamp(19px, 4.7vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    /* Creative boutique book-cafe wordmark */
+    .logo-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .logo-lockup.is-compact {
+      align-items: center;
+      gap: 1px;
+    }
+
+    .logo-line-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px 4px;
+      border-radius: 12px 12px 12px 4px;
+      background: linear-gradient(135deg, #8B7FF6 0%, #6356DC 100%);
+      color: #FFFFFF;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      transform: rotate(-4deg) translateY(-1px);
+      box-shadow:
+        0 5px 12px rgba(99, 86, 220, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .logo-book {
+      display: inline-flex;
+      align-items: center;
+      font-family: "Bodoni Moda", "Hahmlet", serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: #252A4A;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .logo-letter-k {
+      font-style: italic;
+      color: #4D4892;
+      margin-left: 1px;
+      transform: translateY(-1px);
+    }
+
+    .logo-glasses {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 1.5px;
+      transform: translateY(1px);
+    }
+
+    .logo-lens {
+      display: inline-block;
+      border-radius: 50%;
+      position: relative;
+      box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.9),
+        0 2px 6px rgba(99, 86, 220, 0.18);
+    }
+
+    .logo-lens.big {
+      width: 20px;
+      height: 20px;
+      border: 3px solid #5953A8;
+      background: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(196,190,248,0.48));
+      transform: rotate(-6deg);
+    }
+
+    .logo-lens.small {
+      width: 16px;
+      height: 16px;
+      border: 2.6px solid #7E74E6;
+      background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(244,208,236,0.5));
+      transform: translateY(-2.5px) rotate(5deg);
+    }
+
+    .logo-lens::after {
+      content: "";
+      position: absolute;
+      top: 2.5px;
+      left: 3px;
+      width: 4.5px;
+      height: 2.8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      transform: rotate(-28deg);
+    }
+
+    .logo-bridge {
+      width: 5px;
+      height: 5px;
+      border-top: 2.6px solid #5953A8;
+      border-radius: 50% 50% 0 0;
+      margin: 0 -0.5px;
+      transform: translateY(-2px);
+    }
+
+    .logo-cafe {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 19px;
+      font-weight: 400;
+      color: #464B76;
+      margin-left: 1px;
+      transform: translateY(1px);
+    }
+
+    .logo-line-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding-left: 0;
+      font-family: "Gaegu", "Jua", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #544D9C;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.78);
+    }
+
+    .logo-spark {
+      color: #7D70EC;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .logo-lockup.is-compact .logo-badge {
+      font-size: 13px;
+      padding: 3px 6px 2px;
+    }
+
+    .logo-lockup.is-compact .logo-book {
+      font-size: 19px;
+    }
+
+    .logo-lockup.is-compact .logo-lens.big {
+      width: 14px;
+      height: 14px;
+      border-width: 2.2px;
+    }
+
+    .logo-lockup.is-compact .logo-lens.small {
+      width: 11px;
+      height: 11px;
+      border-width: 2px;
+    }
+
+    .logo-lockup.is-compact .logo-cafe {
+      font-size: 13px;
+    }
+
+    .logo-lockup.is-compact .logo-line-sub {
+      font-size: 13px;
+      padding-left: 0;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .icon-btn {
+      position: relative;
+      flex-shrink: 0;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      color: var(--ink);
+      font-family: "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(72, 76, 138, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .icon-btn.back-btn {
+      padding: 0 12px 0 9px;
+    }
+
+    .icon-btn.fav-active {
+      background: var(--accent-grad);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .count-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .icon-btn.fav-active .count-dot {
+      background: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    /* Layout */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    @media (min-width: 760px) {
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(310px, 376px) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+    }
+
+    .list-pane, .reader-pane, .shelf-pane {
+      min-width: 0;
+    }
+
+    @media (max-width: 759px) {
+      .app-shell[data-view="list"] .reader-pane,
+      .app-shell[data-view="list"] .shelf-pane {
+        display: none;
+      }
+      .app-shell[data-view="reader"] .list-pane,
+      .app-shell[data-view="reader"] .shelf-pane {
+        display: none;
+      }
+      .app-shell[data-view="shelf"] .list-pane,
+      .app-shell[data-view="shelf"] .reader-pane {
+        display: none;
+      }
+    }
+
+    @media (min-width: 760px) {
+      .app-shell[data-view="shelf"] .reader-pane {
+        display: none;
+      }
+      .app-shell:not([data-view="shelf"]) .shelf-pane {
+        display: none;
+      }
+      .mobile-only {
+        display: none !important;
+      }
+    }
+
+    /* Hero Glass Card featuring the Character */
+    .hero-banner {
+      background:
+        radial-gradient(ellipse 90% 90% at 85% 20%, rgba(196, 178, 250, 0.42) 0%, transparent 65%),
+        var(--glass);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 18px 14px 0 20px;
+      margin-bottom: 14px;
+      min-height: 186px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      align-self: center;
+      padding-bottom: 18px;
+    }
+
+    .hero-kicker {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hero-arch-frame {
+      flex-shrink: 0;
+      width: 128px;
+      height: 168px;
+      border-radius: 64px 64px 0 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(212, 206, 248, 0.5) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-bottom: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-arch-label {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: "Gaegu", "Jua", sans-serif;
+      font-style: normal;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #4E4C8A;
+      opacity: 0.94;
+      pointer-events: none;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.8);
+      z-index: 2;
+    }
+
+    .hero-char {
+      width: 116px;
+      max-width: 92%;
+      height: auto;
+      max-height: 116px;
+      object-fit: contain;
+      display: block;
+      transform: translateY(-2px);
+      filter: drop-shadow(0 6px 14px rgba(72, 76, 138, 0.16));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Mood List Cards — translucent frosted pastel glass */
+    .mood-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .mood-card {
+      width: 100%;
+      min-height: 82px;
+      border-radius: 22px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 8px 22px rgba(72, 76, 138, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mood-card[data-mood="comfort"] { background: rgba(247, 244, 255, 0.62); }
+    .mood-card[data-mood="flutter"] { background: rgba(252, 241, 252, 0.6); }
+    .mood-card[data-mood="worry"]   { background: rgba(235, 243, 255, 0.62); }
+    .mood-card[data-mood="calm"]    { background: rgba(238, 245, 252, 0.6); }
+    .mood-card[data-mood="courage"] { background: rgba(241, 238, 255, 0.64); }
+
+    .mood-card:active {
+      transform: scale(0.98);
+    }
+
+    .mood-card.active {
+      border-color: var(--accent-light);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 0 2.5px rgba(106, 90, 224, 0.24), 0 10px 26px rgba(72, 76, 138, 0.16);
+    }
+
+    .mood-card-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .mood-name {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .mood-short {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .mood-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mood-count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--denim);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(114, 122, 180, 0.2);
+      line-height: 1.2;
+    }
+
+    .mood-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(72, 76, 138, 0.25);
+    }
+
+    .mood-card[data-mood="comfort"] .mood-swatch { background: #A79AF0; }
+    .mood-card[data-mood="flutter"] .mood-swatch { background: #C89CE8; }
+    .mood-card[data-mood="worry"]   .mood-swatch { background: #7EA6E0; }
+    .mood-card[data-mood="calm"]    .mood-swatch { background: #8CB6E3; }
+    .mood-card[data-mood="courage"] .mood-swatch { background: #7364E6; }
+
+    /* Reader Prescription Glass Card */
+    .reader-sheet {
+      background:
+        radial-gradient(ellipse 90% 60% at 92% 96%, rgba(198, 178, 252, 0.34) 0%, transparent 65%),
+        radial-gradient(ellipse 75% 45% at 10% 8%, rgba(255, 255, 255, 0.5) 0%, transparent 60%),
+        var(--glass-strong);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      border: 1.5px solid var(--glass-border);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 24px 22px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: opacity 0.2s ease, transform 0.22s ease;
+    }
+
+    .reader-sheet.swapping {
+      opacity: 0;
+      transform: translateY(8px) scale(0.99);
+    }
+
+    @media (min-width: 760px) {
+      .reader-sheet {
+        padding: 30px 30px 26px;
+        min-height: 600px;
+        justify-content: space-between;
+      }
+    }
+
+    .reader-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reader-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(139, 127, 240, 0.16);
+      border: 1px solid rgba(139, 127, 240, 0.28);
+      color: #4D3FC2;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .idx-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: "JetBrains Mono", monospace;
+      line-height: 1.2;
+    }
+
+    .inline-fav-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-family: "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(72, 76, 138, 0.08);
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .inline-fav-btn:active {
+      transform: scale(0.95);
+    }
+
+    .inline-fav-btn.saved {
+      background: var(--accent-grad);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .book-showcase {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cover-wrap {
+      flex-shrink: 0;
+      width: 96px;
+      border-radius: 10px 14px 14px 10px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        -3px 0 0 rgba(72, 76, 138, 0.1),
+        0 12px 24px rgba(68, 72, 136, 0.2);
+    }
+
+    .cover-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .book-header {
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .shelf-item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .shelf-cover {
+      flex-shrink: 0;
+      width: 50px;
+      border-radius: 6px 8px 8px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 14px rgba(72, 76, 138, 0.18);
+      display: block;
+    }
+
+    .shelf-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .book-title {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(22px, 5.2vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+
+    .book-meta {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .source-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(114, 122, 180, 0.24);
+      color: var(--denim);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .source-pill.unverified {
+      background: rgba(255, 244, 214, 0.8);
+      border-color: rgba(204, 154, 62, 0.34);
+      color: #7A5016;
+    }
+
+    .quote-block {
+      margin: 20px 0 0;
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(72, 76, 138, 0.08);
+    }
+
+    .quote-mark {
+      display: block;
+      font-family: "Hahmlet", serif;
+      font-size: 32px;
+      line-height: 0.85;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+      opacity: 0.78;
+      user-select: none;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-family: "Hahmlet", serif;
+      font-size: clamp(18px, 4.1vw, 21px);
+      font-weight: 500;
+      line-height: 1.88;
+      color: #1F2442;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    /* Navigation Pills */
+    .nav-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill-nav {
+      flex: 1;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-family: "Pretendard", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(72, 76, 138, 0.1);
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pill-nav.primary {
+      background: var(--accent-grad);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .pill-nav:active {
+      transform: scale(0.96);
+    }
+
+    .pill-secondary {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(106, 90, 224, 0.34);
+      background: rgba(255, 255, 255, 0.46);
+      color: var(--denim);
+      font-family: "Pretendard", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+
+    .pill-secondary:active {
+      transform: scale(0.97);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Shelf (Bookmarks) Glass Sheet */
+    .shelf-sheet {
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .shelf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .shelf-title {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 20.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .shelf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shelf-item {
+      width: 100%;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.56);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: 0 6px 16px rgba(72, 76, 138, 0.08);
+      transition: transform 0.14s ease;
+    }
+
+    .shelf-item:nth-child(even) {
+      background: rgba(242, 239, 255, 0.56);
+    }
+
+    .shelf-item:active {
+      transform: scale(0.98);
+    }
+
+    .shelf-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.4;
+    }
+
+    .shelf-item-quote {
+      font-family: "Hahmlet", serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .shelf-item-src {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .shelf-empty {
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    .app-shell[data-view="list"] .footnote {
+      display: none;
+    }
+
+    .app-shell[data-view="shelf"] .footnote {
+      display: none;
+    }
+
+    .footnote {
+      margin: 18px 6px 0;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(31, 36, 66, 0.72);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-view="list">
+    <header class="topbar" id="topbar"></header>
+
+    <div class="workspace">
+      <section class="list-pane" aria-label="오늘의 기분 목록">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <div class="hero-kicker">오늘 마음에<br/>어울리는 책 한 줄</div>
+            <p class="hero-desc">기분마다 10권씩 골라 실제 책 문장과 확인된 페이지 출처를 담았어요.</p>
+            <span class="hero-stat-pill">총 50권 처방</span>
+          </div>
+          <div class="hero-arch-frame" aria-hidden="true">
+            <span class="hero-arch-label">Read slowly</span>
+            <img class="hero-char" src="character.png" alt="연보라 책을 펼친 나무늘보와 병아리 캐릭터" />
+          </div>
+        </div>
+
+        <div class="mood-stack" id="moodStack"></div>
+      </section>
+
+      <section class="reader-pane" aria-live="polite">
+        <article class="reader-sheet" id="readerSheet"></article>
+      </section>
+
+      <section class="shelf-pane" aria-label="내 책갈피">
+        <div class="shelf-sheet" id="shelfSheet"></div>
+      </section>
+    </div>
+
+    <p class="footnote">기분별 10권씩 총 50권 · 확인된 출판사·쪽수만 적었어요. 쪽수는 인쇄·전자책 판본에 따라 다를 수 있습니다.</p>
+  </div>
+
+  <script>
+    const MOODS = {
+      comfort: {
+        label: "위로",
+        short: "지친 마음 안아 주기",
+        desc: "오늘 하루가 유독 무거웠던 마음에게",
+        books: [
+          {
+            id: "comfort-1",
+            title: "죽고 싶지만 떡볶이는 먹고 싶어",
+            cover: "covers/tteokbokki.jpg",
+            author: "백세희",
+            publisher: "흔 (2018)",
+            page: "p.73 (종이책 기준)",
+            verified: true,
+            quote: "누군가의 말보다 자신이 좋고 기쁜 게 더 중요하죠. 사람들에게 보이는 모습보다는 내 욕구를 먼저 충족했으면 좋겠어요.",
+            note: "남의 시선 때문에 지친 날, 내 마음을 먼저 챙겨도 괜찮다고 다독여 줘요."
+          },
+          {
+            id: "comfort-2",
+            title: "달러구트 꿈 백화점",
+            cover: "covers/dallergut.jpg",
+            author: "이미예",
+            publisher: "팩토리나인 (2020)",
+            page: "4장 〈트라우마 환불 요청〉 · 쪽수 미확인",
+            verified: false,
+            quote: "과거의 어렵고 힘든 일 뒤에는, 그걸 이겨냈던 자신의 모습도 함께 존재한다는 사실. 우린 그걸 스스로 상기할 수 있도록 도와야 한단다.",
+            note: "지나온 힘든 시간도 내가 잘 버텨 온 증거라고 조용히 말해 주는 판타지예요."
+          },
+          {
+            id: "comfort-3",
+            title: "아몬드",
+            cover: "covers/almond.jpg",
+            author: "손원평",
+            publisher: "창비",
+            page: "쪽수 미확인 (판본별 상이)",
+            verified: false,
+            quote: "책에는 빈 공간이 많기 때문이다. 단어 사이도 비어 있고 줄과 줄 사이도 비어 있다. 나는 그 안에 들어가 앉거나 걷거나 내 생각을 적을 수도 있다.",
+            note: "말로 다 설명되지 않는 날, 조용히 숨 쉴 틈이 되어 주는 소설이에요."
+          },
+          {
+            id: "comfort-4",
+            title: "불편한 편의점",
+            cover: "covers/convenience_store.jpg",
+            author: "김호연",
+            publisher: "나무옆의자 (2021)",
+            page: "p.140",
+            verified: true,
+            quote: "행복은 뭔가 얻으려고 가는 길 위에 있는 것이 아니라 길 자체가 행복이라고. 그리고 네가 만나는 사람이 모두 힘든 싸움을 하고 있기 때문에 친절해야 한다고.",
+            note: "각자 힘든 싸움을 건너고 있을 우리에게 따뜻한 숨을 건네는 문장이에요."
+          },
+          {
+            id: "comfort-5",
+            title: "메리골드 마음 세탁소",
+            cover: "covers/marigold.jpg",
+            author: "윤정은",
+            publisher: "북로망스",
+            page: "p.79",
+            verified: true,
+            quote: "괜찮아. 마음 아픈 거, 정상이야. 마음이 아프다는 건 진심으로 최선을 다했다는 거야.",
+            note: "마음이 욱신거리는 건 내가 열심히 살아왔기 때문이라는 다정한 위로예요."
+          },
+          {
+            id: "comfort-6",
+            title: "당신이 옳다",
+            cover: "covers/you_are_right.jpg",
+            author: "정혜신",
+            publisher: "해냄",
+            page: "p.53",
+            verified: true,
+            quote: "그런 마음이 들 때는 그럴 만한 이유가 있었을 거라고, 그러니 당신 마음은 옳다고. 다른 말은 모두 그 말 이후에 해야 마땅하다.",
+            note: "평가보다 먼저 내 감정의 편이 되어 주자고 말해 주는 심리 에세이예요."
+          },
+          {
+            id: "comfort-7",
+            title: "자존감 수업",
+            cover: "covers/self_esteem.jpg",
+            author: "윤홍균",
+            publisher: "심플라이프 (2016)",
+            page: "p.42",
+            verified: true,
+            quote: "인생을 조금 편하게 살고 싶다면 평소 자신에게 “괜찮아”라는 말을 자주 해줘야 한다.",
+            note: "남들과 비교하느라 지친 내 자아에게 “수고했어” 한마디를 건네 보세요."
+          },
+          {
+            id: "comfort-8",
+            title: "무례한 사람에게 웃으며 대처하는 법",
+            cover: "covers/smile_rude.jpg",
+            author: "정문정",
+            publisher: "포레스트북스 (2023 개정판)",
+            page: "p.81",
+            verified: true,
+            quote: "내 인생은 롱테이크로 촬영한 무편집본이다. 지루하고 구질구질하게 느껴진다. 반면 다른 사람의 인생은 편집되고 보정된 예고편이다.",
+            note: "남의 반짝이는 장면과 내 평범한 하루를 비교하지 않아도 된다고 일깨워 줘요."
+          },
+          {
+            id: "comfort-9",
+            title: "보통의 존재",
+            cover: "covers/ordinary_existence.jpg",
+            author: "이석원",
+            publisher: "달 (2009)",
+            page: "p.296",
+            verified: true,
+            quote: "진정으로 굳은 결속은 대화가 끊기지 않는 사이가 아니라 침묵이 불편하지 않은 사이를 말한다.",
+            note: "애써 말하지 않아도 편안한 곁이 얼마나 귀한지 담담히 전해요."
+          },
+          {
+            id: "comfort-10",
+            title: "소년이 온다",
+            cover: "covers/human_acts.jpg",
+            author: "한강",
+            publisher: "창비 (2014)",
+            page: "p.213",
+            verified: true,
+            quote: "이제 당신이 나를 이끌고 가기를 바랍니다. 당신이 나를 밝은 쪽으로, 빛이 비치는 쪽으로, 꽃이 핀 쪽으로 끌고 가기를 바랍니다.",
+            note: "어두운 시간을 지나 빛과 꽃이 있는 쪽으로 나아가기를 비는 깊은 문장이에요."
+          }
+        ]
+      },
+      flutter: {
+        label: "설렘",
+        short: "두근거리는 오늘의 시작",
+        desc: "마음속에 작은 반짝임이 번지는 날에게",
+        books: [
+          {
+            id: "flutter-1",
+            title: "어린 왕자",
+            cover: "covers/little_prince.jpg",
+            author: "앙투안 드 생텍쥐페리 · 황현산 옮김",
+            publisher: "열린책들 (2015)",
+            page: "p.87",
+            verified: true,
+            quote: "가령 오후 4시에 네가 온다면 나는 3시부터 행복해지기 시작할 거야.",
+            note: "기다림마저 기분 좋은 설렘이 되는 순간을 떠올리게 해 주는 한 줄이에요."
+          },
+          {
+            id: "flutter-2",
+            title: "꽃을 보듯 너를 본다",
+            cover: "covers/flower_like_you.jpg",
+            author: "나태주",
+            publisher: "지혜",
+            page: "시 〈풀꽃 1〉 · 판본별 쪽수 상이",
+            verified: false,
+            quote: "자세히 보아야 예쁘다\n오래 보아야 사랑스럽다\n너도 그렇다.",
+            note: "가까이 있는 사람과 오늘의 풍경을 다시 보게 만드는 시예요."
+          },
+          {
+            id: "flutter-3",
+            title: "여행의 이유",
+            cover: "covers/reason_travel.jpg",
+            author: "김영하",
+            publisher: "문학동네 (2019)",
+            page: "p.82",
+            verified: true,
+            quote: "여행은 우리를 이미 지나가버린 과거와 아직 오지 않은 미래로부터 끌어내 현재로 데려다놓는다.",
+            note: "낯선 곳의 공기 속에서 오직 지금을 만나는 두근거림을 담았어요."
+          },
+          {
+            id: "flutter-4",
+            title: "어린 왕자",
+            cover: "covers/little_prince.jpg",
+            author: "앙투안 드 생텍쥐페리 · 심영아 옮김",
+            publisher: "펭귄클래식",
+            page: "p.100~101",
+            verified: true,
+            quote: "별들이 아름다운 건, 보이지 않는 꽃 한 송이 때문이야. 사막이 아름다운 건, 어딘가 우물을 숨기고 있기 때문이야.",
+            note: "눈에 보이지 않는 소중함을 품고 하루를 바라보게 만드는 문장이에요."
+          },
+          {
+            id: "flutter-5",
+            title: "우리가 빛의 속도로 갈 수 없다면",
+            cover: "covers/speed_of_light.jpg",
+            author: "김초엽",
+            publisher: "허블",
+            page: "p.82 (〈스펙트럼〉)",
+            verified: true,
+            quote: "처음으로 잘 자라는 인사를 하고 깔개 위에 몸을 뉘었을 때 희진은 문득 울고 싶었다. 고작 그 정도의 말을 건네는 것만으로도 누군가를 더 소중하게 여기게 된다는 사실을 예전에는 몰랐다.",
+            note: "작은 인사 한마디가 누군가를 특별하게 만드는 순간을 그려 냈어요."
+          },
+          {
+            id: "flutter-6",
+            title: "모순",
+            cover: "covers/contradiction.jpg",
+            author: "양귀자",
+            publisher: "쓰다",
+            page: "p.209~210",
+            verified: true,
+            quote: "사랑이란, 발견할 수 있는 모든 거울 앞에서 자신의 얼굴을 들여다보지 않고 무심히 지나칠 수 없게 만드는 무엇이다.",
+            note: "좋아하는 마음이 생기면 거울 앞의 나까지 달라 보이는 감정을 콕 짚었어요."
+          },
+          {
+            id: "flutter-7",
+            title: "어서 오세요, 휴남동 서점입니다",
+            cover: "covers/hyunam_bookshop.jpg",
+            author: "황보름",
+            publisher: "클레이하우스",
+            page: "p.231",
+            verified: true,
+            quote: "이 찻집도 오래도록 기억날 것 같습니다. 그런 느낌이 들어요. 미래의 수많은 순간에 지금 이 날을 기억하게 될 것 같다는 느낌이 들어요.",
+            note: "소중한 오늘이 미래의 좋은 기억이 될 거라는 기분 좋은 예감이에요."
+          },
+          {
+            id: "flutter-8",
+            title: "보통의 존재",
+            cover: "covers/ordinary_existence.jpg",
+            author: "이석원",
+            publisher: "달 (2009)",
+            page: "p.89",
+            verified: true,
+            quote: "누구를 만나러 갈 때 신이 나지? 그 사람이 바로 친구다.",
+            note: "만나러 가는 길부터 마음이 가벼워지는 인연을 떠올리게 해 줘요."
+          },
+          {
+            id: "flutter-9",
+            title: "그리스인 조르바",
+            cover: "covers/zorba.jpg",
+            author: "니코스 카잔차키스 · 김욱동 옮김",
+            publisher: "민음사 (2018)",
+            page: "p.127",
+            verified: true,
+            quote: "그러나 이곳 크레타섬 해변에서 나는 행복을 경험하면서 동시에 행복하다는 사실을 깨닫고 있었다.",
+            note: "지나간 뒤가 아니라 지금 바로 이 순간 행복하다고 느끼는 생생한 기록이에요."
+          },
+          {
+            id: "flutter-10",
+            title: "모모",
+            cover: "covers/momo.jpg",
+            author: "미하엘 엔데 · 한미희 옮김",
+            publisher: "비룡소 (2024 개정판)",
+            page: "본문 (호라 박사) · 쪽수 미확인",
+            verified: false,
+            quote: "빛을 보기 위해 눈이 있고, 소리를 듣기 위해 귀가 있듯이, 시간을 느끼기 위해 가슴을 갖고 있단다. 가슴으로 느끼지 않은 시간은 모두 없어져 버리지.",
+            note: "바쁜 일상 속에서도 가슴으로 느끼는 시간을 아끼고 싶게 만들어요."
+          }
+        ]
+      },
+      worry: {
+        label: "고민",
+        short: "복잡한 생각 정리하기",
+        desc: "머릿속이 복잡하고 결정을 망설이는 날에게",
+        books: [
+          {
+            id: "worry-1",
+            title: "나는 나로 살기로 했다",
+            cover: "covers/live_as_me.jpg",
+            author: "김수현",
+            publisher: "마음의숲 (2016)",
+            page: "p.260~262",
+            verified: true,
+            quote: "인생이 언제나 딱 들어맞을 수도, 효율적일 수도 없다. 그러니 자책하고 후회하기보다는 실수와 오차를 위한 여백과 바보스러움에 대한 예산을 책정하는 편이 낫다.",
+            note: "완벽하게 하지 못한 날의 자책을 내려놓고 숨 돌리게 해 주는 문장이에요."
+          },
+          {
+            id: "worry-2",
+            title: "미움받을 용기",
+            cover: "covers/courage_disliked.jpg",
+            author: "기시미 이치로 · 고가 후미타케",
+            publisher: "인플루엔셜",
+            page: "p.92",
+            verified: true,
+            quote: "우월성 추구도 열등감도 병이 아니라 건강하고 정상적인 노력과 성장을 하기 위한 자극이다.",
+            note: "부족해 보이는 마음이 실은 앞으로 나아가려는 건강한 신호라고 알려 줘요."
+          },
+          {
+            id: "worry-3",
+            title: "기분이 태도가 되지 않게",
+            cover: "covers/mood_attitude.jpg",
+            author: "레몬심리 · 박영란 옮김",
+            publisher: "갤리온 (2020)",
+            page: "p.150",
+            verified: true,
+            quote: "불안함은 대개 너무 많은 생각에서 비롯된다. 벌어지지 않은 미래의 일들을 머릿속으로 그리는 버릇을 버리고 당장 눈앞에 닥친 일을 하자.",
+            note: "생각이 너무 많아 멈춰 버린 날, 지금 당장 할 작은 한 가지로 시선을 돌려줘요."
+          },
+          {
+            id: "worry-4",
+            title: "나미야 잡화점의 기적",
+            cover: "covers/namiya.jpg",
+            author: "히가시노 게이고",
+            publisher: "현대문학 (2012)",
+            page: "p.167",
+            verified: true,
+            quote: "대부분의 경우, 상담자는 이미 답을 알아. 다만 상담을 통해 그 답이 옳다는 것을 확인하고 싶은 거야.",
+            note: "고민 끝에 내 마음속에 이미 작은 답이 자리 잡고 있을지도 몰라요."
+          },
+          {
+            id: "worry-5",
+            title: "모순",
+            cover: "covers/contradiction.jpg",
+            author: "양귀자",
+            publisher: "쓰다",
+            page: "p.303",
+            verified: true,
+            quote: "인간이란 누구나 각자 해석한 만큼의 생을 살아낸다. 행복의 이면에 불행이 있고, 불행의 이면에 행복이 있다.",
+            note: "어떤 선택이든 양면이 있으니 나만의 해석으로 살아가면 된다는 통찰이에요."
+          },
+          {
+            id: "worry-6",
+            title: "어서 오세요, 휴남동 서점입니다",
+            cover: "covers/hyunam_bookshop.jpg",
+            author: "황보름",
+            publisher: "클레이하우스",
+            page: "p.32",
+            verified: true,
+            quote: "그러다 지금껏 품어왔던 정답이 실은 오답이었다는 것을 깨닫는 순간이 온다. 그러면 다시 또다른 정답을 안고 살아가는 것이 평범한 우리의 인생.",
+            note: "지금의 답이 바뀌어도 괜찮다고, 인생의 정답은 계속 달라진다고 말해요."
+          },
+          {
+            id: "worry-7",
+            title: "불편한 편의점",
+            cover: "covers/convenience_store.jpg",
+            author: "김호연",
+            publisher: "나무옆의자 (2021)",
+            page: "p.247",
+            verified: true,
+            quote: "인생은 원래 문제 해결의 연속이니까요. 그리고 어차피 풀어야 할 문제라면, 그나마 괜찮은 문제를 고르려고 노력할 따름이고요.",
+            note: "문제 없는 삶을 바라기보다 기꺼이 풀고 싶은 문제를 고르자는 현실적인 응원이에요."
+          },
+          {
+            id: "worry-8",
+            title: "호밀밭의 파수꾼",
+            cover: "covers/catcher_rye.jpg",
+            author: "J. D. 샐린저 · 정영목 옮김",
+            publisher: "민음사 (2023)",
+            page: "p.260",
+            verified: true,
+            quote: "그러니까 꼬마들이 어디로 가는지 보지도 않고 마구 달리면 내가 어딘가에서 나가 꼬마를 붙잡는 거야. 그게 내가 온종일 하는 일이야.",
+            note: "세상 속에서 무엇을 지키며 살고 싶은지 조용히 묻게 하는 고전이에요."
+          },
+          {
+            id: "worry-9",
+            title: "데일 카네기 인간관계론",
+            cover: "covers/carnegie.jpg",
+            author: "데일 카네기",
+            publisher: "현대지성 (번역본)",
+            page: "p.60",
+            verified: true,
+            quote: "상대방의 관점에서 상황을 파악하고, 상대방의 관점에서 사물을 볼 수 있는 능력이 성공의 비결이다.",
+            note: "관계 고민이 꼬였을 때 한 걸음 물러나 상대의 시선을 떠올리게 해요."
+          },
+          {
+            id: "worry-10",
+            title: "당신이 옳다",
+            cover: "covers/you_are_right.jpg",
+            author: "정혜신",
+            publisher: "해냄",
+            page: "p.220",
+            verified: true,
+            quote: "불안을 느낀다면 ‘이러면 안 되는데’ 할 게 아니다. ‘내가 지금 불안하구나, 왜 그런 걸까?’ 곰곰이 나와 내 상황을 짚어봐야 한다.",
+            note: "불안을 억지로 끄려 하기보다 나에게 보내는 신호로 차분히 읽어 보라는 조언이에요."
+          }
+        ]
+      },
+      calm: {
+        label: "차분함",
+        short: "잔잔하게 숨 고르는 밤",
+        desc: "잔잔한 평온을 오래 붙잡고 싶은 날에게",
+        books: [
+          {
+            id: "calm-1",
+            title: "어른의 행복은 조용하다",
+            cover: "covers/adult_happiness.jpg",
+            author: "태수",
+            publisher: "페이지2북스 (2024)",
+            page: "p.228~229",
+            verified: true,
+            quote: "조용함은 웃을 일이 없는 상태가 아니라 울 일이 없는 상태니까. 기쁜 일이 없는 하루가 아니라 나쁜 일이 없는 하루니까.",
+            note: "아무 탈 없는 평범한 하루가 실은 가장 든든한 여백임을 일깨워 줘요."
+          },
+          {
+            id: "calm-2",
+            title: "언어의 온도",
+            cover: "covers/temp_language.jpg",
+            author: "이기주",
+            publisher: "말글터 (2016)",
+            page: "p.248",
+            verified: true,
+            quote: "종종 공백이란 게 필요하다. 정말 이건 아닌 것 같다는 생각이 들 때, 우린 마침표 대신 쉼표를 찍어야 한다.",
+            note: "잠깐 멈춰 서서 숨을 고르는 시간이 나를 지킨다고 말해 주는 에세이예요."
+          },
+          {
+            id: "calm-3",
+            title: "멈추면, 비로소 보이는 것들",
+            cover: "covers/slow_down.jpg",
+            author: "혜민",
+            publisher: "수오서재",
+            page: "p.127~129",
+            verified: true,
+            quote: "내가 상상하는 것만큼 세상 사람들은 나에 대해 그렇게 관심이 없다는 사실입니다. 우리 인생, 너무 어렵게 살지 맙시다.",
+            note: "괜히 긴장하던 어깨를 스르르 내려놓게 해 주는 따뜻한 문장이에요."
+          },
+          {
+            id: "calm-4",
+            title: "메리골드 마음 세탁소",
+            cover: "covers/marigold.jpg",
+            author: "윤정은",
+            publisher: "북로망스",
+            page: "p.69~70",
+            verified: true,
+            quote: "미리 걱정하지 마. 그냥 오늘을 살면 돼. 오늘 하루 잘 살고, 또 오늘을 살고, 내일이 오면 또 오늘을 사는 거야.",
+            note: "먼 미래 대신 오늘 하루만 편안히 건너 보자는 다정한 이야기예요."
+          },
+          {
+            id: "calm-5",
+            title: "언어의 온도",
+            cover: "covers/temp_language.jpg",
+            author: "이기주",
+            publisher: "말글터 (2016)",
+            page: "p.205",
+            verified: true,
+            quote: "우린 무언가를 정면으로 마주할 때 오히려 그 가치를 알아채지 못하곤 한다. 때로는 조금 떨어져서 바라봐야 하는지도 모른다. 소중한 것일수록.",
+            note: "한 발짝 뒤로 물러나 바라볼 때 마음이 고요히 정리돼요."
+          },
+          {
+            id: "calm-6",
+            title: "어서 오세요, 휴남동 서점입니다",
+            cover: "covers/hyunam_bookshop.jpg",
+            author: "황보름",
+            publisher: "클레이하우스",
+            page: "p.279",
+            verified: true,
+            quote: "바로 그게 수행의 기본 자세거든요. 지금 이 순간에 완전히 존재하기.",
+            note: "차 한 잔을 내리는 시간처럼 지금에 온전히 머무는 법을 들려줘요."
+          },
+          {
+            id: "calm-7",
+            title: "기분이 태도가 되지 않게",
+            cover: "covers/mood_attitude.jpg",
+            author: "레몬심리 · 박영란 옮김",
+            publisher: "갤리온 (2020)",
+            page: "p.183",
+            verified: true,
+            quote: "내 마음이 지옥일 때는 세상 누구에게라도 악의를 느끼듯이, 내 마음이 편안해지면 남의 마음을 섣부르게 짐작하는 태도는 사라질 것이다.",
+            note: "먼저 내 마음을 편안하게 가꾸는 일이 평온한 하루의 시작이에요."
+          },
+          {
+            id: "calm-8",
+            title: "여행의 이유",
+            cover: "covers/reason_travel.jpg",
+            author: "김영하",
+            publisher: "문학동네 (2019)",
+            page: "p.97",
+            verified: true,
+            quote: "모든 여행은 끝나고 한참의 시간이 지난 후에야 그게 무엇이었는지를 알게 된다.",
+            note: "지금의 시간도 언젠가 잔잔한 의미로 남을 거라고 위로해 줘요."
+          },
+          {
+            id: "calm-9",
+            title: "보통의 존재",
+            cover: "covers/ordinary_existence.jpg",
+            author: "이석원",
+            publisher: "달 (2009)",
+            page: "p.14",
+            verified: true,
+            quote: "누군가와 손을 잡는다는 행위가 여전히 특별할 수 있다는 것. 그 느낌이 이렇게나 따뜻하고 애틋할 수 있다는 것이 나는 눈물겹다.",
+            note: "사소한 온기가 주는 깊은 안도감을 조용히 떠올리게 해요."
+          },
+          {
+            id: "calm-10",
+            title: "어른의 행복은 조용하다",
+            cover: "covers/adult_happiness.jpg",
+            author: "태수",
+            publisher: "페이지2북스 (2024)",
+            page: "p.70",
+            verified: true,
+            quote: "나는 마지막에 웃는 놈이 좋은 인생인 줄 알았다. 근데 자주 웃는 놈이 좋은 인생이었어.",
+            note: "행복을 나중으로 미루지 말고 오늘의 작은 웃음부터 챙겨 보세요."
+          }
+        ]
+      },
+      courage: {
+        label: "용기",
+        short: "작게라도 한 걸음 떼기",
+        desc: "작더라도 오늘의 첫 걸음을 떼고 싶은 날에게",
+        books: [
+          {
+            id: "courage-1",
+            title: "데미안",
+            cover: "covers/demian.jpg",
+            author: "헤르만 헤세 · 안인희 옮김",
+            publisher: "문학동네 (2013)",
+            page: "p.109~110",
+            verified: true,
+            quote: "새는 힘겹게 투쟁하여 알에서 나온다. 알은 세계다. 태어나려는 자는 한 세계를 깨뜨려야 한다.",
+            note: "익숙한 껍질을 깨고 나아가는 순간이 누구에게나 쉽지 않음을 묵직하게 전해 줘요."
+          },
+          {
+            id: "courage-2",
+            title: "연금술사",
+            cover: "covers/alchemist.jpg",
+            author: "파울로 코엘료",
+            publisher: "문학동네",
+            page: "p.230",
+            verified: true,
+            quote: "자아의 신화를 사는 자는 알아야 할 모든 것을 알고 있다네. 꿈을 이루지 못하게 만드는 것은 오직 하나, 실패할지도 모른다는 두려움일세.",
+            note: "망설이는 마음 앞에서 작게라도 시도해 볼 힘을 북돋워 주는 문장이에요."
+          },
+          {
+            id: "courage-3",
+            title: "노인과 바다",
+            cover: "covers/old_man_sea.jpg",
+            author: "어니스트 헤밍웨이",
+            publisher: "번역본 (블로그 발췌)",
+            page: "p.108",
+            verified: true,
+            quote: "하지만 인간은 패배하도록 만들어지지 않았어. 사람은 파멸당할 수는 있을지언정 패배하진 않아.",
+            note: "끝까지 포기하지 않는 단단한 마음을 일깨워 주는 고전이에요."
+          },
+          {
+            id: "courage-4",
+            title: "아주 작은 습관의 힘",
+            cover: "covers/atomic_habits.jpg",
+            author: "제임스 클리어",
+            publisher: "비즈니스북스",
+            page: "p.34",
+            verified: true,
+            quote: "1년 동안 매일 1퍼센트씩 성장한다면 나중에는 처음 그 일을 했을 때보다 37배 더 나아져 있을 것이다.",
+            note: "거창한 시작이 아니어도, 오늘 1%의 작은 습관이 큰 변화를 만들어요."
+          },
+          {
+            id: "courage-5",
+            title: "그릿",
+            cover: "covers/grit.jpg",
+            author: "앤절라 더크워스",
+            publisher: "비즈니스북스",
+            page: "p.29",
+            verified: true,
+            quote: "성공한 사람들이 가진 특별한 점은 열정과 결합된 끈기였다. 한 마디로 그들에게는 Grit이 있었다.",
+            note: "재능보다 더 든든한 힘은 내가 해 나가려는 끈기라고 힘껏 응원해요."
+          },
+          {
+            id: "courage-6",
+            title: "나는 나로 살기로 했다",
+            cover: "covers/live_as_me.jpg",
+            author: "김수현",
+            publisher: "마음의숲 (2016)",
+            page: "p.130",
+            verified: true,
+            quote: "삶의 안정감은 불확실을 완벽하게 제거해서 얻어지는 게 아니라 불확실과 맞서며 얻어진다.",
+            note: "확신이 다 생기지 않았어도 한 걸음 내디뎌 볼 용기를 건네요."
+          },
+          {
+            id: "courage-7",
+            title: "미움받을 용기",
+            cover: "covers/courage_disliked.jpg",
+            author: "기시미 이치로 · 고가 후미타케",
+            publisher: "인플루엔셜",
+            page: "p.305",
+            verified: true,
+            quote: "집에서 나온 순간, 그 자체가 이미 ‘여행’이네. 목적지를 향하는 과정을 포함하여 모든 순간이 ‘여행’이야.",
+            note: "문을 열고 나선 바로 그 순간부터 이미 새로운 시작이에요."
+          },
+          {
+            id: "courage-8",
+            title: "그리스인 조르바",
+            cover: "covers/zorba.jpg",
+            author: "니코스 카잔차키스 · 이윤기 옮김",
+            publisher: "열린책들",
+            page: "p.246",
+            verified: true,
+            quote: "생명이란 모든 사람에게 오직 일회적인 것, 즐기려면 바로 이 세상에서 즐길 수밖에 없다는 경고였다.",
+            note: "단 한 번뿐인 오늘을 조금 더 과감하게 살아 보고 싶게 만드는 문장이에요."
+          },
+          {
+            id: "courage-9",
+            title: "죽고 싶지만 떡볶이는 먹고 싶어",
+            cover: "covers/tteokbokki.jpg",
+            author: "백세희",
+            publisher: "흔 (2018)",
+            page: "p.157",
+            verified: true,
+            quote: "만약 캄캄한 우물 안에 떨어졌다고 치면, 벽을 짚고 한 바퀴를 돌아야만 그게 우물이라는 걸 알 수 있듯이, 쌓인 실패가 견고한 내 중심을 만들어 줄 수 있을 거라고.",
+            note: "넘어졌던 경험까지도 결국 단단한 내 중심이 되어 준다고 믿게 해요."
+          },
+          {
+            id: "courage-10",
+            title: "연금술사",
+            cover: "covers/alchemist.jpg",
+            author: "파울로 코엘료",
+            publisher: "문학동네",
+            page: "p.116",
+            verified: true,
+            quote: "결정이란 단지 시작일 뿐이라는 점이었다. 어떤 사람이 한 가지 결정을 내리면 그는 세찬 물줄기 속으로 잠겨들어서, 결심한 순간에는 꿈도 꿔보지 못한 곳으로 가게 되는 것이다.",
+            note: "작은 결심이 생각지 못한 멋진 길로 나를 데려다줄지도 몰라요."
+          }
+        ]
+      }
+    };
+
+    const MOOD_KEYS = ["comfort", "flutter", "worry", "calm", "courage"];
+    const FAV_PREFIX = "moodlib_fav_";
+
+    let currentMood = sessionStorage.getItem("moodlib_mood") || "comfort";
+    if (!MOODS[currentMood]) currentMood = "comfort";
+    let currentIndex = Number(sessionStorage.getItem("moodlib_idx") || "0");
+    let currentView = sessionStorage.getItem("moodlib_view") || "list";
+    if (!["list", "reader", "shelf"].includes(currentView)) currentView = "list";
+
+    const appShell = document.getElementById("appShell");
+    const topbar = document.getElementById("topbar");
+    const moodStack = document.getElementById("moodStack");
+    const readerSheet = document.getElementById("readerSheet");
+    const shelfSheet = document.getElementById("shelfSheet");
+
+    function isFav(bookId) {
+      return localStorage.getItem(FAV_PREFIX + bookId) === "1";
+    }
+
+    function toggleFav(bookId) {
+      if (isFav(bookId)) {
+        localStorage.removeItem(FAV_PREFIX + bookId);
+      } else {
+        localStorage.setItem(FAV_PREFIX + bookId, "1");
+      }
+      renderAll();
+    }
+
+    function getAllFavBooks() {
+      const saved = [];
+      for (const mk of MOOD_KEYS) {
+        const moodObj = MOODS[mk];
+        moodObj.books.forEach((book, idx) => {
+          if (isFav(book.id)) {
+            saved.push({ moodKey: mk, moodLabel: moodObj.label, idx, book });
+          }
+        });
+      }
+      return saved;
+    }
+
+    function bookmarkIcon(filled) {
+      return `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+      `;
+    }
+
+    function setView(nextView) {
+      currentView = nextView;
+      sessionStorage.setItem("moodlib_view", currentView);
+      appShell.setAttribute("data-view", currentView);
+      renderTopbar();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTopbar() {
+      const favCount = getAllFavBooks().length;
+      const books = MOODS[currentMood].books;
+      const currentBook = books[((currentIndex % books.length) + books.length) % books.length];
+      const bookSaved = isFav(currentBook.id);
+
+      topbar.classList.toggle("is-home", currentView === "list");
+
+      if (currentView === "reader") {
+        topbar.innerHTML = `
+          <button type="button" class="icon-btn back-btn mobile-only" id="backToListBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            기분
+          </button>
+          <div class="brand-group">
+            <h1 class="logo-lockup is-compact" aria-label="정2 BOoK카페:기분따라책한잔">
+              <span class="logo-line-main">
+                <span class="logo-badge">정2</span>
+                <span class="logo-book">B<span class="logo-glasses" aria-hidden="true"><span class="logo-lens big"></span><span class="logo-bridge"></span><span class="logo-lens small"></span></span><span class="logo-letter-k">K</span></span>
+                <span class="logo-cafe">카페</span>
+              </span>
+              <span class="logo-line-sub"><span class="logo-spark">✦</span>기분 따라 책 한 잔</span>
+            </h1>
+          </div>
+          <button type="button" class="icon-btn ${bookSaved ? "fav-active" : ""}" id="topFavBtn" aria-label="${bookSaved ? "책갈피 해제" : "책갈피 저장"}">
+            ${bookmarkIcon(bookSaved)}
+            <span>${bookSaved ? "저장됨" : "책갈피"}</span>
+          </button>
+        `;
+        const backBtn = document.getElementById("backToListBtn");
+        if (backBtn) backBtn.addEventListener("click", () => setView("list"));
+        document.getElementById("topFavBtn").addEventListener("click", () => toggleFav(currentBook.id));
+        return;
+      }
+
+      if (currentView === "shelf") {
+        topbar.innerHTML = `
+          <button type="button" class="icon-btn back-btn" id="closeShelfTopBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            목록
+          </button>
+          <div class="brand-group">
+            <h1 class="brand-title">내 책갈피</h1>
+          </div>
+          <span class="count-dot" aria-label="저장된 책갈피 수">${favCount}</span>
+        `;
+        document.getElementById("closeShelfTopBtn").addEventListener("click", () => setView("list"));
+        return;
+      }
+
+      topbar.innerHTML = `
+        <div class="brand-group" style="flex:1; min-width:0; align-items:center;">
+          <h1 class="logo-lockup" aria-label="정2 BOoK카페:기분따라책한잔">
+            <span class="logo-line-main">
+              <span class="logo-badge">정2</span>
+              <span class="logo-book">B<span class="logo-glasses" aria-hidden="true"><span class="logo-lens big"></span><span class="logo-bridge"></span><span class="logo-lens small"></span></span><span class="logo-letter-k">K</span></span>
+              <span class="logo-cafe">카페</span>
+            </span>
+            <span class="logo-line-sub"><span class="logo-spark">✦</span>기분 따라 책 한 잔</span>
+          </h1>
+        </div>
+        <button type="button" class="icon-btn is-compact" id="openShelfBtn" aria-label="내 책갈피 열기">
+          ${bookmarkIcon(favCount > 0)}
+          <span>책갈피</span>
+          <span class="count-dot">${favCount}</span>
+        </button>
+      `;
+      document.getElementById("openShelfBtn").addEventListener("click", () => {
+        renderShelf();
+        setView("shelf");
+      });
+    }
+
+    function renderMoodStack() {
+      moodStack.innerHTML = MOOD_KEYS.map(mk => {
+        const mood = MOODS[mk];
+        const active = mk === currentMood ? "active" : "";
+        return `
+          <button type="button" class="mood-card ${active}" data-mood="${mk}">
+            <div class="mood-card-left">
+              <span class="mood-name">${mood.label}</span>
+              <span class="mood-short">${mood.short}</span>
+            </div>
+            <div class="mood-right">
+              <span class="mood-count-pill">${mood.books.length}권</span>
+              <span class="mood-swatch" aria-hidden="true"></span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      moodStack.querySelectorAll(".mood-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mk = btn.dataset.mood;
+          const isSame = mk === currentMood;
+          const isWide = window.innerWidth >= 760;
+          const nextIdx = (isSame && isWide) ? (currentIndex + 1) % MOODS[mk].books.length : (isSame ? currentIndex : 0);
+          selectMood(mk, nextIdx, !isWide);
+        });
+      });
+    }
+
+    function renderReader() {
+      const moodObj = MOODS[currentMood];
+      const idx = ((currentIndex % moodObj.books.length) + moodObj.books.length) % moodObj.books.length;
+      currentIndex = idx;
+      const book = moodObj.books[idx];
+      const saved = isFav(book.id);
+
+      readerSheet.innerHTML = `
+        <div>
+          <div class="reader-top-row">
+            <div class="reader-badge-group">
+              <span class="rx-pill">${moodObj.label} 처방</span>
+              <span class="idx-pill">${idx + 1} / ${moodObj.books.length}</span>
+            </div>
+            <button type="button" class="inline-fav-btn ${saved ? "saved" : ""}" id="inlineFavBtn" aria-pressed="${saved}">
+              ${bookmarkIcon(saved)}
+              <span>${saved ? "저장됨" : "저장"}</span>
+            </button>
+          </div>
+
+          <div class="book-showcase">
+            <div class="cover-wrap">
+              <img class="cover-img" src="${book.cover}" alt="《${book.title}》 표지" />
+            </div>
+            <div class="book-header">
+              <h2 class="book-title">《${book.title}》</h2>
+              <p class="book-meta">${book.author} 지음 · ${book.publisher}</p>
+              <div class="source-row">
+                <span class="source-pill ${book.verified ? "" : "unverified"}">출처 · ${book.page}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-block">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-text">${book.quote}</p>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+
+
+          <div class="nav-row">
+            <button type="button" class="pill-nav" id="prevBookBtn" aria-label="이전 책 보기">
+              ← 이전
+            </button>
+            <button type="button" class="pill-nav primary" id="nextBookBtn" aria-label="같은 기분 다른 책 보기">
+              같은 기분 다른 책 →
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("inlineFavBtn").addEventListener("click", () => toggleFav(book.id));
+      document.getElementById("prevBookBtn").addEventListener("click", () => {
+        swapReader(() => {
+          currentIndex = (currentIndex - 1 + moodObj.books.length) % moodObj.books.length;
+          sessionStorage.setItem("moodlib_idx", String(currentIndex));
+          renderReader();
+          renderTopbar();
+        });
+      });
+      document.getElementById("nextBookBtn").addEventListener("click", () => {
+        swapReader(() => {
+          currentIndex = (currentIndex + 1) % moodObj.books.length;
+          sessionStorage.setItem("moodlib_idx", String(currentIndex));
+          renderReader();
+          renderTopbar();
+        });
+      });
+    }
+
+    function renderShelf() {
+      const items = getAllFavBooks();
+      if (!items.length) {
+        shelfSheet.innerHTML = `
+          <div class="shelf-head">
+            <h2 class="shelf-title">마음에 담아 둔 책갈피</h2>
+            <button type="button" class="pill-nav" style="flex:0 0 auto; min-height:44px;" id="shelfBackBtn">목록으로</button>
+          </div>
+          <div class="shelf-empty">
+            아직 담아 둔 책갈피가 없어요.<br/>
+            마음에 남는 문장을 열어 <strong>저장</strong> 버튼을 눌러 모아 보세요!
+          </div>
+        `;
+      } else {
+        shelfSheet.innerHTML = `
+          <div class="shelf-head">
+            <h2 class="shelf-title">마음에 담아 둔 책갈피 (${items.length})</h2>
+            <button type="button" class="pill-nav" style="flex:0 0 auto; min-height:44px;" id="shelfBackBtn">목록으로</button>
+          </div>
+          <div class="shelf-list">
+            ${items.map(item => `
+              <button type="button" class="shelf-item" data-jump-mood="${item.moodKey}" data-jump-idx="${item.idx}">
+                <div class="shelf-item-row">
+                  <img class="shelf-cover" src="${item.book.cover}" alt="《${item.book.title}》 표지" />
+                  <div class="shelf-body">
+                    <div class="shelf-item-meta">
+                      <span>${item.moodLabel} · 《${item.book.title}》</span>
+                    </div>
+                    <div class="shelf-item-quote">“${item.book.quote.replace(/\n/g, " ")}”</div>
+                    <div class="shelf-item-src">${item.book.author} · ${item.book.publisher} · ${item.book.page}</div>
+                  </div>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      document.getElementById("shelfBackBtn").addEventListener("click", () => setView("list"));
+      shelfSheet.querySelectorAll(".shelf-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mk = btn.dataset.jumpMood;
+          const idx = Number(btn.dataset.jumpIdx);
+          selectMood(mk, idx, window.innerWidth < 760);
+        });
+      });
+    }
+
+    function swapReader(fn) {
+      readerSheet.classList.add("swapping");
+      window.setTimeout(() => {
+        fn();
+        readerSheet.classList.remove("swapping");
+      }, 140);
+    }
+
+    function selectMood(moodKey, forcedIdx = 0, goReader = false) {
+      currentMood = moodKey;
+      currentIndex = forcedIdx;
+      sessionStorage.setItem("moodlib_mood", currentMood);
+      sessionStorage.setItem("moodlib_idx", String(currentIndex));
+      renderMoodStack();
+      renderReader();
+      if (goReader) {
+        setView("reader");
+      } else {
+        if (currentView === "shelf") setView("list");
+        else renderTopbar();
+      }
+    }
+
+    function renderAll() {
+      appShell.setAttribute("data-view", currentView);
+      renderTopbar();
+      renderMoodStack();
+      renderReader();
+      renderShelf();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
