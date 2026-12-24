@@ -1341,7 +1341,17 @@
       transform: scale(0.95);
     }
 
-    .copy-quote-btn {
+    /* Reader action buttons: copy quote + save postcard image */
+    .reader-action-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-quote-btn,
+    .save-image-btn {
       min-height: 44px;
       padding: 0 15px;
       border-radius: 999px;
@@ -1357,18 +1367,44 @@
       gap: 6px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(72, 76, 138, 0.08);
-      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease, opacity 0.16s ease;
     }
 
-    .copy-quote-btn:active {
+    .copy-quote-btn:active,
+    .save-image-btn:active {
       transform: scale(0.95);
     }
 
-    .copy-quote-btn.is-done {
+    .copy-quote-btn.is-done,
+    .save-image-btn.is-done {
       background: var(--accent-grad);
       border-color: rgba(255, 255, 255, 0.45);
       color: #FFFFFF;
       box-shadow: var(--shadow-glow);
+    }
+
+    .save-image-btn {
+      border-color: rgba(106, 90, 224, 0.34);
+      background: linear-gradient(135deg, rgba(149, 136, 245, 0.2) 0%, rgba(106, 90, 224, 0.16) 100%), rgba(255, 255, 255, 0.76);
+      color: #4F41B8;
+    }
+
+    .save-image-btn svg {
+      flex: 0 0 auto;
+    }
+
+    .save-image-btn.is-busy {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .save-image-btn.is-busy svg {
+      animation: saveImgPulse 0.9s ease-in-out infinite;
+    }
+
+    @keyframes saveImgPulse {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.12); opacity: 1; }
     }
 
     /* Large text mode for easier reading */
@@ -2976,10 +3012,16 @@
               <button type="button" class="font-toggle-btn is-small" data-fontsize="normal" aria-pressed="${currentFontSize === "normal"}" aria-label="보통 글자 크기"><span class="fs-glyph">가</span>보통</button>
               <button type="button" class="font-toggle-btn" data-fontsize="large" aria-pressed="${currentFontSize === "large"}" aria-label="크게 글자 크기"><span class="fs-glyph">가+</span>크게</button>
             </div>
-            <button type="button" class="copy-quote-btn" id="copyQuoteBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              문구 복사
-            </button>
+            <div class="reader-action-row">
+              <button type="button" class="copy-quote-btn" id="copyQuoteBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                문구 복사
+              </button>
+              <button type="button" class="save-image-btn" id="saveImageBtn" aria-label="이 책으로 감성 엽서 이미지 저장">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"></rect><circle cx="8.6" cy="10" r="1.5"></circle><path d="M4.2 17.2l4.6-4 3.6 3.1 2.8-2.3 4.6 3.8"></path></svg>
+                <span id="saveImageLabel">이미지 저장</span>
+              </button>
+            </div>
           </div>
 
           <div class="quote-block">
@@ -3007,6 +3049,7 @@
         });
       });
       document.getElementById("copyQuoteBtn").addEventListener("click", () => copyQuote(book));
+      document.getElementById("saveImageBtn").addEventListener("click", () => saveBookPostcard(currentMood, book));
     }
 
     function syncFontToggleUI() {
@@ -3061,6 +3104,669 @@
         navigator.clipboard.writeText(text).then(onDone).catch(fallbackCopy);
       } else {
         fallbackCopy();
+      }
+    }
+
+    // ===== 감성 엽서 카드 (이미지 저장) =====
+    const POSTCARD_W = 1080;
+    const POSTCARD_H = 1350;
+    const POSTCARD_SERIF = '"Hahmlet", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif';
+    const POSTCARD_SANS = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+
+    // 기분별 파스텔 색감 (배경 그라데이션 · 포인트 컬러)
+    const POSTCARD_PALETTES = {
+      comfort: {
+        bgTop: "#FCE9DC", bgMid: "#F8D6C7", bgBottom: "#EFC0B2",
+        glowA: "rgba(255, 249, 242, 0.88)", glowB: "rgba(255, 214, 198, 0.55)",
+        accent: "#C9735F", accentDeep: "#A24E3D", accentSoft: "rgba(201, 115, 95, 0.14)",
+        ring: "rgba(201, 115, 95, 0.20)", dot: "rgba(201, 115, 95, 0.26)",
+        hairline: "rgba(201, 115, 95, 0.28)", divider: "rgba(162, 78, 61, 0.24)",
+        ink: "#4A2C25", inkSoft: "#7C574C", shadow: "rgba(120, 70, 55, 0.18)",
+        coverBgA: "#F6C4B2", coverBgB: "#E59C8A"
+      },
+      flutter: {
+        bgTop: "#FFF4E6", bgMid: "#FFDEE4", bgBottom: "#FFE3CB",
+        glowA: "rgba(255, 251, 244, 0.9)", glowB: "rgba(255, 214, 214, 0.5)",
+        accent: "#E27D97", accentDeep: "#B8526E", accentSoft: "rgba(226, 125, 151, 0.14)",
+        ring: "rgba(226, 125, 151, 0.20)", dot: "rgba(226, 125, 151, 0.26)",
+        hairline: "rgba(226, 125, 151, 0.28)", divider: "rgba(184, 82, 110, 0.24)",
+        ink: "#4A2A37", inkSoft: "#855A66", shadow: "rgba(140, 80, 90, 0.16)",
+        coverBgA: "#FFC9D4", coverBgB: "#F3A6B6"
+      },
+      worry: {
+        bgTop: "#E9F2FC", bgMid: "#E4E6F8", bgBottom: "#D8DBF3",
+        glowA: "rgba(249, 252, 255, 0.9)", glowB: "rgba(206, 214, 248, 0.55)",
+        accent: "#6C82C6", accentDeep: "#4E63A8", accentSoft: "rgba(108, 130, 198, 0.14)",
+        ring: "rgba(108, 130, 198, 0.20)", dot: "rgba(108, 130, 198, 0.26)",
+        hairline: "rgba(108, 130, 198, 0.28)", divider: "rgba(78, 99, 168, 0.24)",
+        ink: "#27304F", inkSoft: "#5B668C", shadow: "rgba(70, 85, 140, 0.16)",
+        coverBgA: "#C3D4F2", coverBgB: "#A2B4E6"
+      },
+      calm: {
+        bgTop: "#F5F4E3", bgMid: "#E4F0E2", bgBottom: "#D3E5D8",
+        glowA: "rgba(254, 254, 245, 0.9)", glowB: "rgba(208, 230, 212, 0.55)",
+        accent: "#5E917B", accentDeep: "#3F6D59", accentSoft: "rgba(94, 145, 123, 0.14)",
+        ring: "rgba(94, 145, 123, 0.20)", dot: "rgba(94, 145, 123, 0.26)",
+        hairline: "rgba(94, 145, 123, 0.28)", divider: "rgba(63, 109, 89, 0.24)",
+        ink: "#293C34", inkSoft: "#5B7167", shadow: "rgba(70, 105, 90, 0.16)",
+        coverBgA: "#C6E0CE", coverBgB: "#A3C8B2"
+      },
+      courage: {
+        bgTop: "#FFF4D2", bgMid: "#F9DFBD", bgBottom: "#EDBDA1",
+        glowA: "rgba(255, 252, 238, 0.9)", glowB: "rgba(244, 196, 160, 0.5)",
+        accent: "#C46C46", accentDeep: "#9C4C2C", accentSoft: "rgba(196, 108, 70, 0.14)",
+        ring: "rgba(196, 108, 70, 0.20)", dot: "rgba(196, 108, 70, 0.26)",
+        hairline: "rgba(196, 108, 70, 0.28)", divider: "rgba(156, 76, 44, 0.24)",
+        ink: "#462A1D", inkSoft: "#7C5743", shadow: "rgba(130, 80, 50, 0.18)",
+        coverBgA: "#F7D49C", coverBgB: "#E7AE86"
+      }
+    };
+
+    function createPostcardRandom(seedText) {
+      let hash = 2166136261;
+      const seed = String(seedText || "bookcafe");
+      for (let i = 0; i < seed.length; i++) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      let state = hash >>> 0;
+      return function () {
+        state = (state + 0x6D2B79F5) | 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function postcardRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.arcTo(x + w, y, x + w, y + radius, radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
+      ctx.lineTo(x + radius, y + h);
+      ctx.arcTo(x, y + h, x, y + h - radius, radius);
+      ctx.lineTo(x, y + radius);
+      ctx.arcTo(x, y, x + radius, y, radius);
+      ctx.closePath();
+    }
+
+    function drawPostcardSparkle(ctx, cx, cy, r, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const inner = r * 0.34;
+      for (let i = 0; i < 8; i++) {
+        const radius = i % 2 === 0 ? r : inner;
+        const angle = (Math.PI / 4) * i - Math.PI / 2;
+        const px = cx + Math.cos(angle) * radius;
+        const py = cy + Math.sin(angle) * radius;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 한국어 어절 단위 줄바꿈 (한 어절이 한 줄보다 길 때만 글자 단위로 나눈다)
+    function wrapPostcardText(ctx, text, maxWidth) {
+      const paragraphs = String(text == null ? "" : text).split(/\r?\n/);
+      const lines = [];
+      paragraphs.forEach((para, pIdx) => {
+        const words = para.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) {
+          if (paragraphs.length > 1 && pIdx > 0) lines.push("");
+          return;
+        }
+        let line = "";
+        const flush = () => {
+          if (line) lines.push(line);
+          line = "";
+        };
+        words.forEach((word) => {
+          const candidate = line ? line + " " + word : word;
+          if (ctx.measureText(candidate).width <= maxWidth) {
+            line = candidate;
+            return;
+          }
+          if (line) flush();
+          if (ctx.measureText(word).width <= maxWidth) {
+            line = word;
+            return;
+          }
+          let chunk = "";
+          Array.from(word).forEach((ch) => {
+            if (chunk && ctx.measureText(chunk + ch).width > maxWidth) {
+              lines.push(chunk);
+              chunk = ch;
+            } else {
+              chunk += ch;
+            }
+          });
+          line = chunk;
+        });
+        flush();
+      });
+      return lines.length ? lines : [""];
+    }
+
+    function drawPostcardBackground(ctx, W, H, palette) {
+      const base = ctx.createLinearGradient(0, 0, W * 0.28, H);
+      base.addColorStop(0, palette.bgTop);
+      base.addColorStop(0.52, palette.bgMid);
+      base.addColorStop(1, palette.bgBottom);
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, W, H);
+
+      const glowTop = ctx.createRadialGradient(W * 0.86, H * 0.08, 0, W * 0.86, H * 0.08, W * 0.66);
+      glowTop.addColorStop(0, palette.glowA);
+      glowTop.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = glowTop;
+      ctx.fillRect(0, 0, W, H);
+
+      const glowBottom = ctx.createRadialGradient(W * 0.06, H * 0.94, 0, W * 0.06, H * 0.94, W * 0.58);
+      glowBottom.addColorStop(0, palette.glowB);
+      glowBottom.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = glowBottom;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawPostcardFrame(ctx, W, H, palette, seedText) {
+      const fx = 60;
+      const fy = 56;
+      const fw = W - 120;
+      const fh = H - 112;
+      const fr = 48;
+
+      // 부드러운 흰색 반투명 엽서 프레임
+      ctx.save();
+      ctx.shadowColor = palette.shadow;
+      ctx.shadowBlur = 56;
+      ctx.shadowOffsetY = 20;
+      postcardRoundRect(ctx, fx, fy, fw, fh, fr);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.46)";
+      ctx.fill();
+      ctx.restore();
+
+      // 프레임 안쪽: 은은한 보태니컬 원형 포인트와 종이 질감
+      ctx.save();
+      postcardRoundRect(ctx, fx, fy, fw, fh, fr);
+      ctx.clip();
+
+      ctx.strokeStyle = palette.ring;
+      ctx.lineWidth = 2.5;
+      const ringSets = [
+        { x: W - 40, y: 20, radii: [250, 330, 410] },
+        { x: 10, y: H - 10, radii: [230, 310, 390] }
+      ];
+      ringSets.forEach((set) => {
+        set.radii.forEach((radius) => {
+          ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          ctx.arc(set.x, set.y, radius, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+      });
+      ctx.globalAlpha = 1;
+
+      const random = createPostcardRandom("bg-" + seedText);
+      for (let i = 0; i < 46; i++) {
+        const px = fx + random() * fw;
+        const py = fy + random() * fh;
+        const rr = 2 + random() * 5;
+        ctx.globalAlpha = 0.14 + random() * 0.2;
+        ctx.fillStyle = palette.dot;
+        ctx.beginPath();
+        ctx.arc(px, py, rr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      for (let i = 0; i < 3200; i++) {
+        const px = fx + random() * fw;
+        const py = fy + random() * fh;
+        const size = random() < 0.75 ? 1 : 2;
+        ctx.fillStyle = random() < 0.55 ? "rgba(255, 255, 255, 0.09)" : "rgba(90, 70, 60, 0.035)";
+        ctx.fillRect(px, py, size, size);
+      }
+      ctx.restore();
+
+      // 얇은 둥근 테두리
+      postcardRoundRect(ctx, fx, fy, fw, fh, fr);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+      ctx.stroke();
+
+      postcardRoundRect(ctx, fx + 22, fy + 22, fw - 44, fh - 44, 32);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = palette.hairline;
+      ctx.stroke();
+    }
+
+    function formatPostcardDate(date) {
+      const weekdays = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+      return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 ${weekdays[date.getDay()]}`;
+    }
+
+    function drawPostcardBadge(ctx, moodLabel, palette) {
+      const label = moodLabel || "오늘의 책";
+      ctx.save();
+      ctx.font = `700 30px ${POSTCARD_SANS}`;
+      const textWidth = ctx.measureText(label).width;
+      const starSpace = 34;
+      const padX = 28;
+      const pillH = 58;
+      const pillW = padX * 2 + textWidth + starSpace;
+      const x = 130;
+      const y = 140;
+
+      postcardRoundRect(ctx, x, y, pillW, pillH, pillH / 2);
+      ctx.fillStyle = palette.accentSoft;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = palette.hairline;
+      ctx.stroke();
+
+      drawPostcardSparkle(ctx, x + padX + 8, y + pillH / 2, 10, palette.accent);
+      ctx.fillStyle = palette.accentDeep;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, x + padX + starSpace, y + pillH / 2 + 1);
+      ctx.restore();
+    }
+
+    function drawPostcardOrnament(ctx, cx, y, palette) {
+      ctx.save();
+      const lineLen = 120;
+      const gap = 34;
+      [cx - gap - lineLen, cx + gap].forEach((startX) => {
+        const isLeft = startX < cx;
+        const grad = ctx.createLinearGradient(startX, y, startX + lineLen, y);
+        grad.addColorStop(0, isLeft ? "rgba(255, 255, 255, 0)" : palette.hairline);
+        grad.addColorStop(1, isLeft ? palette.hairline : "rgba(255, 255, 255, 0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(startX, y);
+        ctx.lineTo(startX + lineLen, y);
+        ctx.stroke();
+      });
+      drawPostcardSparkle(ctx, cx, y, 13, palette.accent);
+      ctx.restore();
+    }
+
+    function drawOpenBookGlyph(ctx, cx, cy, size, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.max(3, size * 0.055);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      const half = size / 2;
+      const h = size * 0.78;
+      const topY = cy - h / 2 + size * 0.1;
+      const bottomY = cy + h / 2 - size * 0.02;
+      ctx.beginPath();
+      ctx.moveTo(cx, topY);
+      ctx.bezierCurveTo(cx - half * 0.24, cy - h / 2, cx - half * 0.7, cy - h / 2 + size * 0.04, cx - half, cy - h / 2 + size * 0.16);
+      ctx.lineTo(cx - half, bottomY);
+      ctx.bezierCurveTo(cx - half * 0.7, cy + h / 2 - size * 0.16, cx - half * 0.24, cy + h / 2 - size * 0.18, cx, bottomY);
+      ctx.moveTo(cx, topY);
+      ctx.bezierCurveTo(cx + half * 0.24, cy - h / 2, cx + half * 0.7, cy - h / 2 + size * 0.04, cx + half, cy - h / 2 + size * 0.16);
+      ctx.lineTo(cx + half, bottomY);
+      ctx.bezierCurveTo(cx + half * 0.7, cy + h / 2 - size * 0.16, cx + half * 0.24, cy + h / 2 - size * 0.18, cx, bottomY);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, topY);
+      ctx.lineTo(cx, bottomY);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPostcardCover(ctx, img, book, palette, cx, topY, maxW, maxH) {
+      let w = maxW;
+      let h = maxH;
+      const hasImg = !!(img && img.naturalWidth && img.naturalHeight);
+      if (hasImg) {
+        const ratio = img.naturalWidth / img.naturalHeight;
+        if (ratio > maxW / maxH) {
+          w = maxW;
+          h = Math.round(maxW / ratio);
+        } else {
+          h = maxH;
+          w = Math.round(maxH * ratio);
+        }
+      }
+      const x = Math.round(cx - w / 2);
+      const y = Math.round(topY + (maxH - h) / 2);
+      const radius = 18;
+
+      // 은은한 그림자
+      ctx.save();
+      ctx.shadowColor = palette.shadow;
+      ctx.shadowBlur = 46;
+      ctx.shadowOffsetY = 18;
+      postcardRoundRect(ctx, x, y, w, h, radius);
+      ctx.fillStyle = hasImg ? "rgba(255, 255, 255, 0.92)" : palette.coverBgB;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      postcardRoundRect(ctx, x, y, w, h, radius);
+      ctx.clip();
+      if (hasImg) {
+        ctx.drawImage(img, x, y, w, h);
+        const spine = ctx.createLinearGradient(x, 0, x + 46, 0);
+        spine.addColorStop(0, "rgba(48, 32, 26, 0.22)");
+        spine.addColorStop(0.55, "rgba(255, 255, 255, 0.12)");
+        spine.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = spine;
+        ctx.fillRect(x, y, 46, h);
+      } else {
+        // 표지 이미지를 불러오지 못했을 때의 우아한 대체 프레임
+        const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+        grad.addColorStop(0, palette.coverBgA);
+        grad.addColorStop(1, palette.coverBgB);
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, w, h);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.26)";
+        ctx.fillRect(x, y, 16, h);
+
+        postcardRoundRect(ctx, x + 26, y + 26, w - 52, h - 52, 10);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.stroke();
+
+        drawOpenBookGlyph(ctx, cx, y + h * 0.36, 86, "rgba(255, 255, 255, 0.95)");
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const titleText = String(book.title || "");
+        let fallbackSize = 30;
+        let fallbackLines = [];
+        for (; fallbackSize >= 20; fallbackSize -= 2) {
+          ctx.font = `700 ${fallbackSize}px ${POSTCARD_SERIF}`;
+          fallbackLines = wrapPostcardText(ctx, titleText, w - 76);
+          if (fallbackLines.length <= 3) break;
+        }
+        fallbackLines = fallbackLines.slice(0, 3);
+        const fallbackLineH = Math.round(fallbackSize * 1.5);
+        const fallbackStart = y + h * 0.56;
+        fallbackLines.forEach((line, i) => {
+          ctx.fillText(line, cx, fallbackStart + i * fallbackLineH);
+        });
+      }
+      ctx.restore();
+
+      postcardRoundRect(ctx, x + 1, y + 1, w - 2, h - 2, radius - 1);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.62)";
+      ctx.stroke();
+
+      return { x, y, w, h };
+    }
+
+    function fitPostcardTitle(ctx, text, maxWidth) {
+      let size = 46;
+      ctx.font = `700 ${size}px ${POSTCARD_SERIF}`;
+      while (size > 34 && ctx.measureText(text).width > maxWidth) {
+        size -= 2;
+        ctx.font = `700 ${size}px ${POSTCARD_SERIF}`;
+      }
+      if (ctx.measureText(text).width <= maxWidth) {
+        const lineHeight = Math.round(size * 1.32);
+        return { size, lineHeight, lines: [text], height: lineHeight };
+      }
+      size = 34;
+      ctx.font = `700 ${size}px ${POSTCARD_SERIF}`;
+      let lines = wrapPostcardText(ctx, text, maxWidth);
+      while (lines.length > 2 && size > 24) {
+        size -= 2;
+        ctx.font = `700 ${size}px ${POSTCARD_SERIF}`;
+        lines = wrapPostcardText(ctx, text, maxWidth);
+      }
+      lines = lines.slice(0, 2);
+      const lineHeight = Math.round(size * 1.32);
+      return { size, lineHeight, lines, height: lines.length * lineHeight };
+    }
+
+    function fitPostcardSmallText(ctx, text, maxWidth, maxLines, startSize, minSize, fontBuilder) {
+      let size = startSize;
+      ctx.font = fontBuilder(size);
+      let lines = wrapPostcardText(ctx, text, maxWidth);
+      while (lines.length > maxLines && size > minSize) {
+        size -= 1;
+        ctx.font = fontBuilder(size);
+        lines = wrapPostcardText(ctx, text, maxWidth);
+      }
+      const lineHeight = Math.round(size * 1.5);
+      return { size, lineHeight, lines, height: lines.length * lineHeight };
+    }
+
+    function fitPostcardQuote(ctx, text, maxWidth, maxHeight) {
+      for (let size = 54; size >= 26; size -= 2) {
+        ctx.font = `600 ${size}px ${POSTCARD_SERIF}`;
+        const lineHeight = Math.round(size * 1.62);
+        const lines = wrapPostcardText(ctx, text, maxWidth);
+        if (lines.length * lineHeight <= maxHeight) {
+          return { size, lineHeight, lines, height: lines.length * lineHeight };
+        }
+      }
+      ctx.font = `600 26px ${POSTCARD_SERIF}`;
+      const lineHeight = 42;
+      const lines = wrapPostcardText(ctx, text, maxWidth);
+      return { size: 26, lineHeight, lines, height: lines.length * lineHeight };
+    }
+
+    function loadPostcardImage(src) {
+      return new Promise((resolve) => {
+        if (!src) {
+          resolve(null);
+          return;
+        }
+        const img = new Image();
+        let done = false;
+        const finish = (value) => {
+          if (done) return;
+          done = true;
+          resolve(value);
+        };
+        if (/^https?:/i.test(src)) {
+          try {
+            const url = new URL(src, window.location.href);
+            if (url.origin !== window.location.origin) img.crossOrigin = "anonymous";
+          } catch (urlErr) {}
+        }
+        img.onload = () => finish(img);
+        img.onerror = () => finish(null);
+        window.setTimeout(() => finish(null), 4000);
+        img.src = src;
+      });
+    }
+
+    function getPostcardCoverImage(book) {
+      const coverSrc = typeof book.cover === "string" ? book.cover.trim() : "";
+      if (!coverSrc) return Promise.resolve(null);
+      const domImg = readerSheet ? readerSheet.querySelector(".cover-img") : null;
+      if (domImg && domImg.getAttribute("src") === coverSrc && domImg.complete && domImg.naturalWidth > 0) {
+        return Promise.resolve(domImg);
+      }
+      return loadPostcardImage(coverSrc);
+    }
+
+    async function renderPostcardCanvas(moodKey, book) {
+      const W = POSTCARD_W;
+      const H = POSTCARD_H;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const palette = POSTCARD_PALETTES[moodKey] || POSTCARD_PALETTES.comfort;
+      const moodLabel = (MOODS[moodKey] && MOODS[moodKey].label) || "";
+      const seedText = String(book.id || book.title || "bookcafe");
+      const cx = W / 2;
+      const contentW = W - 260;
+
+      drawPostcardBackground(ctx, W, H, palette);
+      drawPostcardFrame(ctx, W, H, palette, seedText);
+
+      // 상단: 기분 배지 + 날짜
+      drawPostcardBadge(ctx, moodLabel, palette);
+      ctx.save();
+      ctx.font = `600 28px ${POSTCARD_SANS}`;
+      ctx.fillStyle = palette.inkSoft;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(formatPostcardDate(new Date()), 950, 169);
+      ctx.restore();
+
+      // 중앙: 책 표지
+      const coverImg = await getPostcardCoverImage(book);
+      drawPostcardCover(ctx, coverImg, book, palette, cx, 238, 300, 450);
+
+      drawPostcardOrnament(ctx, cx, 714, palette);
+
+      // 하단 정보: 제목 / 저자 · 출판사 · 쪽수
+      const authorText = String(book.author || "").trim() || "지은이 미상";
+      const publisherText = String(book.publisher || "").trim();
+      const pageText = String(book.page || "").trim();
+      const authorLine = authorText === "지은이 미상" || /(지음|옮김|글|그림|미상)$/.test(authorText)
+        ? authorText
+        : authorText + " 지음";
+      const metaParts = [authorLine];
+      if (publisherText) metaParts.push(publisherText);
+      if (pageText) metaParts.push(pageText);
+      const metaText = metaParts.filter(Boolean).join(" · ");
+
+      const metaBottom = 1162;
+      const metaLayout = fitPostcardSmallText(ctx, metaText, 780, 2, 27, 20, (s) => `500 ${s}px ${POSTCARD_SANS}`);
+      const metaTop = metaBottom - metaLayout.height;
+      const titleBottom = metaTop - 18;
+
+      const titleRaw = "《" + (String(book.title || "").trim() || "제목 미상") + "》";
+      const titleLayout = fitPostcardTitle(ctx, titleRaw, contentW);
+      const titleTop = titleBottom - titleLayout.height;
+
+      // 인용 문구: 남은 공간에 맞춰 글자 크기 자동 조정
+      const quoteTopLimit = 738;
+      const quoteMaxH = Math.max(160, titleTop - 30 - quoteTopLimit);
+      const quoteLayout = fitPostcardQuote(ctx, String(book.quote || "").trim(), contentW, quoteMaxH);
+      const quoteTop = quoteTopLimit + Math.max(0, (quoteMaxH - quoteLayout.height) / 2);
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = palette.ink;
+      ctx.font = `600 ${quoteLayout.size}px ${POSTCARD_SERIF}`;
+      quoteLayout.lines.forEach((line, i) => {
+        ctx.fillText(line, cx, quoteTop + quoteLayout.lineHeight * (i + 0.5));
+      });
+
+      ctx.fillStyle = palette.ink;
+      ctx.font = `700 ${titleLayout.size}px ${POSTCARD_SERIF}`;
+      titleLayout.lines.forEach((line, i) => {
+        ctx.fillText(line, cx, titleTop + titleLayout.lineHeight * (i + 0.5));
+      });
+
+      ctx.fillStyle = palette.inkSoft;
+      ctx.font = `500 ${metaLayout.size}px ${POSTCARD_SANS}`;
+      metaLayout.lines.forEach((line, i) => {
+        ctx.fillText(line, cx, metaTop + metaLayout.lineHeight * (i + 0.5));
+      });
+      ctx.restore();
+
+      // 구분선 + 워터마크
+      ctx.save();
+      ctx.strokeStyle = palette.divider;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 110, 1188);
+      ctx.lineTo(cx + 110, 1188);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `600 24px ${POSTCARD_SANS}`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "2px";
+      ctx.globalAlpha = 0.82;
+      ctx.fillStyle = palette.inkSoft;
+      ctx.fillText("오늘의 BOoK카페", cx, 1226);
+      ctx.restore();
+
+      return canvas;
+    }
+
+    function canvasToPostcardBlob(canvas) {
+      return new Promise((resolve) => {
+        if (typeof canvas.toBlob !== "function") {
+          resolve(null);
+          return;
+        }
+        try {
+          canvas.toBlob((blob) => resolve(blob), "image/png");
+        } catch (blobErr) {
+          resolve(null);
+        }
+      });
+    }
+
+    function triggerPostcardDownload(url, filename, shouldRevoke) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      try {
+        link.click();
+      } catch (clickErr) {}
+      window.setTimeout(() => {
+        if (link.parentNode) link.parentNode.removeChild(link);
+        if (shouldRevoke && typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
+          URL.revokeObjectURL(url);
+        }
+      }, 60000);
+    }
+
+    async function saveBookPostcard(moodKey, book) {
+      const btn = document.getElementById("saveImageBtn");
+      const label = document.getElementById("saveImageLabel");
+      if (!btn || btn.classList.contains("is-busy")) return;
+      const idleLabel = label ? label.textContent : "이미지 저장";
+      btn.classList.add("is-busy");
+      btn.setAttribute("aria-busy", "true");
+      if (label) label.textContent = "저장 중...";
+      try {
+        const canvas = await renderPostcardCanvas(moodKey, book);
+        let url = "";
+        let shouldRevoke = false;
+        const blob = await canvasToPostcardBlob(canvas);
+        if (blob) {
+          url = URL.createObjectURL(blob);
+          shouldRevoke = true;
+        } else {
+          url = canvas.toDataURL("image/png");
+        }
+        const safeId = String(book.id || "book").replace(/[^a-zA-Z0-9_-]+/g, "-") || "book";
+        triggerPostcardDownload(url, `bookcafe-${safeId}.png`, shouldRevoke);
+        btn.classList.remove("is-busy");
+        btn.removeAttribute("aria-busy");
+        btn.classList.add("is-done");
+        if (label) label.textContent = "저장했어요";
+        showToast("엽서 이미지를 저장했어요!");
+        window.setTimeout(() => {
+          btn.classList.remove("is-done");
+          if (label) label.textContent = idleLabel;
+        }, 1800);
+      } catch (err) {
+        btn.classList.remove("is-busy");
+        btn.removeAttribute("aria-busy");
+        if (label) label.textContent = idleLabel;
+        showToast("이미지를 저장하지 못했어요. 잠시 후 다시 해 보세요");
       }
     }
 
