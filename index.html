@@ -3548,18 +3548,31 @@
     }
 
     function fitPostcardQuote(ctx, text, maxWidth, maxHeight) {
-      for (let size = 54; size >= 26; size -= 2) {
+      for (let size = 54; size >= 20; size -= 2) {
         ctx.font = `600 ${size}px ${POSTCARD_SERIF}`;
-        const lineHeight = Math.round(size * 1.62);
+        const ratio = size >= 32 ? 1.62 : (size >= 24 ? 1.56 : 1.5);
+        const lineHeight = Math.round(size * ratio);
         const lines = wrapPostcardText(ctx, text, maxWidth);
         if (lines.length * lineHeight <= maxHeight) {
           return { size, lineHeight, lines, height: lines.length * lineHeight };
         }
       }
-      ctx.font = `600 26px ${POSTCARD_SERIF}`;
-      const lineHeight = 42;
+      // 아주 긴 문구는 가장 작은 크기로 맞추고, 넘치는 줄은 말줄임으로 마무리한다
+      const size = 20;
+      ctx.font = `600 ${size}px ${POSTCARD_SERIF}`;
+      const lineHeight = 30;
+      const maxLines = Math.max(1, Math.floor(maxHeight / lineHeight));
       const lines = wrapPostcardText(ctx, text, maxWidth);
-      return { size: 26, lineHeight, lines, height: lines.length * lineHeight };
+      if (lines.length > maxLines) {
+        const clipped = lines.slice(0, maxLines);
+        let last = clipped[maxLines - 1];
+        while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) {
+          last = last.slice(0, -1);
+        }
+        clipped[maxLines - 1] = last.replace(/[\s,.:;]+$/g, "") + "…";
+        return { size, lineHeight, lines: clipped, height: clipped.length * lineHeight };
+      }
+      return { size, lineHeight, lines, height: lines.length * lineHeight };
     }
 
     function loadPostcardImage(src) {
@@ -3624,11 +3637,21 @@
       ctx.fillText(formatPostcardDate(new Date()), 950, 169);
       ctx.restore();
 
+      // 문구 길이에 따라 표지 크기와 인용 문구 영역을 조금씩 조절한다
+      const quoteText = String(book.quote || "").trim();
+      const quoteLen = quoteText.length;
+      const coverTier = quoteLen > 215
+        ? { top: 226, w: 200, h: 300 }
+        : (quoteLen > 130 ? { top: 230, w: 250, h: 375 } : { top: 238, w: 300, h: 450 });
+      const coverBottom = coverTier.top + coverTier.h;
+      const ornamentY = coverBottom + 26;
+      const quoteTopLimit = ornamentY + 24;
+
       // 중앙: 책 표지
       const coverImg = await getPostcardCoverImage(book);
-      drawPostcardCover(ctx, coverImg, book, palette, cx, 238, 300, 450);
+      drawPostcardCover(ctx, coverImg, book, palette, cx, coverTier.top, coverTier.w, coverTier.h);
 
-      drawPostcardOrnament(ctx, cx, 714, palette);
+      drawPostcardOrnament(ctx, cx, ornamentY, palette);
 
       // 하단 정보: 제목 / 저자 · 출판사 · 쪽수
       const authorText = String(book.author || "").trim() || "지은이 미상";
@@ -3652,9 +3675,8 @@
       const titleTop = titleBottom - titleLayout.height;
 
       // 인용 문구: 남은 공간에 맞춰 글자 크기 자동 조정
-      const quoteTopLimit = 738;
-      const quoteMaxH = Math.max(160, titleTop - 30 - quoteTopLimit);
-      const quoteLayout = fitPostcardQuote(ctx, String(book.quote || "").trim(), contentW, quoteMaxH);
+      const quoteMaxH = Math.max(150, titleTop - 30 - quoteTopLimit);
+      const quoteLayout = fitPostcardQuote(ctx, quoteText, contentW, quoteMaxH);
       const quoteTop = quoteTopLimit + Math.max(0, (quoteMaxH - quoteLayout.height) / 2);
 
       ctx.save();
