@@ -3763,15 +3763,27 @@
       btn.setAttribute("aria-busy", "true");
       if (label) label.textContent = "저장 중...";
       try {
-        const canvas = await renderPostcardCanvas(moodKey, book);
+        let canvas = await renderPostcardCanvas(moodKey, book);
         let url = "";
         let shouldRevoke = false;
-        const blob = await canvasToPostcardBlob(canvas);
-        if (blob) {
-          url = URL.createObjectURL(blob);
-          shouldRevoke = true;
-        } else {
-          url = canvas.toDataURL("image/png");
+        try {
+          const blob = await canvasToPostcardBlob(canvas);
+          if (blob) {
+            url = URL.createObjectURL(blob);
+            shouldRevoke = true;
+          } else {
+            url = canvas.toDataURL("image/png");
+          }
+        } catch (encodeErr) {
+          // 표지 이미지가 캔버스를 오염시킨 경우: 우아한 대체 표지 프레임으로 다시 그린다
+          canvas = await renderPostcardCanvas(moodKey, Object.assign({}, book, { cover: "" }));
+          const retryBlob = await canvasToPostcardBlob(canvas);
+          if (retryBlob) {
+            url = URL.createObjectURL(retryBlob);
+            shouldRevoke = true;
+          } else {
+            url = canvas.toDataURL("image/png");
+          }
         }
         const safeId = String(book.id || "book").replace(/[^a-zA-Z0-9_-]+/g, "-") || "book";
         triggerPostcardDownload(url, `bookcafe-${safeId}.png`, shouldRevoke);
