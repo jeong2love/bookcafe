@@ -3575,6 +3575,47 @@
       return { size, lineHeight, lines, height: lines.length * lineHeight };
     }
 
+    function srcToDataURL(src) {
+      return new Promise((resolve) => {
+        if (!src) {
+          resolve(null);
+          return;
+        }
+        if (/^data:/i.test(src)) {
+          resolve(src);
+          return;
+        }
+        if (typeof fetch !== "function" || typeof FileReader !== "function") {
+          resolve(null);
+          return;
+        }
+        let done = false;
+        const finish = (value) => {
+          if (done) return;
+          done = true;
+          resolve(value);
+        };
+        window.setTimeout(() => finish(null), 4000);
+        try {
+          fetch(src, { credentials: "same-origin" })
+            .then((res) => (res && res.ok ? res.blob() : null))
+            .then((blob) => {
+              if (!blob) {
+                finish(null);
+                return;
+              }
+              const reader = new FileReader();
+              reader.onload = () => finish(typeof reader.result === "string" ? reader.result : null);
+              reader.onerror = () => finish(null);
+              reader.readAsDataURL(blob);
+            })
+            .catch(() => finish(null));
+        } catch (fetchErr) {
+          finish(null);
+        }
+      });
+    }
+
     function loadPostcardImage(src) {
       return new Promise((resolve) => {
         if (!src) {
@@ -3589,10 +3630,8 @@
           resolve(value);
         };
         if (/^https?:/i.test(src)) {
-          try {
-            const url = new URL(src, window.location.href);
-            if (url.origin !== window.location.origin) img.crossOrigin = "anonymous";
-          } catch (urlErr) {}
+          // https 이미지도 익명 CORS로 불러와 캔버스가 오염(tainted)되지 않게 한다
+          img.crossOrigin = "anonymous";
         }
         img.onload = () => finish(img);
         img.onerror = () => finish(null);
@@ -3775,14 +3814,37 @@
             url = canvas.toDataURL("image/png");
           }
         } catch (encodeErr) {
-          // 표지 이미지가 캔버스를 오염시킨 경우: 우아한 대체 표지 프레임으로 다시 그린다
-          canvas = await renderPostcardCanvas(moodKey, Object.assign({}, book, { cover: "" }));
-          const retryBlob = await canvasToPostcardBlob(canvas);
-          if (retryBlob) {
-            url = URL.createObjectURL(retryBlob);
-            shouldRevoke = true;
-          } else {
-            url = canvas.toDataURL("image/png");
+          // 표지 이미지가 캔버스를 오염시킨 경우: 표지를 data URI로 다시 읽어 실제 표지로 한 번 더 시도하고,
+          // 그래도 안 되면 우아한 대체 표지 프레임으로 그린다
+          let rescued = false;
+          const rawCover = typeof book.cover === "string" ? book.cover.trim() : "";
+          if (rawCover && !/^data:/i.test(rawCover)) {
+            const dataUrl = await srcToDataURL(rawCover);
+            if (dataUrl) {
+              try {
+                canvas = await renderPostcardCanvas(moodKey, Object.assign({}, book, { cover: dataUrl }));
+                const rescuedBlob = await canvasToPostcardBlob(canvas);
+                if (rescuedBlob) {
+                  url = URL.createObjectURL(rescuedBlob);
+                  shouldRevoke = true;
+                } else {
+                  url = canvas.toDataURL("image/png");
+                }
+                rescued = true;
+              } catch (rescueErr) {
+                rescued = false;
+              }
+            }
+          }
+          if (!rescued) {
+            canvas = await renderPostcardCanvas(moodKey, Object.assign({}, book, { cover: "" }));
+            const retryBlob = await canvasToPostcardBlob(canvas);
+            if (retryBlob) {
+              url = URL.createObjectURL(retryBlob);
+              shouldRevoke = true;
+            } else {
+              url = canvas.toDataURL("image/png");
+            }
           }
         }
         const safeId = String(book.id || "book").replace(/[^a-zA-Z0-9_-]+/g, "-") || "book";
