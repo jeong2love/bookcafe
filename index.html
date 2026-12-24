@@ -1500,7 +1500,7 @@
       left: 50%;
       bottom: calc(76px + env(safe-area-inset-bottom));
       transform: translate(-50%, 10px);
-      z-index: 60;
+      z-index: 95;
       padding: 11px 18px;
       border-radius: 999px;
       background: rgba(38, 34, 78, 0.9);
@@ -1518,6 +1518,210 @@
     .toast.is-show {
       opacity: 1;
       transform: translate(-50%, 0);
+    }
+
+    /* Postcard long-press save modal (KakaoTalk / in-app browsers) */
+    body.postcard-modal-open {
+      overflow: hidden;
+    }
+
+    .postcard-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .postcard-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .postcard-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 30, 78, 0.52);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+      backdrop-filter: blur(10px) saturate(120%);
+    }
+
+    .postcard-modal-card {
+      position: relative;
+      width: min(100%, 420px);
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px - env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 16px 14px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 238, 255, 0.9) 100%);
+      box-shadow: 0 26px 64px rgba(38, 34, 88, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.24s cubic-bezier(0.22, 0.9, 0.32, 1.1);
+    }
+
+    .postcard-modal.is-open .postcard-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .postcard-modal-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+
+    .postcard-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #4F41B8;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .postcard-modal-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .postcard-modal-sub {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .postcard-modal-sub b {
+      color: #4F41B8;
+      font-weight: 800;
+    }
+
+    .postcard-preview-frame {
+      min-height: 0;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(106, 90, 224, 0.06);
+      border: 1px solid rgba(114, 122, 180, 0.16);
+      overflow: hidden;
+    }
+
+    /* 길게 눌러 저장(터치 콜아웃)이 막히지 않도록 이미지 선택·콜아웃을 허용한다 */
+    .postcard-preview-img {
+      display: block;
+      max-width: 100%;
+      max-height: 520px;
+      max-height: min(56dvh, 520px);
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(56, 52, 118, 0.26);
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+      -webkit-user-drag: auto;
+      pointer-events: auto;
+    }
+
+    .postcard-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .postcard-modal-actions button {
+      flex: 1 1 96px;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: "Pretendard", sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .postcard-modal-actions button:active {
+      transform: scale(0.96);
+    }
+
+    .postcard-share-btn {
+      border: none;
+      background: var(--accent-grad);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .postcard-open-btn {
+      border: 1.5px solid rgba(106, 90, 224, 0.34);
+      background: rgba(255, 255, 255, 0.8);
+      color: #4F41B8;
+    }
+
+    .postcard-close-btn {
+      border: 1.5px solid var(--glass-border-sub);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--ink-soft);
+      flex-grow: 0.7;
+    }
+
+    .postcard-modal-hint {
+      margin: 0;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      flex: 0 0 auto;
+    }
+
+    .postcard-share-btn[hidden],
+    .postcard-modal-hint.is-hidden {
+      display: none;
+    }
+
+    @media (max-height: 640px) {
+      .postcard-modal-card {
+        gap: 9px;
+        padding: 13px 14px 12px;
+      }
+      .postcard-modal-title {
+        font-size: 17px;
+      }
+      .postcard-preview-img {
+        max-height: 44vh;
+        max-height: min(46dvh, 420px);
+      }
     }
   </style>
 </head>
@@ -1576,6 +1780,26 @@
   </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="postcard-modal" id="postcardModal" role="dialog" aria-modal="true" aria-labelledby="postcardModalTitle" aria-hidden="true">
+    <div class="postcard-modal-backdrop" id="postcardModalBackdrop"></div>
+    <div class="postcard-modal-card" role="document">
+      <div class="postcard-modal-head">
+        <span class="postcard-modal-badge">길게 눌러 저장</span>
+        <h3 class="postcard-modal-title" id="postcardModalTitle">이미지를 길게 눌러 저장하세요</h3>
+        <p class="postcard-modal-sub" id="postcardModalSub">앱 안에서는 아래 사진을 길게 눌러 <b>'이미지 저장'</b>을 선택해 주세요.</p>
+      </div>
+      <div class="postcard-preview-frame">
+        <img class="postcard-preview-img" id="postcardPreviewImg" alt="이 책의 감성 엽서 이미지 미리보기">
+      </div>
+      <div class="postcard-modal-actions">
+        <button type="button" class="postcard-share-btn" id="postcardShareBtn" hidden>공유하기</button>
+        <button type="button" class="postcard-open-btn" id="postcardOpenExternalBtn">다른 브라우저로 열기</button>
+        <button type="button" class="postcard-close-btn" id="postcardCloseBtn">닫기</button>
+      </div>
+      <p class="postcard-modal-hint" id="postcardModalHint">길게 눌러 저장이 안 될 때는 '다른 브라우저로 열기' 후 '이미지 저장'을 눌러 주세요.</p>
+    </div>
+  </div>
 
   <script>
     const MOODS = {
@@ -3793,26 +4017,153 @@
       }, 60000);
     }
 
+    // ===== 인앱 브라우저(카카오톡 등) 엽서 저장 대응 =====
+    // Android 카카오톡 인앱 브라우저는 blob: URL <a download>를 지원하지 않아
+    // "지원하지 않는 파일 형식입니다." 오류가 나므로, 다운로드를 시도하지 않고
+    // data:image/png 이미지를 미리보기 모달에 띄워 "길게 눌러 저장"하게 안내한다.
+    const POSTCARD_PAGE_URL = "https://jeong2love.github.io/bookcafe/";
+    let postcardShareFile = null;
+    let postcardModalLastFocus = null;
+
+    function isInAppBrowser() {
+      const ua = (navigator && navigator.userAgent) || "";
+      return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps|wv\b/i.test(ua);
+    }
+
+    function canNativeSharePostcard() {
+      return typeof navigator !== "undefined"
+        && typeof navigator.share === "function"
+        && typeof navigator.canShare === "function"
+        && typeof File === "function";
+    }
+
+    function getPostcardModalEls() {
+      return {
+        modal: document.getElementById("postcardModal"),
+        img: document.getElementById("postcardPreviewImg"),
+        shareBtn: document.getElementById("postcardShareBtn"),
+        openBtn: document.getElementById("postcardOpenExternalBtn"),
+        closeBtn: document.getElementById("postcardCloseBtn"),
+        hint: document.getElementById("postcardModalHint")
+      };
+    }
+
+    function closePostcardModal() {
+      const els = getPostcardModalEls();
+      if (!els.modal || !els.modal.classList.contains("is-open")) return;
+      els.modal.classList.remove("is-open");
+      els.modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("postcard-modal-open");
+      if (els.img) els.img.removeAttribute("src");
+      postcardShareFile = null;
+      if (postcardModalLastFocus && typeof postcardModalLastFocus.focus === "function") {
+        try { postcardModalLastFocus.focus(); } catch (focusErr) {}
+      }
+      postcardModalLastFocus = null;
+    }
+
+    function openPostcardModal(dataUrl, blob, filename) {
+      const els = getPostcardModalEls();
+      if (!els.modal || !els.img) return;
+      els.img.src = dataUrl;
+      postcardShareFile = null;
+      if (els.shareBtn) {
+        els.shareBtn.hidden = true;
+        if (blob && canNativeSharePostcard()) {
+          try {
+            const file = new File([blob], filename, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              postcardShareFile = file;
+              els.shareBtn.hidden = false;
+            }
+          } catch (shareCheckErr) {
+            postcardShareFile = null;
+            els.shareBtn.hidden = true;
+          }
+        }
+      }
+      postcardModalLastFocus = document.activeElement;
+      els.modal.classList.add("is-open");
+      els.modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("postcard-modal-open");
+      if (els.closeBtn) {
+        window.setTimeout(() => {
+          try { els.closeBtn.focus({ preventScroll: true }); } catch (focusErr) {}
+        }, 80);
+      }
+    }
+
+    function openPostcardInExternalBrowser() {
+      const ua = (navigator && navigator.userAgent) || "";
+      if (/Android/i.test(ua)) {
+        const fallback = encodeURIComponent(POSTCARD_PAGE_URL);
+        window.location.href = "intent://jeong2love.github.io/bookcafe/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" + fallback + ";end";
+        return;
+      }
+      const fallbackMessage = "브라우저를 열어 " + POSTCARD_PAGE_URL + " 를 열어 주세요";
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(POSTCARD_PAGE_URL)
+          .then(() => showToast("주소를 복사했어요. 브라우저에 붙여 넣어 열어 주세요"))
+          .catch(() => showToast(fallbackMessage));
+      } else {
+        showToast(fallbackMessage);
+      }
+    }
+
+    (function bindPostcardModal() {
+      const els = getPostcardModalEls();
+      if (!els.modal) return;
+      const backdrop = document.getElementById("postcardModalBackdrop");
+      if (backdrop) backdrop.addEventListener("click", closePostcardModal);
+      if (els.closeBtn) els.closeBtn.addEventListener("click", closePostcardModal);
+      if (els.openBtn) els.openBtn.addEventListener("click", openPostcardInExternalBrowser);
+      if (els.shareBtn) {
+        els.shareBtn.addEventListener("click", () => {
+          if (!postcardShareFile) return;
+          navigator.share({
+            files: [postcardShareFile],
+            title: "오늘의 BOoK카페 엽서",
+            text: "오늘의 기분에 어울리는 책 한 줄, 엽서로 담았어요."
+          }).catch((shareErr) => {
+            if (shareErr && shareErr.name === "AbortError") return;
+            showToast("공유를 열지 못했어요. 이미지를 길게 눌러 저장해 주세요");
+          });
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && els.modal.classList.contains("is-open")) closePostcardModal();
+      });
+    })();
+
+    async function encodePostcardCanvas(canvas, wantDataUrl, wantBlob) {
+      let blob = null;
+      let dataUrl = "";
+      if (wantBlob) blob = await canvasToPostcardBlob(canvas);
+      if (wantDataUrl || !blob) {
+        // 캔버스가 오염됐으면 여기서 SecurityError가 나고, 호출한 쪽에서 대체 표지로 재시도한다
+        dataUrl = canvas.toDataURL("image/png");
+        if (!dataUrl || dataUrl.length < 32) throw new Error("postcard data url is empty");
+      }
+      return { blob, dataUrl };
+    }
+
     async function saveBookPostcard(moodKey, book) {
       const btn = document.getElementById("saveImageBtn");
       const label = document.getElementById("saveImageLabel");
       if (!btn || btn.classList.contains("is-busy")) return;
+      const inApp = isInAppBrowser();
       const idleLabel = label ? label.textContent : "이미지 저장";
       btn.classList.add("is-busy");
       btn.setAttribute("aria-busy", "true");
-      if (label) label.textContent = "저장 중...";
+      if (label) label.textContent = "만드는 중...";
       try {
+        const safeId = String(book.id || "book").replace(/[^a-zA-Z0-9_-]+/g, "-") || "book";
+        const filename = `bookcafe-${safeId}.png`;
+        const wantBlob = inApp ? canNativeSharePostcard() : true;
         let canvas = await renderPostcardCanvas(moodKey, book);
-        let url = "";
-        let shouldRevoke = false;
+        let out = null;
         try {
-          const blob = await canvasToPostcardBlob(canvas);
-          if (blob) {
-            url = URL.createObjectURL(blob);
-            shouldRevoke = true;
-          } else {
-            url = canvas.toDataURL("image/png");
-          }
+          out = await encodePostcardCanvas(canvas, inApp, wantBlob);
         } catch (encodeErr) {
           // 표지 이미지가 캔버스를 오염시킨 경우: 표지를 data URI로 다시 읽어 실제 표지로 한 번 더 시도하고,
           // 그래도 안 되면 우아한 대체 표지 프레임으로 그린다
@@ -3823,13 +4174,7 @@
             if (dataUrl) {
               try {
                 canvas = await renderPostcardCanvas(moodKey, Object.assign({}, book, { cover: dataUrl }));
-                const rescuedBlob = await canvasToPostcardBlob(canvas);
-                if (rescuedBlob) {
-                  url = URL.createObjectURL(rescuedBlob);
-                  shouldRevoke = true;
-                } else {
-                  url = canvas.toDataURL("image/png");
-                }
+                out = await encodePostcardCanvas(canvas, inApp, wantBlob);
                 rescued = true;
               } catch (rescueErr) {
                 rescued = false;
@@ -3838,17 +4183,33 @@
           }
           if (!rescued) {
             canvas = await renderPostcardCanvas(moodKey, Object.assign({}, book, { cover: "" }));
-            const retryBlob = await canvasToPostcardBlob(canvas);
-            if (retryBlob) {
-              url = URL.createObjectURL(retryBlob);
-              shouldRevoke = true;
-            } else {
-              url = canvas.toDataURL("image/png");
-            }
+            out = await encodePostcardCanvas(canvas, inApp, wantBlob);
           }
         }
-        const safeId = String(book.id || "book").replace(/[^a-zA-Z0-9_-]+/g, "-") || "book";
-        triggerPostcardDownload(url, `bookcafe-${safeId}.png`, shouldRevoke);
+
+        if (inApp) {
+          // blob: <a download>를 실행하지 않는다 — 길게 눌러 저장할 수 있는 미리보기 모달로 띄운다
+          let dataUrl = out.dataUrl;
+          if (!dataUrl) {
+            try { dataUrl = canvas.toDataURL("image/png"); } catch (dataErr) { dataUrl = ""; }
+          }
+          if (!dataUrl) throw new Error("postcard data url is empty");
+          btn.classList.remove("is-busy");
+          btn.removeAttribute("aria-busy");
+          if (label) label.textContent = idleLabel;
+          openPostcardModal(dataUrl, out.blob, filename);
+          return;
+        }
+
+        let url = "";
+        let shouldRevoke = false;
+        if (out.blob) {
+          url = URL.createObjectURL(out.blob);
+          shouldRevoke = true;
+        } else {
+          url = out.dataUrl || canvas.toDataURL("image/png");
+        }
+        triggerPostcardDownload(url, filename, shouldRevoke);
         btn.classList.remove("is-busy");
         btn.removeAttribute("aria-busy");
         btn.classList.add("is-done");
