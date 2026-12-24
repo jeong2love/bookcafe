@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>정2 BOoK카페:기분따라책한잔</title>
+  <title>오늘의 BOoK카페: 기분 따라 책 한 잔</title>
   <meta name="description" content="오늘 기분에 어울리는 책 한 권과 한 줄 — 기분별 11권씩 총 55권을 실제 책 문장과 출처와 함께 처방해 드려요." />
   <meta name="theme-color" content="#9EB0DC" />
 
   <!-- 공유 미리보기 (카카오톡·SNS) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="정2 BOoK카페" />
-  <meta property="og:title" content="정2 BOoK카페:기분따라책한잔" />
+  <meta property="og:site_name" content="오늘의 BOoK카페" />
+  <meta property="og:title" content="오늘의 BOoK카페: 기분 따라 책 한 잔" />
   <meta property="og:description" content="오늘 기분에 어울리는 책 한 권과 한 줄 — 기분별 11권씩 총 55권을 실제 책 문장과 출처와 함께 처방해 드려요." />
   <meta property="og:url" content="https://jeong2love.github.io/bookcafe/" />
   <meta property="og:image" content="https://jeong2love.github.io/bookcafe/character.png" />
   <meta property="og:image:alt" content="연보라 책을 펼친 나무늘보와 병아리 캐릭터" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="정2 BOoK카페:기분따라책한잔" />
+  <meta name="twitter:title" content="오늘의 BOoK카페: 기분 따라 책 한 잔" />
   <meta name="twitter:description" content="오늘 기분에 어울리는 책 한 권과 한 줄 — 기분별 11권씩 총 55권을 실제 책 문장과 출처와 함께 처방해 드려요." />
   <meta name="twitter:image" content="https://jeong2love.github.io/bookcafe/character.png" />
 
@@ -209,14 +209,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 5px 10px 4px;
+      padding: 4px 8px 3px;
       border-radius: 12px 12px 12px 4px;
       background: linear-gradient(135deg, #8B7FF6 0%, #6356DC 100%);
       color: #FFFFFF;
       font-family: "Jua", "Pretendard", sans-serif;
-      font-size: 19px;
+      font-size: clamp(14px, 3.9vw, 17px);
       font-weight: 400;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
       transform: rotate(-4deg) translateY(-1px);
       box-shadow:
         0 5px 12px rgba(99, 86, 220, 0.3),
@@ -328,8 +330,9 @@
     }
 
     .logo-lockup.is-compact .logo-badge {
-      font-size: 13px;
-      padding: 3px 6px 2px;
+      font-size: 11.5px;
+      padding: 2px 5px 1px;
+      letter-spacing: -0.05em;
     }
 
     .logo-lockup.is-compact .logo-book {
@@ -1229,6 +1232,257 @@
       0% { height: 4px; opacity: 0.7; }
       100% { height: 13px; opacity: 1; }
     }
+
+    /* ===== Store upgrade: random pick · font size · copy quote · custom books ===== */
+    .random-row {
+      margin: 0 0 12px;
+    }
+
+    .random-pick-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.62);
+      background: linear-gradient(135deg, rgba(149, 136, 245, 0.94) 0%, rgba(106, 90, 224, 0.94) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      color: #FFFFFF;
+      font-family: "Pretendard", sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(96, 86, 196, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .random-pick-btn:active {
+      transform: scale(0.97);
+      filter: brightness(1.06);
+    }
+
+    .random-pick-btn svg {
+      flex: 0 0 auto;
+    }
+
+    .custom-add-link {
+      margin-top: 12px;
+      gap: 0;
+    }
+
+    .custom-add-link svg {
+      flex: 0 0 auto;
+      margin-right: 6px;
+    }
+
+    /* Reader tools: font size toggle + copy quote */
+    .reader-tools {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .font-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      gap: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(72, 76, 138, 0.08);
+    }
+
+    .font-toggle-btn {
+      min-width: 44px;
+      min-height: 38px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: "Pretendard", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+
+    .font-toggle-btn .fs-glyph {
+      font-family: "Hahmlet", serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .font-toggle-btn.is-small .fs-glyph {
+      font-size: 12.5px;
+    }
+
+    .font-toggle-btn[aria-pressed="true"] {
+      background: var(--accent-grad);
+      color: #FFFFFF;
+      box-shadow: 0 5px 12px rgba(106, 90, 224, 0.3);
+    }
+
+    .font-toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .copy-quote-btn {
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-family: "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(72, 76, 138, 0.08);
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .copy-quote-btn:active {
+      transform: scale(0.95);
+    }
+
+    .copy-quote-btn.is-done {
+      background: var(--accent-grad);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Large text mode for easier reading */
+    html[data-fontsize="large"] .quote-text {
+      font-size: clamp(22px, 5.3vw, 27px);
+      line-height: 1.82;
+    }
+
+    html[data-fontsize="large"] .book-title {
+      font-size: clamp(24px, 5.8vw, 30px);
+    }
+
+    html[data-fontsize="large"] .book-meta {
+      font-size: 15.5px;
+    }
+
+    html[data-fontsize="large"] .shelf-item-quote {
+      font-size: 16px;
+    }
+
+    html[data-fontsize="large"] .quote-block {
+      padding: 24px 20px;
+    }
+
+    /* Cover placeholder for custom books without a cover image */
+    .cover-wrap.is-placeholder {
+      position: relative;
+      background: linear-gradient(155deg, #8FA1DE 0%, #A9A2E6 52%, #CFC8F4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 2 / 3;
+    }
+
+    .cover-wrap.is-placeholder::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 9px;
+      background: linear-gradient(90deg, rgba(60, 54, 120, 0.28), rgba(255, 255, 255, 0.22));
+    }
+
+    .cover-placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 8px 10px 14px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    .cover-placeholder-inner svg {
+      opacity: 0.94;
+    }
+
+    .cover-placeholder-title {
+      font-family: "Hahmlet", serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 4px rgba(64, 56, 140, 0.35);
+    }
+
+    .shelf-cover-ph {
+      width: 50px;
+      aspect-ratio: 2 / 3;
+      border-radius: 6px 8px 8px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 14px rgba(72, 76, 138, 0.18);
+      background: linear-gradient(155deg, #8FA1DE 0%, #A9A2E6 52%, #CFC8F4 100%);
+      color: #FFFFFF;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Copy toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 10px);
+      z-index: 60;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(38, 34, 78, 0.9);
+      color: #FFFFFF;
+      font-family: "Pretendard", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 10px 24px rgba(38, 34, 78, 0.32);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body>
@@ -1240,8 +1494,8 @@
         <div class="hero-banner">
           <div class="hero-copy">
             <div class="hero-kicker">오늘 마음에<br/>어울리는 책 한 줄</div>
-            <p class="hero-desc">기분마다 11권씩 골라 실제 책 문장과 확인된 페이지 출처를 담았어요.</p>
-            <span class="hero-stat-pill">총 55권 처방</span>
+            <p class="hero-desc" id="heroDesc">기분마다 11권씩 골라 실제 책 문장과 확인된 페이지 출처를 담았어요.</p>
+            <span class="hero-stat-pill" id="heroStat">총 55권 처방</span>
           </div>
           <div class="hero-arch-frame" aria-hidden="true">
             <span class="hero-arch-label">Read slowly</span>
@@ -1249,7 +1503,15 @@
           </div>
         </div>
 
+        <div class="random-row">
+          <button type="button" class="random-pick-btn" id="randomPickBtn" aria-label="오늘의 한 권 뽑기 — 전체 책 중 한 권을 무작위로 열어요">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+            오늘의 한 권 뽑기
+          </button>
+        </div>
+
         <div class="mood-stack" id="moodStack"></div>
+
       </section>
 
       <section class="reader-pane" aria-live="polite">
@@ -1276,6 +1538,8 @@
     </span>
     <span id="bgmLabel">카페 음악</span>
   </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const MOODS = {
@@ -1923,6 +2187,79 @@
 
     const MOOD_KEYS = ["comfort", "flutter", "worry", "calm", "courage"];
     const FAV_PREFIX = "moodlib_fav_";
+    const CUSTOM_PREFIX = "moodlib_custom_";
+    const FONTSIZE_KEY = "moodlib_fontsize";
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // 내 피클이 추가해 준 취향 책: moodlib_custom_<id> 키마다 책 한 권 (JSON 문자열)
+    function loadCustomBooks() {
+      const entries = [];
+      const seenIds = new Set();
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key.indexOf(CUSTOM_PREFIX) !== 0) continue;
+          let data = null;
+          try {
+            data = JSON.parse(localStorage.getItem(key));
+          } catch (parseErr) {
+            data = null;
+          }
+          if (!data || typeof data !== "object") continue;
+          const moodKey = typeof data.mood === "string" ? data.mood.trim() : "";
+          if (!MOODS[moodKey]) continue;
+          const title = String(data.title == null ? "" : data.title).trim();
+          if (!title) continue;
+          const rawId = String(data.id == null ? "" : data.id).trim() || ("custom_" + key.slice(CUSTOM_PREFIX.length));
+          if (seenIds.has(rawId)) continue;
+          seenIds.add(rawId);
+          entries.push({
+            moodKey,
+            key,
+            book: {
+              id: rawId,
+              title,
+              cover: typeof data.cover === "string" ? data.cover.trim() : "",
+              author: String(data.author == null ? "" : data.author).trim() || "지은이 미상",
+              publisher: String(data.publisher == null ? "" : data.publisher).trim(),
+              page: String(data.page == null ? "" : data.page).trim() || "쪽수 미확인",
+              verified: data.verified === true,
+              quote: String(data.quote == null ? "" : data.quote).trim(),
+              note: String(data.note == null ? "" : data.note).trim(),
+              isCustom: true
+            }
+          });
+        }
+      } catch (storageErr) {
+        // 저장소를 못 쓰는 환경이면 기본 책만으로 동작
+      }
+      entries.sort((a, b) => a.key.localeCompare(b.key));
+      entries.slice().reverse().forEach(entry => MOODS[entry.moodKey].books.unshift(entry.book));
+      return entries.length;
+    }
+
+    const customBookCount = loadCustomBooks();
+
+    function applyFontSize(size) {
+      const next = size === "large" ? "large" : "normal";
+      document.documentElement.setAttribute("data-fontsize", next);
+      return next;
+    }
+
+    let currentFontSize = "normal";
+    try {
+      currentFontSize = applyFontSize(localStorage.getItem(FONTSIZE_KEY) || "normal");
+    } catch (fontStorageErr) {
+      currentFontSize = applyFontSize("normal");
+    }
 
     let currentMood = sessionStorage.getItem("moodlib_mood") || "comfort";
     if (!MOODS[currentMood]) currentMood = "comfort";
@@ -1996,9 +2333,9 @@
             HOME
           </button>
           <div class="brand-group">
-            <h1 class="logo-lockup is-compact" aria-label="정2 BOoK카페:기분따라책한잔">
+            <h1 class="logo-lockup is-compact" aria-label="오늘의 BOoK카페: 기분 따라 책 한 잔">
               <span class="logo-line-main">
-                <span class="logo-badge">정2</span>
+                <span class="logo-badge">오늘의</span>
                 <span class="logo-book">B<span class="logo-glasses" aria-hidden="true"><span class="logo-lens big"></span><span class="logo-bridge"></span><span class="logo-lens small"></span></span><span class="logo-letter-k">K</span></span>
                 <span class="logo-cafe">카페</span>
               </span>
@@ -2035,9 +2372,9 @@
 
       topbar.innerHTML = `
         <div class="brand-group" style="flex:1; min-width:0; align-items:center;">
-          <h1 class="logo-lockup" aria-label="정2 BOoK카페:기분따라책한잔">
+          <h1 class="logo-lockup" aria-label="오늘의 BOoK카페: 기분 따라 책 한 잔">
             <span class="logo-line-main">
-              <span class="logo-badge">정2</span>
+              <span class="logo-badge">오늘의</span>
               <span class="logo-book">B<span class="logo-glasses" aria-hidden="true"><span class="logo-lens big"></span><span class="logo-bridge"></span><span class="logo-lens small"></span></span><span class="logo-letter-k">K</span></span>
               <span class="logo-cafe">카페</span>
             </span>
@@ -2085,12 +2422,35 @@
       });
     }
 
+    function coverHtmlFor(book) {
+      const title = escapeHtml(book.title);
+      const coverSrc = typeof book.cover === "string" ? book.cover.trim() : "";
+      if (coverSrc) {
+        return `
+            <div class="cover-wrap">
+              <img class="cover-img" src="${escapeHtml(coverSrc)}" alt="《${title}》 표지" />
+            </div>`;
+      }
+      return `
+            <div class="cover-wrap is-placeholder" role="img" aria-label="《${title}》 기본 표지">
+              <div class="cover-placeholder-inner">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"></path><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"></path></svg>
+                <span class="cover-placeholder-title">${title}</span>
+              </div>
+            </div>`;
+    }
+
     function renderReader() {
       const moodObj = MOODS[currentMood];
       const idx = ((currentIndex % moodObj.books.length) + moodObj.books.length) % moodObj.books.length;
       currentIndex = idx;
       const book = moodObj.books[idx];
       const saved = isFav(book.id);
+      const title = escapeHtml(book.title);
+      const author = escapeHtml(book.author);
+      const publisher = escapeHtml((book.publisher || "").trim() || "출판사 미상");
+      const page = escapeHtml(book.page);
+      const quote = escapeHtml(book.quote);
 
       readerSheet.innerHTML = `
         <div>
@@ -2106,21 +2466,30 @@
           </div>
 
           <div class="book-showcase">
-            <div class="cover-wrap">
-              <img class="cover-img" src="${book.cover}" alt="《${book.title}》 표지" />
-            </div>
+            ${coverHtmlFor(book)}
             <div class="book-header">
-              <h2 class="book-title">《${book.title}》</h2>
-              <p class="book-meta">${book.author} 지음 · ${book.publisher}</p>
+              <h2 class="book-title">《${title}》</h2>
+              <p class="book-meta">${author} 지음 · ${publisher}</p>
               <div class="source-row">
-                <span class="source-pill ${book.verified ? "" : "unverified"}">출처 · ${book.page}</span>
+                <span class="source-pill ${book.verified ? "" : "unverified"}">출처 · ${page}</span>
               </div>
             </div>
           </div>
 
+          <div class="reader-tools">
+            <div class="font-toggle" role="group" aria-label="글자 크기 조절">
+              <button type="button" class="font-toggle-btn is-small" data-fontsize="normal" aria-pressed="${currentFontSize === "normal"}" aria-label="보통 글자 크기"><span class="fs-glyph">가</span>보통</button>
+              <button type="button" class="font-toggle-btn" data-fontsize="large" aria-pressed="${currentFontSize === "large"}" aria-label="크게 글자 크기"><span class="fs-glyph">가+</span>크게</button>
+            </div>
+            <button type="button" class="copy-quote-btn" id="copyQuoteBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              문구 복사
+            </button>
+          </div>
+
           <div class="quote-block">
             <span class="quote-mark" aria-hidden="true">“</span>
-            <p class="quote-text">${book.quote}</p>
+            <p class="quote-text">${quote}</p>
           </div>
         </div>
 
@@ -2133,6 +2502,71 @@
       `;
 
       document.getElementById("inlineFavBtn").addEventListener("click", () => toggleFav(book.id));
+      readerSheet.querySelectorAll(".font-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFontSize = applyFontSize(btn.dataset.fontsize);
+          try {
+            localStorage.setItem(FONTSIZE_KEY, currentFontSize);
+          } catch (fontStorageErr) {}
+          syncFontToggleUI();
+        });
+      });
+      document.getElementById("copyQuoteBtn").addEventListener("click", () => copyQuote(book));
+    }
+
+    function syncFontToggleUI() {
+      readerSheet.querySelectorAll(".font-toggle-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.fontsize === currentFontSize ? "true" : "false");
+      });
+    }
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("is-show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-show"), 1800);
+    }
+
+    function copyQuote(book) {
+      const text = `"${book.quote}"\n— ${book.title} (${book.author}, ${book.page})`;
+      const btn = document.getElementById("copyQuoteBtn");
+      const onDone = () => {
+        showToast("문구를 복사했어요");
+        if (btn) {
+          btn.classList.add("is-done");
+          window.setTimeout(() => btn.classList.remove("is-done"), 1800);
+        }
+      };
+      const fallbackCopy = () => {
+        let ok = false;
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (copyErr) {
+          ok = false;
+        }
+        if (ok) onDone();
+        else showToast("복사가 안 됐어요. 길게 눌러 복사해 주세요");
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(onDone).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
 
     function stepBook(delta) {
@@ -2269,20 +2703,28 @@
             <button type="button" class="pill-nav" style="flex:0 0 auto; min-height:44px;" id="shelfBackBtn">목록으로</button>
           </div>
           <div class="shelf-list">
-            ${items.map(item => `
+            ${items.map(item => {
+              const btitle = escapeHtml(item.book.title);
+              const bcover = typeof item.book.cover === "string" ? item.book.cover.trim() : "";
+              const bfirst = escapeHtml(Array.from(String(item.book.title || ""))[0] || "책");
+              const coverTag = bcover
+                ? `<img class="shelf-cover" src="${escapeHtml(bcover)}" alt="《${btitle}》 표지" />`
+                : `<div class="shelf-cover-ph" aria-hidden="true">${bfirst}</div>`;
+              return `
               <button type="button" class="shelf-item" data-jump-mood="${item.moodKey}" data-jump-idx="${item.idx}">
                 <div class="shelf-item-row">
-                  <img class="shelf-cover" src="${item.book.cover}" alt="《${item.book.title}》 표지" />
+                  ${coverTag}
                   <div class="shelf-body">
                     <div class="shelf-item-meta">
-                      <span>${item.moodLabel} · 《${item.book.title}》</span>
+                      <span>${item.moodLabel} · 《${btitle}》</span>
                     </div>
-                    <div class="shelf-item-quote">“${item.book.quote.replace(/\n/g, " ")}”</div>
-                    <div class="shelf-item-src">${item.book.author} · ${item.book.publisher} · ${item.book.page}</div>
+                    <div class="shelf-item-quote">“${escapeHtml(item.book.quote).replace(/\n/g, " ")}”</div>
+                    <div class="shelf-item-src">${escapeHtml(item.book.author)} · ${escapeHtml(item.book.publisher)} · ${escapeHtml(item.book.page)}</div>
                   </div>
                 </div>
               </button>
-            `).join("")}
+            `;
+            }).join("")}
           </div>
         `;
       }
@@ -2320,8 +2762,33 @@
       }
     }
 
+    function renderHeroCounts() {
+      const heroDesc = document.getElementById("heroDesc");
+      const heroStat = document.getElementById("heroStat");
+      const total = MOOD_KEYS.reduce((sum, mk) => sum + MOODS[mk].books.length, 0);
+      if (heroStat) heroStat.textContent = `총 ${total}권 처방`;
+      if (heroDesc && customBookCount > 0) {
+        heroDesc.textContent = `기본 55권에 내 취향 책 ${customBookCount}권을 더했어요. 실제 책 문장과 확인된 출처를 담았어요.`;
+      }
+    }
+
+    function pickRandomBook() {
+      const pool = [];
+      MOOD_KEYS.forEach(mk => {
+        MOODS[mk].books.forEach((book, idx) => pool.push({ mk, idx, id: book.id }));
+      });
+      if (!pool.length) return;
+      const curList = MOODS[currentMood].books;
+      const curBook = curList[((currentIndex % curList.length) + curList.length) % curList.length];
+      let candidates = pool.filter(p => !curBook || p.id !== curBook.id);
+      if (!candidates.length) candidates = pool;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      selectMood(pick.mk, pick.idx, window.innerWidth < 760);
+    }
+
     function renderAll() {
       appShell.setAttribute("data-view", currentView);
+      renderHeroCounts();
       renderTopbar();
       renderMoodStack();
       renderReader();
@@ -2329,6 +2796,11 @@
     }
 
     renderAll();
+
+    const randomPickBtn = document.getElementById("randomPickBtn");
+    if (randomPickBtn) {
+      randomPickBtn.addEventListener("click", pickRandomBook);
+    }
 
     // Cafe background music toggle
     const cafeBgm = document.getElementById("cafeBgm");
