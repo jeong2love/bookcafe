@@ -1746,6 +1746,315 @@
         max-height: min(46dvh, 420px);
       }
     }
+
+    /* ===== 내 한 줄 메모 · 찜 (2026-12-26) ===== */
+    .quote-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .quote-top .quote-mark {
+      margin-bottom: 0;
+    }
+
+    .heart-btn {
+      flex-shrink: 0;
+      min-width: 44px;
+      min-height: 44px;
+      margin: -12px -10px -8px 0;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink-soft);
+      font-family: "Pretendard", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(72, 76, 138, 0.08);
+      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .heart-btn svg {
+      flex: 0 0 auto;
+    }
+
+    .heart-btn:active {
+      transform: scale(0.94);
+    }
+
+    .heart-btn.is-fav {
+      background: linear-gradient(135deg, #F6A5B8 0%, #E86E92 100%);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(232, 110, 146, 0.34);
+    }
+
+    .memo-panel {
+      margin-top: 14px;
+      padding: 15px 16px 12px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(72, 76, 138, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .memo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .memo-title {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .memo-title svg {
+      flex: 0 0 auto;
+      color: var(--accent);
+    }
+
+    .memo-saved-mark {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(94, 145, 123, 0.14);
+      color: #3F6D59;
+      font-family: "Pretendard", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .memo-saved-mark.is-show {
+      display: inline-flex;
+    }
+
+    .memo-input {
+      width: 100%;
+      min-height: 66px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(114, 122, 180, 0.26);
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--ink);
+      font-family: "Pretendard", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+      word-break: keep-all;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .memo-input::placeholder {
+      color: rgba(79, 86, 122, 0.62);
+      font-weight: 500;
+    }
+
+    .memo-input:focus {
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(106, 90, 224, 0.16);
+    }
+
+    html[data-fontsize="large"] .memo-input {
+      font-size: 15.5px;
+    }
+
+    .memo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .memo-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .memo-count.is-near {
+      color: #B8526E;
+    }
+
+    .memo-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .memo-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: var(--accent-grad);
+      color: #FFFFFF;
+      font-family: "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(106, 90, 224, 0.26);
+      transition: transform 0.14s ease, filter 0.16s ease, opacity 0.16s ease, background 0.2s ease;
+    }
+
+    .memo-btn:active {
+      transform: scale(0.95);
+    }
+
+    .memo-btn.ghost {
+      background: rgba(255, 255, 255, 0.74);
+      border-color: rgba(114, 122, 180, 0.26);
+      color: var(--ink-soft);
+      box-shadow: none;
+      padding: 0 13px;
+    }
+
+    .memo-btn.is-done {
+      background: linear-gradient(135deg, #7FB59D 0%, #5E917B 100%);
+      box-shadow: 0 6px 14px rgba(63, 109, 89, 0.26);
+    }
+
+    .memo-btn[hidden] {
+      display: none;
+    }
+
+    .memo-include {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0 4px 0 2px;
+      font-family: "Pretendard", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--denim);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .memo-include[hidden] {
+      display: none;
+    }
+
+    .memo-include input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      border-radius: 7px;
+      border: 1.5px solid rgba(106, 90, 224, 0.42);
+      background: rgba(255, 255, 255, 0.86);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .memo-include input::after {
+      content: "";
+      width: 11px;
+      height: 6px;
+      border-left: 2.4px solid #FFFFFF;
+      border-bottom: 2.4px solid #FFFFFF;
+      transform: rotate(-45deg) translate(1px, -1px) scale(0);
+      transition: transform 0.14s ease;
+    }
+
+    .memo-include input:checked {
+      background: var(--accent-grad);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .memo-include input:checked::after {
+      transform: rotate(-45deg) translate(1px, -1px) scale(1);
+    }
+
+    .shelf-item:focus-visible {
+      outline: 2.5px solid rgba(106, 90, 224, 0.6);
+      outline-offset: 2px;
+    }
+
+    .memo-include input:focus-visible,
+    .memo-btn:focus-visible,
+    .heart-btn:focus-visible {
+      outline: 2.5px solid rgba(106, 90, 224, 0.6);
+      outline-offset: 2px;
+    }
+
+    /* 책갈피 화면 안 ‘내 한 줄 메모’ */
+    .shelf-section-title {
+      margin: 8px 2px 0;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .shelf-note {
+      margin-top: 1px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: rgba(226, 125, 151, 0.1);
+      border: 1px solid rgba(226, 125, 151, 0.22);
+      font-family: "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #5A3441;
+      word-break: keep-all;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .shelf-note .note-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #B8526E;
+      line-height: 1.75;
+    }
+
+    html[data-fontsize="large"] .shelf-note {
+      font-size: 14.5px;
+    }
   </style>
 </head>
 <body>
@@ -3078,6 +3387,12 @@
     const FAV_PREFIX = "moodlib_fav_";
     const CUSTOM_PREFIX = "moodlib_custom_";
     const FONTSIZE_KEY = "moodlib_fontsize";
+    // 내 한 줄 메모(책마다 1개) · 엽서에 내 메모 포함 여부(책마다, 기본 ON) — 기존 moodlib_fav_<id> 찜/책갈피는 그대로 사용
+    const NOTE_PREFIX = "moodlib_note_";
+    const NOTE_INCLUDE_PREFIX = "moodlib_note_ep_";
+    const NOTE_MAX = 100;
+    let memoDraftBookId = null;
+    let memoDraftText = null;
 
     function escapeHtml(value) {
       return String(value == null ? "" : value)
@@ -3167,12 +3482,73 @@
     }
 
     function toggleFav(bookId) {
-      if (isFav(bookId)) {
+      const wasFav = isFav(bookId);
+      if (wasFav) {
         localStorage.removeItem(FAV_PREFIX + bookId);
       } else {
         localStorage.setItem(FAV_PREFIX + bookId, "1");
       }
       renderAll();
+      showToast(wasFav ? "찜을 해제했어요" : "찜한 문장에 담았어요");
+    }
+
+    // ===== 내 한 줄 메모 저장소 (책마다 moodlib_note_<bookId>) =====
+    function getNote(bookId) {
+      try {
+        const raw = localStorage.getItem(NOTE_PREFIX + bookId);
+        return raw == null ? "" : String(raw).trim();
+      } catch (noteErr) {
+        return "";
+      }
+    }
+
+    function saveNote(bookId, text) {
+      const clean = String(text == null ? "" : text).replace(/\r\n/g, "\n").trim().slice(0, NOTE_MAX);
+      try {
+        if (clean) localStorage.setItem(NOTE_PREFIX + bookId, clean);
+        else localStorage.removeItem(NOTE_PREFIX + bookId);
+      } catch (noteErr) {}
+      return clean;
+    }
+
+    function removeNote(bookId) {
+      try {
+        localStorage.removeItem(NOTE_PREFIX + bookId);
+        localStorage.removeItem(NOTE_INCLUDE_PREFIX + bookId);
+      } catch (noteErr) {}
+    }
+
+    function isNoteIncludedInPostcard(bookId) {
+      try {
+        return localStorage.getItem(NOTE_INCLUDE_PREFIX + bookId) !== "0";
+      } catch (noteErr) {
+        return true;
+      }
+    }
+
+    function setNoteIncludedInPostcard(bookId, on) {
+      try {
+        if (on) localStorage.removeItem(NOTE_INCLUDE_PREFIX + bookId);
+        else localStorage.setItem(NOTE_INCLUDE_PREFIX + bookId, "0");
+      } catch (noteErr) {}
+    }
+
+    // 책갈피 화면에 함께 모아 보여 줄 항목: 찜한 책 + 메모만 남긴 책
+    function getAllShelfEntries() {
+      const entries = [];
+      for (const mk of MOOD_KEYS) {
+        const moodObj = MOODS[mk];
+        moodObj.books.forEach((book, idx) => {
+          const fav = isFav(book.id);
+          const note = getNote(book.id);
+          if (fav || note) entries.push({ moodKey: mk, moodLabel: moodObj.label, idx, book, fav, note });
+        });
+      }
+      return entries;
+    }
+
+    function refreshShelf() {
+      if (currentView === "shelf") renderShelf();
     }
 
     function getAllFavBooks() {
@@ -3192,6 +3568,14 @@
       return `
         <svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+      `;
+    }
+
+    function heartIcon(filled) {
+      return `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
         </svg>
       `;
     }
@@ -3340,6 +3724,11 @@
       const publisher = escapeHtml((book.publisher || "").trim() || "출판사 미상");
       const page = escapeHtml(book.page);
       const quote = escapeHtml(book.quote);
+      const noteSaved = getNote(book.id);
+      const noteDraft = (memoDraftBookId === book.id && memoDraftText !== null) ? memoDraftText : noteSaved;
+      const noteLen = noteDraft.length;
+      const noteDirty = noteDraft.trim() !== noteSaved;
+      const noteIncluded = isNoteIncludedInPostcard(book.id);
 
       readerSheet.innerHTML = `
         <div>
@@ -3383,9 +3772,37 @@
           </div>
 
           <div class="quote-block">
-            <span class="quote-mark" aria-hidden="true">“</span>
+            <div class="quote-top">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <button type="button" class="heart-btn ${saved ? "is-fav" : ""}" id="heartBtn" aria-pressed="${saved}" aria-label="${saved ? "이 문장 찜 해제" : "이 문장 찜하기"}">
+                ${heartIcon(saved)}
+                <span id="heartLabel">${saved ? "찜했어요" : "찜"}</span>
+              </button>
+            </div>
             <p class="quote-text">${quote}</p>
           </div>
+
+          <section class="memo-panel" aria-label="내 한 줄 메모">
+            <div class="memo-head">
+              <span class="memo-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                내 한 줄 메모
+              </span>
+              <span class="memo-saved-mark ${noteSaved && !noteDirty ? "is-show" : ""}" id="memoSavedMark">✓ 저장됨</span>
+            </div>
+            <textarea class="memo-input" id="memoInput" rows="2" maxlength="${NOTE_MAX}" placeholder="이 문장을 읽고 떠오른 생각을 남겨 보세요 (최대 100자)" aria-label="내 한 줄 메모 입력">${escapeHtml(noteDraft)}</textarea>
+            <div class="memo-foot">
+              <span class="memo-count ${noteLen >= NOTE_MAX ? "is-near" : ""}" id="memoCount">${noteLen}/${NOTE_MAX}</span>
+              <div class="memo-actions">
+                <button type="button" class="memo-btn ghost" id="memoDeleteBtn" ${noteSaved ? "" : "hidden"}>삭제</button>
+                <button type="button" class="memo-btn" id="memoSaveBtn">저장</button>
+              </div>
+            </div>
+            <label class="memo-include" id="memoIncludeWrap" ${noteSaved ? "" : "hidden"}>
+              <input type="checkbox" id="memoIncludeToggle" ${noteIncluded ? "checked" : ""} />
+              <span>엽서에 내 메모 포함</span>
+            </label>
+          </section>
         </div>
 
         <div class="swipe-footer" aria-label="좌우로 밀어서 다른 책 보기">
@@ -3397,6 +3814,8 @@
       `;
 
       document.getElementById("inlineFavBtn").addEventListener("click", () => toggleFav(book.id));
+      const heartBtn = document.getElementById("heartBtn");
+      if (heartBtn) heartBtn.addEventListener("click", () => toggleFav(book.id));
       readerSheet.querySelectorAll(".font-toggle-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           currentFontSize = applyFontSize(btn.dataset.fontsize);
@@ -3408,6 +3827,99 @@
       });
       document.getElementById("copyQuoteBtn").addEventListener("click", () => copyQuote(book));
       document.getElementById("saveImageBtn").addEventListener("click", () => saveBookPostcard(currentMood, book));
+
+      // ===== 내 한 줄 메모 입력 · 저장 · 삭제 · 엽서 포함 토글 =====
+      const memoInput = document.getElementById("memoInput");
+      const memoCount = document.getElementById("memoCount");
+      const memoSaveBtn = document.getElementById("memoSaveBtn");
+      const memoDeleteBtn = document.getElementById("memoDeleteBtn");
+      const memoSavedMark = document.getElementById("memoSavedMark");
+      const memoIncludeWrap = document.getElementById("memoIncludeWrap");
+      const memoIncludeToggle = document.getElementById("memoIncludeToggle");
+
+      function syncMemoUI() {
+        if (!memoInput) return;
+        if (memoInput.value.length > NOTE_MAX) memoInput.value = memoInput.value.slice(0, NOTE_MAX);
+        const val = memoInput.value;
+        const savedNow = getNote(book.id);
+        const dirty = val.trim() !== savedNow;
+        if (memoCount) {
+          memoCount.textContent = `${val.length}/${NOTE_MAX}`;
+          memoCount.classList.toggle("is-near", val.length >= NOTE_MAX);
+        }
+        if (memoSavedMark) memoSavedMark.classList.toggle("is-show", !!savedNow && !dirty);
+        if (memoDeleteBtn) memoDeleteBtn.hidden = !savedNow;
+        if (memoIncludeWrap) memoIncludeWrap.hidden = !savedNow;
+        if (memoIncludeToggle) memoIncludeToggle.checked = isNoteIncludedInPostcard(book.id);
+      }
+
+      if (memoInput) {
+        memoInput.addEventListener("input", () => {
+          memoDraftBookId = book.id;
+          memoDraftText = memoInput.value.slice(0, NOTE_MAX);
+          syncMemoUI();
+        });
+        memoInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault();
+            if (memoSaveBtn) memoSaveBtn.click();
+          }
+        });
+      }
+      if (memoSaveBtn) {
+        memoSaveBtn.addEventListener("click", () => {
+          if (!memoInput) return;
+          const raw = memoInput.value.replace(/\r\n/g, "\n").trim().slice(0, NOTE_MAX);
+          const had = getNote(book.id);
+          if (!raw) {
+            if (had) {
+              removeNote(book.id);
+              memoDraftBookId = null;
+              memoDraftText = null;
+              memoInput.value = "";
+              syncMemoUI();
+              refreshShelf();
+              showToast("한 줄 메모를 삭제했어요");
+            } else {
+              showToast("메모를 먼저 적어 주세요");
+            }
+            return;
+          }
+          saveNote(book.id, raw);
+          memoDraftBookId = null;
+          memoDraftText = null;
+          memoInput.value = raw;
+          syncMemoUI();
+          refreshShelf();
+          memoSaveBtn.classList.add("is-done");
+          memoSaveBtn.textContent = "저장됨";
+          window.setTimeout(() => {
+            if (memoSaveBtn.isConnected) {
+              memoSaveBtn.classList.remove("is-done");
+              memoSaveBtn.textContent = "저장";
+            }
+          }, 1600);
+          showToast("한 줄 메모를 저장했어요");
+        });
+      }
+      if (memoDeleteBtn) {
+        memoDeleteBtn.addEventListener("click", () => {
+          if (!getNote(book.id)) return;
+          removeNote(book.id);
+          memoDraftBookId = null;
+          memoDraftText = null;
+          if (memoInput) memoInput.value = "";
+          syncMemoUI();
+          refreshShelf();
+          showToast("한 줄 메모를 삭제했어요");
+        });
+      }
+      if (memoIncludeToggle) {
+        memoIncludeToggle.addEventListener("change", () => {
+          setNoteIncludedInPostcard(book.id, memoIncludeToggle.checked);
+          showToast(memoIncludeToggle.checked ? "엽서에 내 메모를 함께 담아요" : "엽서에서 내 메모를 빼요");
+        });
+      }
     }
 
     function syncFontToggleUI() {
@@ -3470,6 +3982,9 @@
     const POSTCARD_H = 1350;
     const POSTCARD_SERIF = '"Hahmlet", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif';
     const POSTCARD_SANS = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+
+    // 엽서 워터마크용 나무늘보 라인아트 심볼 (선명한 라인아트 · 배경 투명 · 선 색 #926F65 · 201×192 PNG data URI)
+    const POSTCARD_SLOTH_SYMBOL = "data:image/png;base64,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";
 
     // 기분별 파스텔 색감 (배경 그라데이션 · 포인트 컬러)
     const POSTCARD_PALETTES = {
@@ -3933,6 +4448,86 @@
       return { size, lineHeight, lines, height: lines.length * lineHeight };
     }
 
+    // ===== 엽서 하단 '내 한 줄 메모' =====
+    function fitPostcardMemo(ctx, memoText, maxWidth) {
+      let size = 27;
+      let lines = [];
+      for (; size >= 19; size -= 1) {
+        ctx.font = `500 ${size}px ${POSTCARD_SERIF}`;
+        lines = wrapPostcardText(ctx, memoText, maxWidth);
+        if (lines.length <= 3) break;
+      }
+      if (size < 19) size = 19;
+      ctx.font = `500 ${size}px ${POSTCARD_SERIF}`;
+      if (lines.length > 3) {
+        const clipped = lines.slice(0, 3);
+        let last = clipped[2];
+        while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) {
+          last = last.slice(0, -1);
+        }
+        clipped[2] = last.replace(/[\s,.:;]+$/g, "") + "…";
+        lines = clipped;
+      }
+      const lineHeight = Math.round(size * 1.6);
+      return { size, lineHeight, lines, textHeight: lines.length * lineHeight };
+    }
+
+    function measurePostcardMemoBox(ctx, memoText) {
+      const boxW = 800;
+      const padX = 36;
+      const labelH = 26;
+      const gap = 8;
+      const padTop = 20;
+      const padBottom = 22;
+      const memoLayout = fitPostcardMemo(ctx, memoText, boxW - padX * 2);
+      const boxH = padTop + labelH + gap + memoLayout.textHeight + padBottom;
+      return { boxW, padX, labelH, gap, padTop, padBottom, memoLayout, boxH };
+    }
+
+    function drawPostcardMemo(ctx, memoText, palette, W, boxBottom) {
+      const cx = W / 2;
+      const m = measurePostcardMemoBox(ctx, memoText);
+      const boxX = cx - m.boxW / 2;
+      const boxY = Math.round(boxBottom - m.boxH);
+      const radius = 26;
+
+      ctx.save();
+      postcardRoundRect(ctx, boxX, boxY, m.boxW, m.boxH, radius);
+      ctx.fillStyle = palette.accentSoft;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = palette.hairline;
+      ctx.stroke();
+
+      // 라벨: ✦ 내 한 줄 메모 ✦
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `700 21px ${POSTCARD_SANS}`;
+      const hadSpacing = "letterSpacing" in ctx;
+      if (hadSpacing) ctx.letterSpacing = "2px";
+      const label = "내 한 줄 메모";
+      const labelW = ctx.measureText(label).width;
+      const labelY = boxY + m.padTop + m.labelH / 2;
+      ctx.fillStyle = palette.accentDeep;
+      ctx.globalAlpha = 0.92;
+      ctx.fillText(label, cx, labelY + 1);
+      drawPostcardSparkle(ctx, cx - labelW / 2 - 22, labelY, 8, palette.accent);
+      drawPostcardSparkle(ctx, cx + labelW / 2 + 22, labelY, 8, palette.accent);
+      if (hadSpacing) ctx.letterSpacing = "0px";
+      ctx.globalAlpha = 1;
+
+      // 메모 문구
+      ctx.font = `500 ${m.memoLayout.size}px ${POSTCARD_SERIF}`;
+      ctx.fillStyle = palette.ink;
+      const textTop = boxY + m.padTop + m.labelH + m.gap;
+      m.memoLayout.lines.forEach((line, i) => {
+        ctx.fillText(line, cx, textTop + m.memoLayout.lineHeight * (i + 0.5));
+      });
+      ctx.restore();
+
+      return boxY;
+    }
+
     function srcToDataURL(src) {
       return new Promise((resolve) => {
         if (!src) {
@@ -4037,20 +4632,8 @@
       // 문구 길이에 따라 표지 크기와 인용 문구 영역을 조금씩 조절한다
       const quoteText = String(book.quote || "").trim();
       const quoteLen = quoteText.length;
-      const coverTier = quoteLen > 215
-        ? { top: 226, w: 200, h: 300 }
-        : (quoteLen > 130 ? { top: 230, w: 250, h: 375 } : { top: 238, w: 300, h: 450 });
-      const coverBottom = coverTier.top + coverTier.h;
-      const ornamentY = coverBottom + 26;
-      const quoteTopLimit = ornamentY + 24;
 
-      // 중앙: 책 표지
-      const coverImg = await getPostcardCoverImage(book);
-      drawPostcardCover(ctx, coverImg, book, palette, cx, coverTier.top, coverTier.w, coverTier.h);
-
-      drawPostcardOrnament(ctx, cx, ornamentY, palette);
-
-      // 하단 정보: 제목 / 저자 · 출판사 · 쪽수
+      // 하단 정보 텍스트: 제목 / 저자 · 출판사 · 쪽수
       const authorText = String(book.author || "").trim() || "지은이 미상";
       const publisherText = String(book.publisher || "").trim();
       const pageText = String(book.page || "").trim();
@@ -4062,7 +4645,17 @@
       if (pageText) metaParts.push(pageText);
       const metaText = metaParts.filter(Boolean).join(" · ");
 
-      const metaBottom = 1162;
+      // 저장된 '내 한 줄 메모'가 있고 엽서 포함이 켜져 있으면 하단에 함께 담는다 (기본 ON)
+      const savedMemo = getNote(book.id);
+      const memoText = (savedMemo && isNoteIncludedInPostcard(book.id)) ? savedMemo : "";
+      const memoBoxBottom = 1168;
+      let memoBoxH = 0;
+      if (memoText) {
+        memoBoxH = measurePostcardMemoBox(ctx, memoText).boxH;
+      }
+      const memoTopY = memoText ? memoBoxBottom - memoBoxH : null;
+
+      const metaBottom = memoText ? (memoTopY - 20) : 1162;
       const metaLayout = fitPostcardSmallText(ctx, metaText, 780, 2, 27, 20, (s) => `500 ${s}px ${POSTCARD_SANS}`);
       const metaTop = metaBottom - metaLayout.height;
       const titleBottom = metaTop - 18;
@@ -4070,6 +4663,38 @@
       const titleRaw = "《" + (String(book.title || "").trim() || "제목 미상") + "》";
       const titleLayout = fitPostcardTitle(ctx, titleRaw, contentW);
       const titleTop = titleBottom - titleLayout.height;
+
+      // 표지 크기: 메모가 들어가면 인용 문구·제목과 겹치지 않도록 남은 공간에 맞춰 한 단계씩 줄인다
+      const tierList = quoteLen > 215
+        ? [{ top: 226, w: 200, h: 300 }, { top: 222, w: 167, h: 250 }]
+        : (quoteLen > 130
+          ? [{ top: 230, w: 250, h: 375 }, { top: 226, w: 200, h: 300 }, { top: 222, w: 167, h: 250 }]
+          : [{ top: 238, w: 300, h: 450 }, { top: 230, w: 250, h: 375 }, { top: 226, w: 200, h: 300 }, { top: 222, w: 167, h: 250 }]);
+      let coverTier = tierList[0];
+      if (memoText) {
+        for (const tier of tierList) {
+          if (tier.top + tier.h + 50 <= titleTop - 180) {
+            coverTier = tier;
+            break;
+          }
+        }
+        if (coverTier.top + coverTier.h + 50 > titleTop - 180) {
+          coverTier = tierList[tierList.length - 1];
+        }
+      }
+      const coverBottom = coverTier.top + coverTier.h;
+      const ornamentY = coverBottom + 26;
+      const quoteTopLimit = ornamentY + 24;
+
+      // 중앙: 책 표지
+      const coverImg = await getPostcardCoverImage(book);
+      drawPostcardCover(ctx, coverImg, book, palette, cx, coverTier.top, coverTier.w, coverTier.h);
+
+      drawPostcardOrnament(ctx, cx, ornamentY, palette);
+
+      if (memoText) {
+        drawPostcardMemo(ctx, memoText, palette, W, memoBoxBottom);
+      }
 
       // 인용 문구: 남은 공간에 맞춰 글자 크기 자동 조정
       const quoteMaxH = Math.max(150, titleTop - 30 - quoteTopLimit);
@@ -4098,7 +4723,7 @@
       });
       ctx.restore();
 
-      // 구분선 + 워터마크
+      // 구분선 + 워터마크 (오늘의 BOoK카페  +  나무늘보 라인아트 심볼)
       ctx.save();
       ctx.strokeStyle = palette.divider;
       ctx.lineWidth = 2;
@@ -4106,15 +4731,42 @@
       ctx.moveTo(cx - 110, 1188);
       ctx.lineTo(cx + 110, 1188);
       ctx.stroke();
+      ctx.restore();
 
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
+      const markText = "오늘의 BOoK카페";
+      const markY = 1226;
+      const markSpacing = 2;
+      let markTextW = 0;
+      ctx.save();
       ctx.font = `600 24px ${POSTCARD_SANS}`;
-      if ("letterSpacing" in ctx) ctx.letterSpacing = "2px";
+      if ("letterSpacing" in ctx) ctx.letterSpacing = markSpacing + "px";
+      markTextW = Math.max(0, ctx.measureText(markText).width - markSpacing);
+      ctx.restore();
+      const slothImg = await loadPostcardImage(POSTCARD_SLOTH_SYMBOL);
+      const symH = 44;
+      const symW = slothImg ? symH * (slothImg.width / slothImg.height) : symH;
+      const symGap = 12;
+      const markTotalW = markTextW + symGap + symW;
+      const markLeft = cx - markTotalW / 2;
+
+      // 워터마크 텍스트 (왼쪽)
+      ctx.save();
+      ctx.font = `600 24px ${POSTCARD_SANS}`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = markSpacing + "px";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
       ctx.globalAlpha = 0.82;
       ctx.fillStyle = palette.inkSoft;
-      ctx.fillText("오늘의 BOoK카페 · by Jeong2", cx, 1226);
+      ctx.fillText(markText, markLeft, markY + 1);
       ctx.restore();
+
+      // 나무늘보 라인아트 심볼 (오른쪽 · #926F65 · 투명도 1.0으로 선명하게, 원형 클립·테두리·그림자 없음)
+      if (slothImg) {
+        ctx.save();
+        ctx.globalAlpha = 1.0;
+        ctx.drawImage(slothImg, markLeft + markTextW + symGap, markY - symH / 2, symW, symH);
+        ctx.restore();
+      }
 
       return canvas;
     }
@@ -4372,6 +5024,8 @@
       window.setTimeout(() => {
         currentIndex = (currentIndex + delta + moodObj.books.length) % moodObj.books.length;
         sessionStorage.setItem("moodlib_idx", String(currentIndex));
+        memoDraftBookId = null;
+        memoDraftText = null;
         renderReader();
         renderTopbar();
         readerSheet.classList.remove(outClass);
@@ -4476,33 +5130,22 @@
     })();
 
     function renderShelf() {
-      const items = getAllFavBooks();
-      if (!items.length) {
-        shelfSheet.innerHTML = `
-          <div class="shelf-head">
-            <h2 class="shelf-title">마음에 담아 둔 책갈피</h2>
-            <button type="button" class="pill-nav" style="flex:0 0 auto; min-height:44px;" id="shelfBackBtn">목록으로</button>
-          </div>
-          <div class="shelf-empty">
-            아직 담아 둔 책갈피가 없어요.<br/>
-            마음에 남는 문장을 열어 <strong>저장</strong> 버튼을 눌러 모아 보세요!
-          </div>
-        `;
-      } else {
-        shelfSheet.innerHTML = `
-          <div class="shelf-head">
-            <h2 class="shelf-title">마음에 담아 둔 책갈피 (${items.length})</h2>
-            <button type="button" class="pill-nav" style="flex:0 0 auto; min-height:44px;" id="shelfBackBtn">목록으로</button>
-          </div>
-          <div class="shelf-list">
-            ${items.map(item => {
-              const btitle = escapeHtml(item.book.title);
-              const bcover = typeof item.book.cover === "string" ? item.book.cover.trim() : "";
-              const bfirst = escapeHtml(Array.from(String(item.book.title || ""))[0] || "책");
-              const coverTag = bcover
-                ? `<img class="shelf-cover" src="${escapeHtml(bcover)}" alt="《${btitle}》 표지" />`
-                : `<div class="shelf-cover-ph" aria-hidden="true">${bfirst}</div>`;
-              return `
+      const entries = getAllShelfEntries();
+      const favItems = entries.filter(e => e.fav);
+      const noteOnlyItems = entries.filter(e => !e.fav && e.note);
+      const backBtnHtml = `<button type="button" class="pill-nav" style="flex:0 0 auto; min-height:44px;" id="shelfBackBtn">목록으로</button>`;
+
+      function shelfItemHtml(item) {
+        const btitle = escapeHtml(item.book.title);
+        const bcover = typeof item.book.cover === "string" ? item.book.cover.trim() : "";
+        const bfirst = escapeHtml(Array.from(String(item.book.title || ""))[0] || "책");
+        const coverTag = bcover
+          ? `<img class="shelf-cover" src="${escapeHtml(bcover)}" alt="《${btitle}》 표지" />`
+          : `<div class="shelf-cover-ph" aria-hidden="true">${bfirst}</div>`;
+        const noteHtml = item.note
+          ? `<div class="shelf-note"><span class="note-tag">내 한 줄</span><span>${escapeHtml(item.note).replace(/\n/g, "<br/>")}</span></div>`
+          : "";
+        return `
               <button type="button" class="shelf-item" data-jump-mood="${item.moodKey}" data-jump-idx="${item.idx}">
                 <div class="shelf-item-row">
                   ${coverTag}
@@ -4511,14 +5154,51 @@
                       <span>${item.moodLabel} · 《${btitle}》</span>
                     </div>
                     <div class="shelf-item-quote">“${escapeHtml(item.book.quote).replace(/\n/g, " ")}”</div>
+                    ${noteHtml}
                     <div class="shelf-item-src">${escapeHtml(item.book.author)} · ${escapeHtml(item.book.publisher)} · ${escapeHtml(item.book.page)}</div>
                   </div>
                 </div>
-              </button>
-            `;
-            }).join("")}
+              </button>`;
+      }
+
+      if (!favItems.length && !noteOnlyItems.length) {
+        shelfSheet.innerHTML = `
+          <div class="shelf-head">
+            <h2 class="shelf-title">마음에 담아 둔 책갈피</h2>
+            ${backBtnHtml}
+          </div>
+          <div class="shelf-empty">
+            아직 담아 둔 책갈피가 없어요.<br/>
+            마음에 남는 문장을 열어 <strong>저장</strong> 버튼을 누르거나 <strong>한 줄 메모</strong>를 남겨 보세요!
           </div>
         `;
+      } else {
+        const favSection = favItems.length
+          ? `
+          <div class="shelf-head">
+            <h2 class="shelf-title">마음에 담아 둔 책갈피 (${favItems.length})</h2>
+            ${backBtnHtml}
+          </div>
+          <div class="shelf-list">
+            ${favItems.map(shelfItemHtml).join("")}
+          </div>`
+          : `
+          <div class="shelf-head">
+            <h2 class="shelf-title">마음에 담아 둔 책갈피</h2>
+            ${backBtnHtml}
+          </div>
+          <div class="shelf-empty">
+            아직 찜한 책갈피는 없어요.<br/>
+            아래에 남긴 <strong>내 한 줄 메모</strong>는 그대로 모아 두었어요.
+          </div>`;
+        const noteSection = noteOnlyItems.length
+          ? `
+          <h3 class="shelf-section-title">메모만 남긴 책 (${noteOnlyItems.length})</h3>
+          <div class="shelf-list">
+            ${noteOnlyItems.map(shelfItemHtml).join("")}
+          </div>`
+          : "";
+        shelfSheet.innerHTML = favSection + noteSection;
       }
 
       document.getElementById("shelfBackBtn").addEventListener("click", () => setView("list"));
@@ -4542,6 +5222,8 @@
     function selectMood(moodKey, forcedIdx = 0, goReader = false) {
       currentMood = moodKey;
       currentIndex = forcedIdx;
+      memoDraftBookId = null;
+      memoDraftText = null;
       sessionStorage.setItem("moodlib_mood", currentMood);
       sessionStorage.setItem("moodlib_idx", String(currentIndex));
       renderMoodStack();
