@@ -1747,56 +1747,7 @@
       }
     }
 
-    /* ===== 내 한 줄 메모 · 찜 (2026-12-26) ===== */
-    .quote-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
-    .quote-top .quote-mark {
-      margin-bottom: 0;
-    }
-
-    .heart-btn {
-      flex-shrink: 0;
-      min-width: 44px;
-      min-height: 44px;
-      margin: -12px -10px -8px 0;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.7);
-      color: var(--ink-soft);
-      font-family: "Pretendard", sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(72, 76, 138, 0.08);
-      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .heart-btn svg {
-      flex: 0 0 auto;
-    }
-
-    .heart-btn:active {
-      transform: scale(0.94);
-    }
-
-    .heart-btn.is-fav {
-      background: linear-gradient(135deg, #F6A5B8 0%, #E86E92 100%);
-      border-color: rgba(255, 255, 255, 0.55);
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(232, 110, 146, 0.34);
-    }
-
+    /* ===== 내 한 줄 메모 (2026-12-26) ===== */
     .memo-panel {
       margin-top: 14px;
       padding: 15px 16px 12px;
@@ -2009,8 +1960,7 @@
     }
 
     .memo-include input:focus-visible,
-    .memo-btn:focus-visible,
-    .heart-btn:focus-visible {
+    .memo-btn:focus-visible {
       outline: 2.5px solid rgba(106, 90, 224, 0.6);
       outline-offset: 2px;
     }
@@ -3387,7 +3337,7 @@
     const FAV_PREFIX = "moodlib_fav_";
     const CUSTOM_PREFIX = "moodlib_custom_";
     const FONTSIZE_KEY = "moodlib_fontsize";
-    // 내 한 줄 메모(책마다 1개) · 엽서에 내 메모 포함 여부(책마다, 기본 ON) — 기존 moodlib_fav_<id> 찜/책갈피는 그대로 사용
+    // 내 한 줄 메모(책마다 1개) · 엽서에 내 메모 포함 여부(책마다, 기본 ON) — 기존 moodlib_fav_<id> 책갈피는 그대로 사용
     const NOTE_PREFIX = "moodlib_note_";
     const NOTE_INCLUDE_PREFIX = "moodlib_note_ep_";
     const NOTE_MAX = 100;
@@ -3489,7 +3439,7 @@
         localStorage.setItem(FAV_PREFIX + bookId, "1");
       }
       renderAll();
-      showToast(wasFav ? "찜을 해제했어요" : "찜한 문장에 담았어요");
+      showToast(wasFav ? "책갈피를 해제했어요" : "책갈피에 저장했어요");
     }
 
     // ===== 내 한 줄 메모 저장소 (책마다 moodlib_note_<bookId>) =====
@@ -3533,7 +3483,7 @@
       } catch (noteErr) {}
     }
 
-    // 책갈피 화면에 함께 모아 보여 줄 항목: 찜한 책 + 메모만 남긴 책
+    // 책갈피 화면에 함께 모아 보여 줄 항목: 저장한 책갈피 + 메모만 남긴 책
     function getAllShelfEntries() {
       const entries = [];
       for (const mk of MOOD_KEYS) {
@@ -3568,14 +3518,6 @@
       return `
         <svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-        </svg>
-      `;
-    }
-
-    function heartIcon(filled) {
-      return `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
         </svg>
       `;
     }
@@ -3772,13 +3714,7 @@
           </div>
 
           <div class="quote-block">
-            <div class="quote-top">
-              <span class="quote-mark" aria-hidden="true">“</span>
-              <button type="button" class="heart-btn ${saved ? "is-fav" : ""}" id="heartBtn" aria-pressed="${saved}" aria-label="${saved ? "이 문장 찜 해제" : "이 문장 찜하기"}">
-                ${heartIcon(saved)}
-                <span id="heartLabel">${saved ? "찜했어요" : "찜"}</span>
-              </button>
-            </div>
+            <span class="quote-mark" aria-hidden="true">“</span>
             <p class="quote-text">${quote}</p>
           </div>
 
@@ -3814,8 +3750,6 @@
       `;
 
       document.getElementById("inlineFavBtn").addEventListener("click", () => toggleFav(book.id));
-      const heartBtn = document.getElementById("heartBtn");
-      if (heartBtn) heartBtn.addEventListener("click", () => toggleFav(book.id));
       readerSheet.querySelectorAll(".font-toggle-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           currentFontSize = applyFontSize(btn.dataset.fontsize);
@@ -5188,7 +5122,7 @@
             ${backBtnHtml}
           </div>
           <div class="shelf-empty">
-            아직 찜한 책갈피는 없어요.<br/>
+            아직 담아 둔 책갈피가 없어요.<br/>
             아래에 남긴 <strong>내 한 줄 메모</strong>는 그대로 모아 두었어요.
           </div>`;
         const noteSection = noteOnlyItems.length
