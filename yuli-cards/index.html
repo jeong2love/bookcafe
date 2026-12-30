@@ -1834,6 +1834,50 @@
     color: #7A1F3C;
   }
 
+
+  /* Cute Salmon Sushi "참 잘했어요!" stamp */
+  .sushi-stamp {
+    position: absolute;
+    right: 16px;
+    bottom: 50px;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 3.5px dashed #E06287;
+    background: rgba(255, 253, 247, 0.94);
+    box-shadow: 0 6px 16px rgba(224, 98, 135, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transform: rotate(-11deg);
+    pointer-events: none;
+    z-index: 6;
+    animation: stampDrop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  .sushi-stamp img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid #FDE7CA;
+  }
+  .sushi-stamp span {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 11px;
+    color: #C83E69;
+    line-height: 1;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  @keyframes stampDrop {
+    0% { transform: scale(2.1) rotate(-24deg); opacity: 0; }
+    65% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-11deg); opacity: 1; }
+  }
+
 </style>
 </head>
 <body>
@@ -2620,6 +2664,7 @@
                 </button>
               </div>
             </div>
+            ${done ? `<div class="sushi-stamp" aria-label="참 잘했어요 도장"><img src="icon-192.png?v=2" alt=""><span>참 잘했어요!</span></div>` : ""}
             <div class="flip-hint">카드를 톡 눌러 뜻과 메모 보기</div>
           </article>
 
