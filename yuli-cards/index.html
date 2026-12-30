@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>율이의 영어·일어 복습카드</title>
+<meta name="theme-color" content="#CFEAFB">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="율이 복습카드">
+<style>
+  /*
+    Redesign matching pastel floral Digital Habit Tracker reference:
+    - Soft blush pink (#F7E2E6), sage mint (#DCECE6), gentle lavender (#E4DFF4), warm olive-cream (#EBF0D9)
+    - Airy white rounded surfaces with ultra-soft shadows & delicate hairline borders
+    - Translucent rose/peony & lavender botanical SVG accents
+    - Blush-arch daily progress summary echoing the reference "Daily progress" screen
+    - Alternating pastel rows in list view echoing the reference bottom-right list screen
+    - Gentle plum-charcoal dark mode preserving the soft floral identity
+  */
+  :root {
+    --bg-a: #FBF4F6;
+    --bg-b: #EEF4F1;
+    --bg-c: #F0ECF8;
+    --surface: #FFFFFF;
+    --surface-soft: #F9F5F7;
+    --ink: #2C2733;
+    --ink-sub: #665E70;
+    --line: #E8E1E8;
+
+    --blush: #F8E2E6;
+    --blush-deep: #EABAC4;
+    --blush-ink: #7A3747;
+
+    --mint: #DCECE6;
+    --mint-deep: #A9CFC0;
+    --mint-ink: #285245;
+
+    --lav: #E5E0F5;
+    --lav-deep: #BCB0E0;
+    --lav-ink: #473A72;
+
+    --olive: #ECF1DC;
+    --olive-deep: #C5D2A1;
+    --olive-ink: #3D4F24;
+
+    --star-bg: #FFF3D4;
+    --star-border: #E8B84A;
+    --star-ink: #8C6000;
+
+    --accent: #7A5C94;
+    --accent-soft: #EEE8F6;
+    --accent-border: #CBBCE0;
+
+    --shadow-soft: 0 10px 28px rgba(82, 65, 102, 0.08);
+    --shadow-card: 0 14px 34px rgba(82, 65, 102, 0.10), 0 2px 6px rgba(82, 65, 102, 0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-a: #1C1821;
+      --bg-b: #18201E;
+      --bg-c: #1D1A28;
+      --surface: #26222D;
+      --surface-soft: #2E2936;
+      --ink: #F4EFF6;
+      --ink-sub: #B7AFC2;
+      --line: #3C3546;
+
+      --blush: #3D272D;
+      --blush-deep: #7B4453;
+      --blush-ink: #F9CED7;
+
+      --mint: #20342E;
+      --mint-deep: #4A7D6D;
+      --mint-ink: #CBEBE0;
+
+      --lav: #2E2842;
+      --lav-deep: #6C5D99;
+      --lav-ink: #DDD6F6;
+
+      --olive: #2E3422;
+      --olive-deep: #69794A;
+      --olive-ink: #E0ECC4;
+
+      --star-bg: #3C3118;
+      --star-border: #C89B35;
+      --star-ink: #FFE296;
+
+      --accent: #B79CE0;
+      --accent-soft: #312942;
+      --accent-border: #594A78;
+
+      --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.34);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+      radial-gradient(circle at 8% 12%, var(--blush) 0%, transparent 42%),
+      radial-gradient(circle at 92% 18%, var(--mint) 0%, transparent 40%),
+      radial-gradient(circle at 18% 88%, var(--lav) 0%, transparent 46%),
+      linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
+    background-attachment: fixed;
+  }
+
+  /* Decorative botanical SVG layers */
+  .botanical-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .botanical-top {
+    position: absolute;
+    top: -12px;
+    right: -24px;
+    width: 190px;
+    height: 190px;
+    opacity: 0.65;
+  }
+  .botanical-bottom {
+    position: absolute;
+    bottom: 44px;
+    left: -18px;
+    width: 150px;
+    height: 190px;
+    opacity: 0.55;
+  }
+  @media (prefers-color-scheme: dark) {
+    .botanical-top, .botanical-bottom { opacity: 0.28; }
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 16px calc(96px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header Card echoing Daily Progress screen */
+  .hero-card {
+    background: var(--surface);
+    border: 1.5px solid var(--blush-deep);
+    border-radius: 30px;
+    padding: 20px 18px 16px;
+    box-shadow: var(--shadow-soft), 0 0 0 4px rgba(248, 226, 230, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-sparkle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+  }
+  .hero-sparkle.tr { top: -8px; right: -8px; width: 92px; height: 92px; }
+  .hero-sparkle.bl { bottom: -10px; left: -10px; width: 64px; height: 64px; opacity: 0.45; }
+
+  .hero-icon-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--blush) 0%, var(--lav) 55%, var(--mint) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(122, 92, 148, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+  }
+
+  .hero-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hero-lang-chip {
+    display: inline-flex;
+    align-items: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+  .hero-lang-chip.en {
+    background: var(--mint);
+    color: var(--mint-ink);
+    border: 1px solid var(--mint-deep);
+  }
+  .hero-lang-chip.jp {
+    background: var(--blush);
+    color: var(--blush-ink);
+    border: 1px solid var(--blush-deep);
+  }
+
+  .hero-card h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ink-sub);
+    font-weight: 600;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .hero-icon {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 10px rgba(122, 92, 148, 0.16));
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .hero-sub {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--ink-sub);
+    font-weight: 500;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--lav) 100%);
+    border-radius: 22px;
+    padding: 12px 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat-left {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .hero-stat-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blush-ink);
+  }
+
+  .progress-track {
+    height: 9px;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    .progress-track { background: rgba(255, 255, 255, 0.16); }
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--mint-deep), var(--lav-deep), var(--blush-deep));
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .progress-pill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(82, 65, 102, 0.08);
+  }
+
+  /* Filter & View Switch */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-sub);
+    font-family: "Pretendard", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 42px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(82, 65, 102, 0.05);
+    transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .tab:active { transform: scale(0.96); }
+  .tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+  .tab.active[data-filter="en"] {
+    background: var(--mint);
+    border-color: var(--mint-deep);
+    color: var(--mint-ink);
+  }
+  .tab.active[data-filter="jp"] {
+    background: var(--blush);
+    border-color: var(--blush-deep);
+    color: var(--blush-ink);
+  }
+  .tab.active[data-filter="kana"] {
+    background: var(--lav);
+    border-color: var(--lav-deep);
+    color: var(--lav-ink);
+  }
+  .tab.active[data-filter="star"] {
+    background: var(--star-bg);
+    border-color: var(--star-border);
+    color: var(--star-ink);
+  }
+
+  .view-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    box-shadow: 0 3px 10px rgba(82, 65, 102, 0.05);
+  }
+
+  .view-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: "Pretendard", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    min-height: 36px;
+    cursor: pointer;
+  }
+  .view-btn.active {
+    background: var(--lav);
+    color: var(--lav-ink);
+  }
+
+  /* Deck Stage */
+  .deck-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .deck-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    font-size: 14px;
+    color: var(--ink-sub);
+    font-weight: 600;
+  }
+
+  .shuffle-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: "Pretendard", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(82, 65, 102, 0.05);
+  }
+  .shuffle-btn:active { transform: scale(0.95); }
+
+  /* 3D Flashcard */
+  .card-shell {
+    position: relative;
+    perspective: 1200px;
+  }
+
+  .card-flipper {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 360px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .card-flipper.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: relative;
+    grid-area: 1 / 1;
+    min-height: 360px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 30px;
+    box-shadow: var(--shadow-card);
+    padding: 22px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .card-face::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--mint);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .card-face.jp::before {
+    background: var(--blush);
+  }
+
+  .card-face.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(165deg, var(--surface) 0%, var(--mint) 140%);
+    border-color: var(--mint-deep);
+  }
+  .card-face.back.jp {
+    background: linear-gradient(165deg, var(--surface) 0%, var(--blush) 140%);
+    border-color: var(--blush-deep);
+  }
+
+  .card-top, .card-body, .flip-hint {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .badge-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .lang-badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .lang-badge.en {
+    background: var(--mint);
+    color: var(--mint-ink);
+  }
+  .lang-badge.jp {
+    background: var(--blush);
+    color: var(--blush-ink);
+  }
+
+  .date-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-sub);
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-sub);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.starred {
+    background: var(--star-bg);
+    border-color: var(--star-border);
+    color: var(--star-ink);
+  }
+
+  .top-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .listen-btn {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background: var(--surface);
+    color: var(--accent);
+    font-family: "Pretendard", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(122, 92, 148, 0.08);
+    transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .listen-btn.en {
+    border-color: var(--mint-deep);
+    color: var(--mint-ink);
+  }
+  .listen-btn.jp {
+    border-color: var(--blush-deep);
+    color: var(--blush-ink);
+  }
+  .listen-btn:active { transform: scale(0.94); }
+  .listen-btn.playing {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+    animation: pulseSpeak 1.1s ease-in-out infinite;
+  }
+  .listen-btn.en.playing {
+    background: var(--mint-ink);
+    border-color: var(--mint-ink);
+    color: var(--surface);
+  }
+  .listen-btn.jp.playing {
+    background: var(--blush-ink);
+    border-color: var(--blush-ink);
+    color: var(--surface);
+  }
+
+  @keyframes pulseSpeak {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(122, 92, 148, 0.28); }
+    50% { box-shadow: 0 0 0 7px rgba(122, 92, 148, 0.0); }
+  }
+
+  .card-listen-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .mini-pill.listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .mini-pill.listen.playing {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+
+  .kana-listen-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--blush-deep);
+    background: var(--surface);
+    color: var(--blush-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .kana-listen-btn:active { transform: scale(0.92); }
+  .kana-listen-btn.playing {
+    background: var(--blush-ink);
+    border-color: var(--blush-ink);
+    color: var(--surface);
+  }
+
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 6px 0;
+  }
+
+  .q-block, .a-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .speaker-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-sub);
+  }
+
+  .expr-main {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: clamp(22px, 5.8vw, 29px);
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .expr-answer {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: clamp(19px, 5vw, 24px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--mint-ink);
+    word-break: keep-all;
+  }
+  .card-face.jp .expr-answer {
+    color: var(--blush-ink);
+  }
+
+  .expr-pron {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    display: inline-block;
+    align-self: center;
+    max-width: 100%;
+    padding: 6px 14px;
+    border-radius: 18px;
+    margin-top: 2px;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .expr-pron.ans {
+    background: var(--mint);
+    border-color: transparent;
+    color: var(--mint-ink);
+  }
+  .card-face.jp .expr-pron.ans {
+    background: var(--blush);
+    color: var(--blush-ink);
+  }
+
+  .meaning-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 14px 16px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .meaning-line {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.48;
+  }
+
+  .pron-line {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lav-ink);
+    line-height: 1.45;
+  }
+
+  .note-box {
+    background: var(--olive);
+    color: var(--olive-ink);
+    border-radius: 16px;
+    padding: 11px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .flip-hint {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-sub);
+    font-weight: 600;
+  }
+
+  .mastered-stamp {
+    position: absolute;
+    top: 72px;
+    right: 20px;
+    padding: 4px 11px;
+    border: 1.5px solid var(--mint-deep);
+    background: var(--mint);
+    color: var(--mint-ink);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    transform: rotate(6deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.2s ease;
+  }
+  .card-face.is-done .mastered-stamp {
+    opacity: 0.96;
+  }
+
+  /* Deck Action Controls */
+  .swipe-hint-row {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    letter-spacing: -0.01em;
+    opacity: 0.85;
+    padding: 2px 0 0;
+  }
+
+  .card-shell.swipe-shell {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    will-change: transform, opacity;
+  }
+  .card-shell.swipe-shell.is-dragging {
+    transition: none;
+  }
+  .card-shell.swipe-shell.slide-out-left {
+    transform: translateX(-36%) rotate(-3deg);
+    opacity: 0;
+  }
+  .card-shell.swipe-shell.slide-out-right {
+    transform: translateX(36%) rotate(3deg);
+    opacity: 0;
+  }
+  .card-shell.swipe-shell.enter-from-right {
+    animation: cardEnterRight 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-shell.swipe-shell.enter-from-left {
+    animation: cardEnterLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardEnterRight {
+    from { transform: translateX(22px); opacity: 0.3; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes cardEnterLeft {
+    from { transform: translateX(-22px); opacity: 0.3; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .deck-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .deck-actions .act-btn.primary {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .act-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: "Pretendard", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 50px;
+    border-radius: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .act-btn:active { transform: scale(0.97); }
+  .act-btn.primary {
+    background: var(--lav);
+    border-color: var(--lav-deep);
+    color: var(--lav-ink);
+  }
+  .act-btn.primary.done {
+    background: var(--mint);
+    border-color: var(--mint-deep);
+    color: var(--mint-ink);
+  }
+
+  /* List View — alternating pastel pills like reference bottom-right screen */
+  .list-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .list-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .list-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .list-card:active { transform: scale(0.985); }
+  .list-card.tone-0 { background: var(--olive); border-color: var(--olive-deep); }
+  .list-card.tone-1 { background: var(--blush); border-color: var(--blush-deep); }
+  .list-card.tone-2 { background: var(--mint); border-color: var(--mint-deep); }
+  .list-card.tone-3 { background: var(--lav); border-color: var(--lav-deep); }
+  .list-card.is-done { box-shadow: 0 0 0 2px var(--mint-deep) inset; }
+
+  .list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .list-expr {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+
+  .list-sub {
+    font-size: 14px;
+    color: var(--ink-sub);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  .list-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .mini-pill {
+    border: 1px solid rgba(0,0,0,0.08);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .mini-pill.done {
+    background: var(--mint-ink);
+    border-color: var(--mint-ink);
+    color: var(--surface);
+  }
+  .mini-pill.del {
+    color: var(--blush-ink);
+    background: transparent;
+    border-color: transparent;
+  }
+
+  /* Kana 50음도 View */
+  .kana-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .kana-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    align-self: center;
+    box-shadow: 0 3px 10px rgba(82, 65, 102, 0.05);
+  }
+
+  .kana-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-sub);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 999px;
+    min-height: 36px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .kana-mode-btn.active {
+    background: var(--lav);
+    color: var(--lav-ink);
+  }
+
+  .kana-detail {
+    background: var(--surface);
+    border: 1.5px solid var(--lav-deep);
+    border-radius: 26px;
+    padding: 14px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .kana-detail-glyphs {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    background: var(--lav);
+    border-radius: 18px;
+    padding: 10px 12px;
+    flex-shrink: 0;
+  }
+  .kana-detail-h {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .kana-detail-k {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--lav-ink);
+    line-height: 1;
+  }
+
+  .kana-detail-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .kana-detail-read {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .kana-detail-read span {
+    font-family: "Pretendard", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    margin-left: 6px;
+  }
+  .kana-detail-ex {
+    font-size: 13px;
+    color: var(--ink-sub);
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .kana-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .kana-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .kana-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 8px 4px 7px;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(82, 65, 102, 0.04);
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .kana-tile:active { transform: scale(0.95); }
+  .kana-tile.col-0 { background: var(--mint); border-color: transparent; }
+  .kana-tile.col-1 { background: var(--lav); border-color: transparent; }
+  .kana-tile.col-2 { background: var(--blush); border-color: transparent; }
+  .kana-tile.col-3 { background: var(--olive); border-color: transparent; }
+  .kana-tile.col-4 { background: var(--surface); border-color: var(--line); }
+
+  .kana-tile.selected {
+    border-color: var(--lav-deep);
+    box-shadow: 0 0 0 2px var(--lav-deep) inset;
+  }
+  .kana-tile.empty {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  .kana-char {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .kana-char.both {
+    font-size: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .kana-char.both .k-sub {
+    color: var(--lav-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .kana-ko {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    line-height: 1.2;
+  }
+
+  /* Empty State */
+  .empty-box {
+    background: var(--surface);
+    border: 1.5px dashed var(--line);
+    border-radius: 26px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--ink-sub);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Bottom Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, var(--bg-b) 34%);
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .bottom-inner {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .add-btn {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--ink);
+    color: var(--surface);
+    font-family: "Pretendard", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 50px;
+    padding: 0 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .prompt-cta {
+    flex: 1;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--surface);
+    font-family: "Pretendard", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 50px;
+    padding: 0 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .prompt-cta:active { transform: scale(0.98); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 28, 42, 0.42);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; }
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .modal h2 {
+    margin: 0;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-sub);
+  }
+
+  .field input, .field select {
+    font-family: "Pretendard", sans-serif;
+    font-size: 15px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    outline: none;
+    min-height: 44px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .hidden { display: none !important; }
+  svg.glyph { width: 19px; height: 19px; flex-shrink: 0; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(14px);
+    background: var(--ink);
+    color: var(--surface);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+  <!-- Inline SVG icon symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="glyph-star" viewBox="0 0 24 24">
+        <path d="M12 3.2l2.6 5.3 5.9.8-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="glyph-repeat" viewBox="0 0 24 24">
+        <path d="M4 9h12l-3-3m7 9H8l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="glyph-speaker" viewBox="0 0 24 24">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>
+        <path d="M15.8 8.8a4.5 4.5 0 0 1 0 6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18.6 6.2a8.2 8.2 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Soft floral botanical accents echoing the reference photo -->
+  <div class="botanical-layer" aria-hidden="true">
+    <svg class="botanical-top" viewBox="0 0 200 200" fill="none">
+      <path d="M175 18 C155 48, 140 65, 118 98" stroke="#B79FA9" stroke-width="1.4"/>
+      <path d="M148 56 C125 46, 108 58, 106 76 C124 79, 142 71, 148 56 Z" fill="#DCECE6" stroke="#8FB5A7" stroke-width="1"/>
+      <path d="M122 86 C144 96, 152 114, 138 128 C122 119, 116 102, 122 86 Z" fill="#DCECE6" stroke="#8FB5A7" stroke-width="1"/>
+      <circle cx="116" cy="98" r="24" fill="#F8DCE2" fill-opacity="0.85"/>
+      <path d="M116 74 C130 78, 138 92, 132 108 C124 120, 108 124, 96 114 C88 102, 92 84, 116 74 Z" stroke="#D18E9D" stroke-width="1.2" fill="#FDECEF" fill-opacity="0.7"/>
+      <path d="M108 90 C118 88, 124 96, 120 105 C112 110, 104 104, 108 90 Z" stroke="#C97E90" stroke-width="1.1" fill="none"/>
+      <ellipse cx="164" cy="40" rx="11" ry="15" transform="rotate(26 164 40)" fill="#F9DCE3" stroke="#D18E9D" stroke-width="1"/>
+    </svg>
+    <svg class="botanical-bottom" viewBox="0 0 160 200" fill="none">
+      <path d="M36 196 C46 156, 62 112, 82 58" stroke="#998CB5" stroke-width="1.5"/>
+      <ellipse cx="76" cy="68" rx="6" ry="11" transform="rotate(-18 76 68)" fill="#C9BEE8"/>
+      <ellipse cx="86" cy="80" rx="6" ry="10" transform="rotate(24 86 80)" fill="#B5A6DE"/>
+      <ellipse cx="66" cy="90" rx="6" ry="11" transform="rotate(-28 66 90)" fill="#D8D0F0"/>
+      <ellipse cx="78" cy="104" rx="6" ry="10" transform="rotate(28 78 104)" fill="#BFB2E3"/>
+      <ellipse cx="58" cy="116" rx="6" ry="11" transform="rotate(-24 58 116)" fill="#C9BEE8"/>
+      <ellipse cx="70" cy="130" rx="6" ry="10" transform="rotate(24 70 130)" fill="#B2A2DA"/>
+      <path d="M48 164 C24 152, 18 134, 24 118 C40 132, 46 148, 48 164 Z" fill="#DCECE6" stroke="#8FB5A7" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <main class="app">
+    <header class="hero-card">
+      <svg class="hero-sparkle tr" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <circle cx="72" cy="24" r="24" fill="#F8E2E6" opacity="0.65"/>
+        <circle cx="48" cy="14" r="14" fill="#E5E0F5" opacity="0.7"/>
+        <path d="M74 20l2.2 6.8L83 29l-6.8 2.2L74 38l-2.2-6.8L65 29l6.8-2.2L74 20z" fill="#EABAC4"/>
+        <path d="M46 14l1.4 4.1 4.1 1.4-4.1 1.4L46 25l-1.4-4.1-4.1-1.4 4.1-1.4L46 14z" fill="#BCB0E0"/>
+      </svg>
+      <svg class="hero-sparkle bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <circle cx="20" cy="60" r="26" fill="#DCECE6" opacity="0.7"/>
+      </svg>
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="hero-icon-wrap">
+            <img class="hero-icon" style="width:40px;height:40px" src="_platform/pictures/chat-globe.png" alt="">
+          </div>
+          <div>
+            <div class="hero-title-row">
+              <h1>율이의 영어·일어 복습카드</h1>
+            </div>
+            <p class="hero-sub">매일 한 마디씩 톡! 눌러서 뒤집어 봐요 🌸 <span class="hero-lang-chip en">EN</span> <span class="hero-lang-chip jp">JP</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat-left">
+          <div class="hero-stat-label">오늘까지 복습 진행률</div>
+          <div class="progress-track" aria-label="복습 완료 진행률">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-pill" id="progressPill">0 / 24</div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="tabs" role="tablist" aria-label="언어 필터">
+        <button class="tab active" data-filter="all" type="button">전체</button>
+        <button class="tab" data-filter="en" type="button">영어</button>
+        <button class="tab" data-filter="jp" type="button">일본어</button>
+        <button class="tab" data-filter="kana" type="button">50음도</button>
+        <button class="tab" data-filter="star" type="button">별표</button>
+      </div>
+      <div class="view-switch">
+        <button class="view-btn active" id="modeDeckBtn" type="button">카드</button>
+        <button class="view-btn" id="modeListBtn" type="button">목록</button>
+      </div>
+    </section>
+
+    <section id="deckView" class="deck-stage">
+      <div class="deck-meta-row">
+        <span id="deckCounter">1 / 24</span>
+        <button class="shuffle-btn" id="shuffleBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+          섞기
+        </button>
+      </div>
+
+      <div id="deckCardArea"></div>
+
+      <div class="swipe-hint-row" id="swipeHintRow">‹ 좌우로 밀어 카드 넘기기 ›</div>
+
+      <div class="deck-actions" id="deckActions">
+        <button class="act-btn primary" id="doneBtn" type="button">알았어요!</button>
+      </div>
+    </section>
+
+    <section id="listView" class="hidden">
+      <div id="listGrid" class="list-grid"></div>
+    </section>
+
+    <section id="kanaView" class="kana-stage hidden">
+      <div class="kana-switch-row" role="tablist" aria-label="문자 종류">
+        <button class="kana-mode-btn active" data-kmode="both" type="button">같이 보기</button>
+        <button class="kana-mode-btn" data-kmode="h" type="button">히라가나</button>
+        <button class="kana-mode-btn" data-kmode="k" type="button">가타카나</button>
+      </div>
+      <div class="kana-detail" id="kanaDetail"></div>
+      <div class="kana-grid" id="kanaGrid"></div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="add-btn" id="openAddBtn" type="button">+ 새 표현 추가</button>
+    </div>
+  </div>
+
+  <!-- Add Modal -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal">
+      <h2 id="addTitle">새 복습 카드 추가</h2>
+      <div class="field">
+        <label for="newLang">언어</label>
+        <select id="newLang">
+          <option value="en">영어</option>
+          <option value="jp">일본어</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="newQ">질문 / 첫 번째 표현</label>
+        <input id="newQ" type="text" placeholder="예: See you tomorrow!">
+      </div>
+      <div class="field">
+        <label for="newA">대답 / 짝 표현 (선택)</label>
+        <input id="newA" type="text" placeholder="예: Bye! Take care.">
+      </div>
+      <div class="field">
+        <label for="newMeaning">뜻</label>
+        <input id="newMeaning" type="text" placeholder="예: 내일 봐요! / 잘 가요!">
+      </div>
+      <div class="field">
+        <label for="newPron">발음 (선택)</label>
+        <input id="newPron" type="text" placeholder="예: 씨 유 투마로우!">
+      </div>
+      <div class="modal-actions">
+        <button class="act-btn" id="cancelAddBtn" type="button" style="flex:1">취소</button>
+        <button class="act-btn primary" id="saveAddBtn" type="button" style="flex:1.4">카드 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const SEEDS = [
+    // English (12/09 ~ 12/20, from notes.md)
+    { id: "en-01", lang: "en", date: "12/09", q: "How are you?", a: "I'm good, thank you.", meaning: "잘 지냈어요? / 네, 잘 지내요. 고마워요.", pron: "하우 아 유? / 아임 굿, 땡큐.", note: "첫날 낮 연습 표현이에요." },
+    { id: "en-02", lang: "en", date: "12/09·10", q: "What is your favorite food?", a: "I like salmon!", meaning: "가장 좋아하는 음식이 뭐예요? / 저는 연어를 좋아해요!", pron: "왓 이즈 유어 페이버릿 푸드? / 아이 라이크 새먼!", note: "salmon은 가운데 L 소리가 안 나요 (새먼)! 따알❤️가 연어 좋아한다고 했어요." },
+    { id: "en-03", lang: "en", date: "12/10", q: "What is your favorite color?", a: "I like green.", meaning: "가장 좋아하는 색깔이 뭐예요? / 저는 초록색을 좋아해요.", pron: "왓 이즈 유어 페이버릿 컬러? / 아이 라이크 그린.", note: "따알❤️가 초록색 좋아한다고 직접 답하고, 엄마도 영어 배워 보라고 전해 달랬어요!" },
+    { id: "en-04", lang: "en", date: "12/11", q: "What is your favorite animal?", a: "I like hamsters!", meaning: "가장 좋아하는 동물이 뭐예요? / 저는 햄스터를 좋아해요!", pron: "왓 이즈 유어 페이버릿 애니멀? / 아이 라이크 햄스터즈!", note: "따알❤️가 'I like hamster.'로 멋지게 답했어요." },
+    { id: "en-04b", lang: "en", date: "12/13 오전", q: "How was your day?", a: "It was fun!", meaning: "오늘 하루 어땠어요? / 재밌었어요!", pron: "하우 워즈 유어 데이? / 잇 워즈 펀!", note: "오전 보충 통화에서 연습해 본 표현이에요." },
+    { id: "en-05", lang: "en", date: "12/13", q: "Are you hungry?", a: "Yes, I am! / No, I'm full!", meaning: "배고파요? / 네, 배고파요! / 아니요, 배불러요!", pron: "아 유 헝그리? / 예스, 아이 앰! · 노, 아임 풀!", note: "두 문장 모두 또박또박 따라 말하기 성공했어요." },
+    { id: "en-06", lang: "en", date: "12/14", q: "What are you doing?", a: "I'm playing!", meaning: "뭐 하고 있어요? / 놀고 있어요!", pron: "왓 아 유 두잉? / 아임 플레잉!", note: "뜻과 발음 모두 완벽하게 말했어요." },
+    { id: "en-07", lang: "en", date: "12/15", q: "How's the weather?", a: "It's cold.", meaning: "날씨가 어때요? / 추워요.", pron: "하우즈 더 웨더? / 잇츠 콜드.", note: "질문에 바로 'It's cold.'로 대답했어요." },
+    { id: "en-08", lang: "en", date: "12/16·17", q: "What time is it?", a: "It's seven o'clock.", meaning: "지금 몇 시예요? / 7시예요.", pron: "왓 타임 이즈 잇? / 잇츠 세븐 어클락.", note: "12/16 카드로 먼저 보고 12/17 복습까지 성공!" },
+    { id: "en-09", lang: "en", date: "12/17", q: "Can I have some water?", a: "Here you are.", meaning: "물 좀 주실래요? / 여기 있어요.", pron: "캔 아이 해브 썸 워터? / 히어 유 아.", note: "여러 번 발음 연습해서 대화까지 주고받았어요." },
+    { id: "en-10", lang: "en", date: "12/18", q: "Where are you going?", a: "I'm going home.", meaning: "어디 가요? / 집에 가요.", pron: "웨어 아 유 고잉? / 아임 고잉 홈.", note: "상황극에서 반대로 질문하기까지 마쳤어요." },
+    { id: "en-11", lang: "en", date: "12/19", q: "Are you ready?", a: "Yes, I'm ready!", meaning: "준비됐어요? / 네, 준비됐어요!", pron: "아 유 레디? / 예스, 아임 레디!", note: "12/20 복습까지 첫 시도에 완벽하게 성공했어요!" },
+    { id: "en-12", lang: "en", date: "12/20", q: "What day is it today?", a: "It's Sunday.", meaning: "오늘 무슨 요일이에요? / 일요일이에요.", pron: "왓 데이 이즈 잇 투데이? / 잇츠 선데이.", note: "12/21 복습에서 'it'을 넣어 'What day is it today?'와 'It's Monday.'까지 성공했어요!" },
+    { id: "en-13", lang: "en", date: "12/21", q: "Can you help me?", a: "Sure, I can!", meaning: "나 좀 도와줄 수 있어? / 물론이지, 할 수 있어!", pron: "캔 유 헬프 미? / 슈어, 아이 캔!", note: "12/22 복습에서 '도와줄까요?'로 비슷하게 기억하고 '네, 할 수 있어요.'까지 정확히 맞혔어요!" },
+    { id: "en-14", lang: "en", date: "12/22", q: "Let's play together!", a: "Sounds good!", meaning: "같이 놀자! / 좋아!", pron: "렛츠 플레이 투게더! / 사운즈 굿!", note: "12/23 복습에서 조금 헷갈려 다시 연습했어요. 12/25에는 'Sounds okay.'로 기억해서 다음 통화에서 'Sounds good!'을 한 번 더 가볍게 확인해요!" },
+    { id: "en-15", lang: "en", date: "12/23", q: "Do you like ice cream?", a: "Yes, I do!", meaning: "아이스크림 좋아해? / 응, 좋아해! (보너스: Do you like salmon? 연어 좋아해?)", pron: "두 유 라이크 아이스크림? / 예스, 아이 두! · 두 유 라이크 쌔먼?", note: "율이가 직접 좋아하는 '연어(salmon)'를 넣어 Do you like salmon?까지 성공했어요! 12/24 복습에서도 'Yes, I do!'로 깔끔하게 답했어요!" },
+    { id: "en-16", lang: "en", date: "12/24", q: "Thank you so much!", a: "You're welcome!", meaning: "정말 고마워! / 천만에요! (괜찮아!)", pron: "땡큐 쏘 머치! / 유어 웰컴!", note: "12/25 복습에서 'Thank you so much!' 첫 시도 성공! 'You're welcome!'도 다시 듣고 따라 말하기 성공했어요!" },
+    { id: "en-17", lang: "en", date: "12/25", q: "I'm sorry.", a: "That's okay!", meaning: "미안해. / 괜찮아!", pron: "아임 쏘리. / 댓츠 오케이!", note: "크리스마스 저녁 볼펜 떨어뜨리기 상황극 성공! 12/26 복습에서 'I'm sorry.'는 첫 시도에 바로 성공, 'That's okay!'도 다시 듣고 따라 말하기 성공했어요!" },
+    { id: "en-18", lang: "en", date: "12/26", q: "See you tomorrow!", a: "Bye, take care!", meaning: "내일 봐! / 안녕, 잘 가! (보너스: See you later! 나중에 봐!)", pron: "씨 유 투모로우! / 바이, 테이크 케어!", note: "발음도 또박또박 성공했고, 놀이터 헤어지는 상황극에서 율이가 'Bye. See you later.'라고 스스로 응용까지 했어요! 12/27 복습에서 처음엔 헷갈려 했지만 다시 듣고 둘 다 정확하게 따라 말하기 성공했어요!" },
+    { id: "en-19", lang: "en", date: "12/27", q: "Happy New Year!", a: "You too!", meaning: "새해 복 많이 받아! / 너도! (너도 새해 복 많이 받아!)", pron: "해피 뉴 이어! / 유 투!", note: "두 표현 모두 첫 시도에 깔끔하게 성공하고, 새해 첫날 역할극(대답하기·먼저 말하기)까지 완벽했어요! 12/28 복습에서도 둘 다 한 번에 딱 기억해 냈어요!" },
+    { id: "en-20", lang: "en", date: "12/28", q: "Nice to meet you!", a: "Nice to meet you, too!", meaning: "만나서 반가워! / 나도 만나서 반가워!", pron: "나이스 투 밋 유! / 나이스 투 밋 유, 투!", note: "두 표현 모두 첫 시도에 또박또박 성공하고, 새 친구 만나는 역할극까지 완벽했어요! 12/29 복습에서도 둘 다 한 번에 딱 기억해 냈어요!" },
+    { id: "en-21", lang: "en", date: "12/29", q: "What's your name?", a: "My name is Yuli.", meaning: "이름이 뭐야? / 내 이름은 율이야.", pron: "왓츠 유어 네임? / 마이 네임 이즈 율이.", note: "두 표현 모두 또박또박 따라 말하고, 주고받기 역할극(대답하기·먼저 묻기)까지 완벽하게 마쳤어요! 엄마한테 전할 말은 '없어.'" },
+
+    // Japanese (12/09 ~ 12/20, from notes.md)
+    { id: "jp-01", lang: "jp", date: "12/09", q: "こんにちは / お元気ですか？", a: "はい、元気です", meaning: "안녕하세요 / 잘 지냈어요? / 네, 잘 지내요.", pron: "곤니치와 · 오겡키데스카? / 하이, 겡키데스.", note: "첫날 낮 연습 표현이에요." },
+    { id: "jp-02", lang: "jp", date: "12/09", q: "ありがとうございます", a: "おいしいです", meaning: "감사합니다 / 맛있어요.", pron: "아리가또 고자이마스 / 오이시이데스.", note: "첫날 저녁에 배운 인사 표현이에요." },
+    { id: "jp-03", lang: "jp", date: "12/10", q: "何が好きですか？", a: "サーモンが好きです", meaning: "무엇을 좋아해요? / 연어를 좋아해요.", pron: "나니가 스키데스카? / 사몬가 스키데스.", note: "'스키데스' 부분을 천천히 끊어서 연습해 보세요!" },
+    { id: "jp-04", lang: "jp", date: "12/11", q: "かわいいです", a: "はい、かわいいです", meaning: "귀여워요 / 네, 귀여워요.", pron: "카와이이데스 / 하이, 카와이이데스.", note: "햄스터 이야기하면서 대답 성공했어요. (같이 연습한 표현: ハムスターが好きです — 햄스터를 좋아해요)" },
+    { id: "jp-05", lang: "jp", date: "12/13", q: "たのしいですか？", a: "はい、たのしいです！", meaning: "재밌어요? / 네, 재밌어요!", pron: "타노시이데스카? / 하이, 타노시이데스!", note: "따알❤️가 엄마도 일본어 해 보라고 전해 달랬어요!" },
+    { id: "jp-06", lang: "jp", date: "12/13", q: "おやすみなさい", a: "またあした", meaning: "잘 자요 / 내일 또 봐요.", pron: "오야스미나사이 / 마타 아시타.", note: "자기 전에 꼭 주고받아 보기 좋은 인사예요." },
+    { id: "jp-07", lang: "jp", date: "12/14", q: "だいじょうぶですか？", a: "はい、だいじょうぶです！", meaning: "괜찮아요? / 네, 괜찮아요!", pron: "다이죠부데스카? / 하이, 다이죠부데스!", note: "발음이 아주 또렷해서 완벽하게 성공했어요." },
+    { id: "jp-08", lang: "jp", date: "12/15", q: "さむいですね", a: "はい、さむいです！", meaning: "춥네요 / 네, 추워요!", pron: "사무이데스네 / 하이, 사무이데스!", note: "요즘 날씨에 딱 맞는 한마디예요." },
+    { id: "jp-09", lang: "jp", date: "12/16·17", q: "がんばって！", a: "がんばります！", meaning: "힘내세요! 파이팅! / 열심히 할게요!", pron: "간밧테! / 간바리마스!", note: "12/16 카드로 먼저 보고 12/17 복습했어요." },
+    { id: "jp-10", lang: "jp", date: "12/17", q: "いただきます", a: "ごちそうさまでした", meaning: "잘 먹겠습니다 / 잘 먹었습니다.", pron: "이타다키마스 / 고치소사마데시타.", note: "밥 먹을 때마다 써 보면 금방 외워져요!" },
+    { id: "jp-11", lang: "jp", date: "12/18", q: "いってきます", a: "いってらっしゃい", meaning: "다녀오겠습니다 / 잘 다녀오세요.", pron: "잇테키마스 / 잇테랏샤이.", note: "아침에 문 나설 때 쓰는 인사예요." },
+    { id: "jp-12", lang: "jp", date: "12/19", q: "ただいま", a: "おかえりなさい", meaning: "다녀왔습니다! / 어서 와요!", pron: "타다이마 / 오카에리나사이.", note: "재통화 끝에 상황극까지 완벽하게 성공했어요!" },
+    { id: "jp-13", lang: "jp", date: "12/20·21", q: "ごめんなさい", a: "いいですよ", meaning: "미안해요 / 괜찮아요 · 좋아요.", pron: "고멘나사이 / 이이데스요.", note: "12/22 복습에서 'ごめんなさい'는 완벽하게 발음했고, 'いいですよ'는 다음에 한 번 더 연습해요!" },
+    { id: "jp-14", lang: "jp", date: "12/22", q: "おはようございます", a: "おはよう", meaning: "좋은 아침이에요! (안녕하세요) / 안녕! (좋은 아침)", pron: "오하요 고자이마스 / 오하요", note: "12/22 세 번 완벽 성공! 12/23 복습에선 'ざ(자)' 발음이 살짝 헷갈려 다음에 한 번 더 가볍게 봐요." },
+    { id: "jp-15", lang: "jp", date: "12/23", q: "わかりました", a: "わかりません", meaning: "알겠어요! / 모르겠어요!", pron: "와카리마시타 / 와카리마센", note: "12/23 첫 시도에 완벽하게 성공했어요! 12/24 복습 때는 '좋은 아침이에요'와 조금 헷갈렸으니 뜻('알겠어요 / 모르겠어요')을 한 번 더 가볍게 봐요." },
+    { id: "jp-16", lang: "jp", date: "12/24", q: "うれしいです！", a: "よかったですね！", meaning: "기뻐요! / 잘됐네요!", pron: "우레시이데스! / 요캇타데스네!", note: "크리스마스 이브 산타 선물 상황극까지 끝까지 씩씩하게 연습했어요! 12/25 복습 때는 '기뻐요'라고 기억했지만 음성 인식이 자꾸 잘못 잡혀 다음에 한 번 더 가볍게 확인해요." },
+    { id: "jp-17", lang: "jp", date: "12/25", q: "おねがいします", a: "どうぞ", meaning: "부탁해요! / 주세요! · 자, 여기 있어요! / 어서 하세요!", pron: "오네가이시마스 / 도조", note: "'おねがいします'는 12/26 복습에서도 깔끔하게 성공! 'どうぞ'는 12/26에도 음성 인식이 동음어 '道場'으로 잡혔지만 실제 발음은 잘 했을 가능성이 높아요." },
+    { id: "jp-18", lang: "jp", date: "12/26", q: "すごいですね！", a: "ほんとうですか？", meaning: "대단하네요! / 우와, 멋져요! · 정말이에요?", pron: "스고이데스네! / 혼토데스카?", note: "두 표현 모두 첫 시도에 완벽하게 발음 성공! '문어는 심장이 세 개래!' 퀴즈에도 바로 '本当ですか。'로 답했어요. 12/27 복습에서도 둘 다 뜻을 한 번에 딱 맞혔어요!" },
+    { id: "jp-19", lang: "jp", date: "12/27", q: "なまえは なんですか？", a: "わたしは ユリです！", meaning: "이름이 뭐예요? / 저는 율이예요!", pron: "나마에와 난데스카? / 와타시와 유리데스!", note: "'わたしは ユリです！'는 따라 말하기와 역할극 모두 '私はユリです。'로 완벽하게 성공! 12/28 역할극에서도 자연스럽게 잘 말했어요. 'なまえは なんですか？'는 음성 인식이 자꾸 빗나가도 끊어 연습을 잘 따라 했어요." },
+    { id: "jp-20", lang: "jp", date: "12/28", q: "はじめまして！", a: "よろしく おねがいします！", meaning: "처음 뵙겠습니다! / 잘 부탁해요!", pron: "하지메마시테! / 요로시쿠 오네가이시마스!", note: "두 표현 모두 첫 시도에 'はじめまして。', 'よろしくお願いします。'로 완벽하게 성공! 12/29 복습에서는 조금 헷갈려 다시 듣고 따라 말하기 연습했어요." },
+    { id: "jp-21", lang: "jp", date: "12/29", q: "よい おとしを！", a: "よい おとしを！ / ありがとうございます！", meaning: "좋은 연말 보내세요! (새해 복 많이 받으세요!) / 똑같이 인사하거나 감사해요!", pron: "요이 오토시오! / 아리가또 고자이마스!", note: "'よい' → 'おとしを'로 끊어 연습한 뒤 역할극 두 턴(대답하기·먼저 인사하기)까지 모두 완료했어요! 엄마한테 전할 말은 '없어.'" }
+  ];
+
+  let filter = sessionStorage.getItem("ddaal_filter") || "all";
+  let mode = sessionStorage.getItem("ddaal_mode") || "deck";
+  let orderIds = [];
+  let index = 0;
+  let flipped = false;
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  let activeAudio = null;
+  let activeBtn = null;
+
+  function stopAudio() {
+    if (activeAudio) {
+      try {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      } catch (e) {}
+      activeAudio = null;
+    }
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (activeBtn) {
+      activeBtn.classList.remove("playing");
+      activeBtn = null;
+    }
+  }
+
+  function speakFallback(text, langCode, btnEl, failMsg) {
+    if (!("speechSynthesis" in window)) {
+      if (btnEl) btnEl.classList.remove("playing");
+      activeBtn = null;
+      showToast(failMsg || "이 기기에서는 음성 재생을 지원하지 않아요");
+      return;
+    }
+    try {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCode;
+      utter.rate = langCode === "ja-JP" ? 0.88 : 0.92;
+      utter.onend = () => {
+        if (activeBtn === btnEl) {
+          btnEl.classList.remove("playing");
+          activeBtn = null;
+        }
+      };
+      utter.onerror = () => {
+        if (activeBtn === btnEl) {
+          btnEl.classList.remove("playing");
+          activeBtn = null;
+        }
+        showToast(failMsg || "음성을 재생하지 못했어요");
+      };
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      if (btnEl) btnEl.classList.remove("playing");
+      activeBtn = null;
+      showToast(failMsg || "음성을 재생하지 못했어요");
+    }
+  }
+
+  function playCardAudio(card, btnEl) {
+    if (!card) return;
+    if (activeBtn === btnEl) {
+      stopAudio();
+      return;
+    }
+    stopAudio();
+    if (btnEl) {
+      btnEl.classList.add("playing");
+      activeBtn = btnEl;
+    }
+    const langCode = card.lang === "en" ? "en-US" : "ja-JP";
+    const text = [card.q, card.a].filter(Boolean).join(". ");
+    const isSeed = SEEDS.some(s => s.id === card.id);
+    if (!isSeed) {
+      speakFallback(text, langCode, btnEl, "직접 추가한 카드는 기기 음성이 필요해요");
+      return;
+    }
+    const audio = new Audio("audio/" + encodeURIComponent(card.id) + ".mp3");
+    activeAudio = audio;
+    audio.onended = () => {
+      if (activeAudio === audio) activeAudio = null;
+      if (activeBtn === btnEl) {
+        btnEl.classList.remove("playing");
+        activeBtn = null;
+      }
+    };
+    audio.onerror = () => {
+      if (activeAudio === audio) activeAudio = null;
+      speakFallback(text, langCode, btnEl, "발음 파일을 불러오지 못했어요");
+    };
+    audio.play().catch(() => {
+      if (activeAudio === audio) activeAudio = null;
+      speakFallback(text, langCode, btnEl, "발음 재생에 실패했어요");
+    });
+  }
+
+  function playKanaAudio(char, btnEl) {
+    if (activeBtn === btnEl) {
+      stopAudio();
+      return;
+    }
+    stopAudio();
+    if (btnEl) {
+      btnEl.classList.add("playing");
+      activeBtn = btnEl;
+    }
+    speakFallback(char, "ja-JP", btnEl, "이 기기에서는 50음도 음성을 지원하지 않아요");
+  }
+
+  function isDone(id) {
+    return localStorage.getItem("done:" + id) === "1";
+  }
+
+  function setDone(id, val) {
+    if (val) localStorage.setItem("done:" + id, "1");
+    else localStorage.removeItem("done:" + id);
+  }
+
+  function isStar(id) {
+    return localStorage.getItem("star:" + id) === "1";
+  }
+
+  function setStar(id, val) {
+    if (val) localStorage.setItem("star:" + id, "1");
+    else localStorage.removeItem("star:" + id);
+  }
+
+  function getCustomCards() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("custom:")) {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && item.id) out.push(item);
+        } catch (e) {}
+      }
+    }
+    out.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    return out;
+  }
+
+  function getAllCards() {
+    return [...getCustomCards(), ...SEEDS];
+  }
+
+  function getFiltered() {
+    const all = getAllCards();
+    if (filter === "en") return all.filter(c => c.lang === "en");
+    if (filter === "jp") return all.filter(c => c.lang === "jp");
+    if (filter === "star") return all.filter(c => isStar(c.id));
+    return all;
+  }
+
+  function syncOrder() {
+    const list = getFiltered();
+    const valid = new Set(list.map(c => c.id));
+    orderIds = orderIds.filter(id => valid.has(id));
+    list.forEach(c => {
+      if (!orderIds.includes(c.id)) orderIds.push(c.id);
+    });
+    if (index >= orderIds.length) index = Math.max(0, orderIds.length - 1);
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderProgress() {
+    const all = getAllCards();
+    const doneCount = all.filter(c => isDone(c.id)).length;
+    document.getElementById("progressPill").textContent = `${doneCount} / ${all.length}`;
+    const pct = all.length ? Math.round((doneCount / all.length) * 100) : 0;
+    document.getElementById("progressFill").style.width = pct + "%";
+  }
+
+  function renderDeck() {
+    syncOrder();
+    const list = getFiltered();
+    const area = document.getElementById("deckCardArea");
+    const counter = document.getElementById("deckCounter");
+    const actions = document.getElementById("deckActions");
+    const swipeHint = document.getElementById("swipeHintRow");
+
+    if (!list.length) {
+      counter.textContent = "0 / 0";
+      actions.classList.add("hidden");
+      if (swipeHint) swipeHint.classList.add("hidden");
+      area.innerHTML = `<div class="empty-box">${
+        filter === "star"
+          ? "아직 별표한 카드가 없어요.<br>어려운 카드의 별 모양을 눌러 모아 두세요!"
+          : "카드가 없어요. 아래 '+ 추가' 버튼으로 넣어 보세요."
+      }</div>`;
+      return;
+    }
+
+    actions.classList.remove("hidden");
+    if (swipeHint) swipeHint.classList.remove("hidden");
+    const currentId = orderIds[index];
+    const card = list.find(c => c.id === currentId) || list[0];
+    const done = isDone(card.id);
+    const star = isStar(card.id);
+    const langLabel = card.lang === "en" ? "영어" : "일본어";
+
+    counter.textContent = `${index + 1} / ${list.length}`;
+
+    const doneBtn = document.getElementById("doneBtn");
+    doneBtn.textContent = done ? "복습 완료" : "알았어요!";
+    doneBtn.classList.toggle("done", done);
+
+    const pronParts = (card.pron || "").split("/").map(s => s.trim());
+    const qPron = pronParts[0] || "";
+    const aPron = pronParts.slice(1).join(" / ");
+
+    const enterCls = lastSwipeDir === 1 ? "enter-from-right" : lastSwipeDir === -1 ? "enter-from-left" : "";
+    lastSwipeDir = 0;
+
+    area.innerHTML = `
+      <div class="card-shell swipe-shell ${enterCls}" id="activeSwipeShell">
+        <div class="card-flipper ${flipped ? "flipped" : ""}" id="activeFlipper">
+          <article class="card-face front ${card.lang} ${done ? "is-done" : ""}">
+            <div class="card-top">
+              <div class="badge-group">
+                <span class="lang-badge ${card.lang}">${langLabel}</span>
+                <span class="date-tag">${esc(card.date)}</span>
+              </div>
+              <button class="icon-btn ${star ? "starred" : ""}" data-star-btn="${esc(card.id)}" type="button" aria-label="별표">
+                <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
+              </button>
+            </div>
+            <div class="mastered-stamp">참 잘했어요</div>
+            <div class="card-body">
+              <div class="q-block">
+                <span class="speaker-label">표현 · 질문</span>
+                <div class="expr-main">${esc(card.q)}</div>
+                ${qPron ? `<div class="expr-pron">${esc(qPron)}</div>` : ""}
+              </div>
+              ${card.a ? `
+              <div class="a-block">
+                <span class="speaker-label">대답</span>
+                <div class="expr-answer">${esc(card.a)}</div>
+                ${aPron ? `<div class="expr-pron ans">${esc(aPron)}</div>` : ""}
+              </div>` : ""}
+              <div class="card-listen-row">
+                <button class="listen-btn ${card.lang}" data-listen-btn="${esc(card.id)}" type="button" aria-label="발음 듣기">
+                  <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-speaker"></use></svg>
+                  발음 듣기
+                </button>
+              </div>
+            </div>
+            <div class="flip-hint">카드를 톡 눌러 뜻과 메모 보기</div>
+          </article>
+
+          <article class="card-face back ${card.lang} ${done ? "is-done" : ""}">
+            <div class="card-top">
+              <div class="badge-group">
+                <span class="lang-badge ${card.lang}">${langLabel} 풀이</span>
+                <span class="date-tag">${esc(card.date)}</span>
+              </div>
+              <button class="icon-btn ${star ? "starred" : ""}" data-star-btn="${esc(card.id)}" type="button" aria-label="별표">
+                <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="meaning-box">
+                <div class="meaning-line">${esc(card.meaning)}</div>
+                ${card.pron ? `<div class="pron-line">읽기: ${esc(card.pron)}</div>` : ""}
+              </div>
+              ${card.note ? `<div class="note-box">${esc(card.note)}</div>` : ""}
+              <div class="card-listen-row">
+                <button class="listen-btn ${card.lang}" data-listen-btn="${esc(card.id)}" type="button" aria-label="발음 듣기">
+                  <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-speaker"></use></svg>
+                  발음 듣기
+                </button>
+              </div>
+            </div>
+            <div class="flip-hint">다시 누르면 앞으로 돌아가요</div>
+          </article>
+        </div>
+      </div>
+    `;
+
+    const flipper = document.getElementById("activeFlipper");
+    const shell = document.getElementById("activeSwipeShell");
+    let justSwiped = false;
+
+    flipper.addEventListener("click", (e) => {
+      if (justSwiped) { justSwiped = false; return; }
+      if (e.target.closest("[data-star-btn]") || e.target.closest("[data-listen-btn]")) return;
+      flipped = !flipped;
+      flipper.classList.toggle("flipped", flipped);
+    });
+
+    if (shell && list.length > 1) {
+      let startX = 0, startY = 0, curX = 0, dragging = false, decided = false, horiz = false;
+      const begin = (x, y, target) => {
+        if (target && (target.closest("[data-star-btn]") || target.closest("[data-listen-btn]"))) return;
+        startX = x; startY = y; curX = 0; dragging = true; decided = false; horiz = false;
+      };
+      const move = (x, y, e) => {
+        if (!dragging) return;
+        const dx = x - startX;
+        const dy = y - startY;
+        if (!decided) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          decided = true;
+          horiz = Math.abs(dx) > Math.abs(dy);
+        }
+        if (!horiz) return;
+        if (e && e.cancelable) e.preventDefault();
+        curX = dx;
+        shell.classList.add("is-dragging");
+        const rot = Math.max(-7, Math.min(7, dx / 28));
+        shell.style.transform = `translateX(${dx * 0.65}px) rotate(${rot}deg)`;
+        shell.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 360));
+      };
+      const end = () => {
+        if (!dragging) return;
+        dragging = false;
+        shell.classList.remove("is-dragging");
+        if (horiz && Math.abs(curX) > 48) {
+          justSwiped = true;
+          const dir = curX < 0 ? 1 : -1;
+          stepDeck(dir);
+        } else {
+          if (horiz && Math.abs(curX) > 10) justSwiped = true;
+          shell.style.transform = "";
+          shell.style.opacity = "";
+        }
+        curX = 0;
+      };
+
+      shell.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        begin(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      shell.addEventListener("touchmove", (e) => {
+        if (e.touches.length !== 1) return;
+        move(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
+      shell.addEventListener("touchend", end);
+      shell.addEventListener("touchcancel", end);
+
+      shell.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        begin(e.clientX, e.clientY, e.target);
+      });
+      shell.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        move(e.clientX, e.clientY, e);
+      });
+      shell.addEventListener("pointerup", (e) => {
+        if (e.pointerType !== "mouse") return;
+        end();
+      });
+      shell.addEventListener("pointercancel", (e) => {
+        if (e.pointerType !== "mouse") return;
+        end();
+      });
+    }
+
+    area.querySelectorAll("[data-listen-btn]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playCardAudio(card, btn);
+      });
+    });
+
+    area.querySelectorAll("[data-star-btn]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute("data-star-btn");
+        const next = !isStar(id);
+        setStar(id, next);
+        showToast(next ? "별표에 모아 뒀어요" : "별표를 해제했어요");
+        render();
+      });
+    });
+  }
+
+  function renderList() {
+    const list = getFiltered();
+    const grid = document.getElementById("listGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">${
+        filter === "star"
+          ? "아직 별표한 카드가 없어요."
+          : "표시할 카드가 없어요."
+      }</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map((card, i) => {
+      const done = isDone(card.id);
+      const star = isStar(card.id);
+      const isCustom = card.id.startsWith("u_");
+      const tone = i % 4;
+      return `
+        <article class="list-card tone-${tone} ${done ? "is-done" : ""}" data-open-id="${esc(card.id)}">
+          <div class="list-head">
+            <div class="badge-group">
+              <span class="lang-badge ${card.lang}">${card.lang === "en" ? "영어" : "일본어"}</span>
+              <span class="date-tag">${esc(card.date)}</span>
+            </div>
+            <button class="icon-btn ${star ? "starred" : ""}" style="width:36px;height:36px" data-list-star="${esc(card.id)}" type="button" aria-label="별표">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-star"></use></svg>
+            </button>
+          </div>
+          <div class="list-expr">${esc(card.q)}${card.a ? `<br><span style="opacity:0.88">${esc(card.a)}</span>` : ""}</div>
+          <div class="list-sub">${esc(card.meaning)}${card.pron ? `<br><span style="color:var(--ink)">읽기: ${esc(card.pron)}</span>` : ""}</div>
+          <div class="list-foot">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <button class="mini-pill listen" data-list-listen="${esc(card.id)}" type="button" aria-label="발음 듣기">
+                <svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-speaker"></use></svg>
+                듣기
+              </button>
+              <button class="mini-pill ${done ? "done" : ""}" data-list-done="${esc(card.id)}" type="button">${done ? "완료됨" : "알았어요"}</button>
+            </div>
+            ${isCustom ? `<button class="mini-pill del" data-list-del="${esc(card.id)}" type="button">삭제</button>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-open-id]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        const id = el.getAttribute("data-open-id");
+        mode = "deck";
+        sessionStorage.setItem("ddaal_mode", mode);
+        syncOrder();
+        const pos = orderIds.indexOf(id);
+        if (pos >= 0) index = pos;
+        flipped = false;
+        render();
+      });
+    });
+
+    grid.querySelectorAll("[data-list-listen]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute("data-list-listen");
+        const card = list.find(c => c.id === id);
+        playCardAudio(card, btn);
+      });
+    });
+
+    grid.querySelectorAll("[data-list-star]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-list-star");
+        const next = !isStar(id);
+        setStar(id, next);
+        render();
+      });
+    });
+
+    grid.querySelectorAll("[data-list-done]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-list-done");
+        const next = !isDone(id);
+        setDone(id, next);
+        render();
+      });
+    });
+
+    grid.querySelectorAll("[data-list-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-list-del");
+        localStorage.removeItem("custom:" + id);
+        localStorage.removeItem("done:" + id);
+        localStorage.removeItem("star:" + id);
+        showToast("추가한 카드를 삭제했어요");
+        render();
+      });
+    });
+  }
+
+  const KANA_ROWS = [
+    [
+      { h: "あ", k: "ア", ko: "아", ro: "a", ex: "ありがとう (아리가또 · 고마워요)" },
+      { h: "い", k: "イ", ko: "이", ro: "i", ex: "いってきます (잇테키마스 · 다녀올게요)" },
+      { h: "う", k: "ウ", ko: "우", ro: "u", ex: "おいしい (오이시이 · 맛있어요)" },
+      { h: "え", k: "エ", ko: "에", ro: "e", ex: "おかえり (오카에리 · 어서 와)" },
+      { h: "お", k: "オ", ko: "오", ro: "o", ex: "おやすみ (오야스미 · 잘 자요)" }
+    ],
+    [
+      { h: "か", k: "カ", ko: "카", ro: "ka", ex: "かわいい (카와이이 · 귀여워요)" },
+      { h: "き", k: "キ", ko: "키", ro: "ki", ex: "げんき (겡키 · 건강)" },
+      { h: "く", k: "ク", ko: "쿠", ro: "ku", ex: "さくら (사쿠라 · 벚꽃)" },
+      { h: "け", k: "ケ", ko: "케", ro: "ke", ex: "ケーキ (케-키 · 케이크)" },
+      { h: "こ", k: "コ", ko: "코", ro: "ko", ex: "こんにちは (곤니치와 · 안녕하세요)" }
+    ],
+    [
+      { h: "さ", k: "サ", ko: "사", ro: "sa", ex: "さむい (사무이 · 추워요)" },
+      { h: "し", k: "シ", ko: "시", ro: "shi", ex: "たのしい (타노시이 · 재밌어요)" },
+      { h: "す", k: "ス", ko: "스", ro: "su", ex: "すき (스키 · 좋아해요)" },
+      { h: "せ", k: "セ", ko: "세", ro: "se", ex: "せんせい (센세이 · 선생님)" },
+      { h: "そ", k: "ソ", ko: "소", ro: "so", ex: "そら (소라 · 하늘)" }
+    ],
+    [
+      { h: "た", k: "タ", ko: "타", ro: "ta", ex: "ただいま (타다이마 · 다녀왔어요)" },
+      { h: "ち", k: "チ", ko: "치", ro: "chi", ex: "チーズ (치-즈 · 치즈)" },
+      { h: "つ", k: "ツ", ko: "츠", ro: "tsu", ex: "つき (츠키 · 달)" },
+      { h: "て", k: "テ", ko: "테", ro: "te", ex: "テレビ (테레비 · 텔레비전)" },
+      { h: "と", k: "ト", ko: "토", ro: "to", ex: "ともだち (토모다치 · 친구)" }
+    ],
+    [
+      { h: "な", k: "ナ", ko: "나", ro: "na", ex: "なに (나니 · 무엇)" },
+      { h: "に", k: "ニ", ko: "니", ro: "ni", ex: "にほん (니혼 · 일본)" },
+      { h: "ぬ", k: "ヌ", ko: "누", ro: "nu", ex: "いぬ (이누 · 강아지)" },
+      { h: "ね", k: "ネ", ko: "네", ro: "ne", ex: "ねこ (네코 · 고양이)" },
+      { h: "の", k: "ノ", ko: "노", ro: "no", ex: "ノート (노-토 · 공책)" }
+    ],
+    [
+      { h: "は", k: "ハ", ko: "하", ro: "ha", ex: "はい (하이 · 네!)" },
+      { h: "ひ", k: "ヒ", ko: "히", ro: "hi", ex: "ひこうき (히코-키 · 비행기)" },
+      { h: "ふ", k: "フ", ko: "후", ro: "fu", ex: "ふゆ (후유 · 겨울)" },
+      { h: "へ", k: "ヘ", ko: "헤", ro: "he", ex: "へや (헤야 · 방)" },
+      { h: "ほ", k: "ホ", ko: "호", ro: "ho", ex: "ほし (호시 · 별)" }
+    ],
+    [
+      { h: "ま", k: "マ", ko: "마", ro: "ma", ex: "またあした (마타 아시타 · 내일 또 봐요)" },
+      { h: "み", k: "ミ", ko: "미", ro: "mi", ex: "みず (미즈 · 물)" },
+      { h: "む", k: "ム", ko: "무", ro: "mu", ex: "ハムスター (하무스타- · 햄스터)" },
+      { h: "め", k: "メ", ko: "메", ro: "me", ex: "あめ (아메 · 비)" },
+      { h: "も", k: "モ", ko: "모", ro: "mo", ex: "サーモン (사-몬 · 연어)" }
+    ],
+    [
+      { h: "や", k: "ヤ", ko: "야", ro: "ya", ex: "やま (야마 · 산)" },
+      null,
+      { h: "ゆ", k: "ユ", ko: "유", ro: "yu", ex: "ゆき (유키 · 눈)" },
+      null,
+      { h: "よ", k: "ヨ", ko: "요", ro: "yo", ex: "よる (요루 · 밤)" }
+    ],
+    [
+      { h: "ら", k: "ラ", ko: "라", ro: "ra", ex: "ラーメン (라-멘 · 라멘)" },
+      { h: "り", k: "リ", ko: "리", ro: "ri", ex: "りんご (링고 · 사과)" },
+      { h: "る", k: "ル", ko: "루", ro: "ru", ex: "くるま (쿠루마 · 자동차)" },
+      { h: "れ", k: "レ", ko: "레", ro: "re", ex: "レモン (레몬 · 레몬)" },
+      { h: "ろ", k: "ロ", ko: "로", ro: "ro", ex: "いろ (이로 · 색깔)" }
+    ],
+    [
+      { h: "わ", k: "ワ", ko: "와", ro: "wa", ex: "わたし (와타시 · 나)" },
+      null,
+      null,
+      null,
+      { h: "を", k: "ヲ", ko: "오(을/를)", ro: "wo", ex: "조사로 쓰여요 (~을/를)" }
+    ],
+    [
+      { h: "ん", k: "ン", ko: "응/ㄴ받침", ro: "n", ex: "こんにちは (곤니치와 · 안녕하세요)" },
+      null,
+      null,
+      null,
+      null
+    ]
+  ];
+
+  let kanaMode = sessionStorage.getItem("ddaal_kmode") || "both";
+  let selectedKana = KANA_ROWS[0][0];
+
+  function renderKana() {
+    document.querySelectorAll(".kana-mode-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-kmode") === kanaMode);
+    });
+
+    const d = selectedKana;
+    document.getElementById("kanaDetail").innerHTML = `
+      <div class="kana-detail-glyphs">
+        <span class="kana-detail-h">${d.h}</span>
+        <span class="kana-detail-k">${d.k}</span>
+      </div>
+      <div class="kana-detail-info">
+        <div class="kana-detail-read">${d.ko}<span>${d.ro}</span></div>
+        <div class="kana-detail-ex">${esc(d.ex)}</div>
+      </div>
+      <button class="kana-listen-btn" id="kanaSpeakBtn" type="button" aria-label="발음 듣기">
+        <svg class="glyph" style="width:20px;height:20px" aria-hidden="true"><use href="#glyph-speaker"></use></svg>
+      </button>
+    `;
+    const kanaSpeakBtn = document.getElementById("kanaSpeakBtn");
+    if (kanaSpeakBtn) {
+      kanaSpeakBtn.addEventListener("click", () => playKanaAudio(d.h, kanaSpeakBtn));
+    }
+
+    const grid = document.getElementById("kanaGrid");
+    grid.innerHTML = KANA_ROWS.map((row, rIdx) => `
+      <div class="kana-row">
+        ${row.map((cell, cIdx) => {
+          if (!cell) return `<div class="kana-tile empty"></div>`;
+          const isSel = cell.h === selectedKana.h;
+          let charHtml = "";
+          if (kanaMode === "h") charHtml = `<div class="kana-char">${cell.h}</div>`;
+          else if (kanaMode === "k") charHtml = `<div class="kana-char" style="color:var(--lav-ink)">${cell.k}</div>`;
+          else charHtml = `<div class="kana-char both"><span>${cell.h}</span><span class="k-sub">${cell.k}</span></div>`;
+          return `
+            <button class="kana-tile col-${cIdx} ${isSel ? "selected" : ""}" data-r="${rIdx}" data-c="${cIdx}" type="button">
+              ${charHtml}
+              <div class="kana-ko">${cell.ko}</div>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `).join("");
+
+    grid.querySelectorAll("[data-r]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const r = Number(btn.getAttribute("data-r"));
+        const c = Number(btn.getAttribute("data-c"));
+        selectedKana = KANA_ROWS[r][c];
+        renderKana();
+      });
+    });
+  }
+
+  function render() {
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-filter") === filter);
+    });
+    const isKana = filter === "kana";
+    document.querySelector(".view-switch").classList.toggle("hidden", isKana);
+    document.getElementById("modeDeckBtn").classList.toggle("active", mode === "deck");
+    document.getElementById("modeListBtn").classList.toggle("active", mode === "list");
+    document.getElementById("deckView").classList.toggle("hidden", isKana || mode !== "deck");
+    document.getElementById("listView").classList.toggle("hidden", isKana || mode !== "list");
+    document.getElementById("kanaView").classList.toggle("hidden", !isKana);
+    renderProgress();
+    if (isKana) renderKana();
+    else if (mode === "deck") renderDeck();
+    else renderList();
+  }
+
+  // Events
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      stopAudio();
+      filter = btn.getAttribute("data-filter");
+      sessionStorage.setItem("ddaal_filter", filter);
+      index = 0;
+      flipped = false;
+      orderIds = [];
+      render();
+    });
+  });
+
+  document.querySelectorAll(".kana-mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      kanaMode = btn.getAttribute("data-kmode");
+      sessionStorage.setItem("ddaal_kmode", kanaMode);
+      renderKana();
+    });
+  });
+
+  document.getElementById("modeDeckBtn").addEventListener("click", () => {
+    stopAudio();
+    mode = "deck";
+    sessionStorage.setItem("ddaal_mode", mode);
+    render();
+  });
+
+  document.getElementById("modeListBtn").addEventListener("click", () => {
+    stopAudio();
+    mode = "list";
+    sessionStorage.setItem("ddaal_mode", mode);
+    render();
+  });
+
+  let lastSwipeDir = 0;
+  let stepping = false;
+  function stepDeck(dir) {
+    if (!orderIds.length || orderIds.length < 2 || stepping) return;
+    stepping = true;
+    stopAudio();
+    const shell = document.getElementById("activeSwipeShell");
+    const doSwap = () => {
+      index = (index + dir + orderIds.length) % orderIds.length;
+      flipped = false;
+      lastSwipeDir = dir;
+      stepping = false;
+      renderDeck();
+    };
+    if (shell) {
+      shell.classList.remove("is-dragging");
+      shell.style.transform = "";
+      shell.style.opacity = "";
+      shell.classList.add(dir === 1 ? "slide-out-left" : "slide-out-right");
+      setTimeout(doSwap, 160);
+    } else {
+      doSwap();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (mode !== "deck") return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowLeft") stepDeck(-1);
+    else if (e.key === "ArrowRight") stepDeck(1);
+  });
+
+  document.getElementById("doneBtn").addEventListener("click", () => {
+    if (!orderIds.length) return;
+    const id = orderIds[index];
+    const next = !isDone(id);
+    setDone(id, next);
+    showToast(next ? "참 잘했어요!" : "다시 복습으로 바꿨어요");
+    renderProgress();
+    renderDeck();
+  });
+
+  document.getElementById("shuffleBtn").addEventListener("click", () => {
+    syncOrder();
+    for (let i = orderIds.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [orderIds[i], orderIds[j]] = [orderIds[j], orderIds[i]];
+    }
+    index = 0;
+    flipped = false;
+    showToast("카드를 골고루 섞었어요");
+    renderDeck();
+  });
+
+  // Add Modal
+  const addModal = document.getElementById("addModal");
+  document.getElementById("openAddBtn").addEventListener("click", () => {
+    addModal.classList.add("open");
+    document.getElementById("newQ").focus();
+  });
+  document.getElementById("cancelAddBtn").addEventListener("click", () => {
+    addModal.classList.remove("open");
+  });
+  addModal.addEventListener("click", (e) => {
+    if (e.target === addModal) addModal.classList.remove("open");
+  });
+
+  document.getElementById("saveAddBtn").addEventListener("click", () => {
+    const lang = document.getElementById("newLang").value;
+    const q = document.getElementById("newQ").value.trim();
+    const a = document.getElementById("newA").value.trim();
+    const meaning = document.getElementById("newMeaning").value.trim();
+    const pron = document.getElementById("newPron").value.trim();
+    if (!q || !meaning) {
+      showToast("표현과 뜻을 입력해 주세요");
+      return;
+    }
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    const id = "u_" + Date.now().toString(36);
+    const card = { id, lang, date: `${mm}/${dd}`, q, a, meaning, pron, note: "직접 추가한 카드예요.", createdAt: Date.now() };
+    localStorage.setItem("custom:" + id, JSON.stringify(card));
+    document.getElementById("newQ").value = "";
+    document.getElementById("newA").value = "";
+    document.getElementById("newMeaning").value = "";
+    document.getElementById("newPron").value = "";
+    addModal.classList.remove("open");
+    orderIds.unshift(id);
+    index = 0;
+    flipped = false;
+    showToast("새 카드를 추가했어요");
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
