@@ -3226,15 +3226,36 @@
     renderDeck();
   });
 
+  let isShuffled = false;
+  function updateShuffleBtn() {
+    const sb = document.getElementById("shuffleBtn");
+    if (!sb) return;
+    sb.classList.toggle("active", isShuffled);
+    sb.innerHTML = isShuffled
+      ? `<svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg> 최신순으로`
+      : `<svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg> 섞기`;
+    sb.style.background = isShuffled ? "#1E6F64" : "";
+    sb.style.borderColor = isShuffled ? "#1E6F64" : "";
+    sb.style.color = isShuffled ? "#FFFDF7" : "";
+  }
+
   document.getElementById("shuffleBtn").addEventListener("click", () => {
     syncOrder();
-    for (let i = orderIds.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [orderIds[i], orderIds[j]] = [orderIds[j], orderIds[i]];
+    if (!isShuffled) {
+      for (let i = orderIds.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [orderIds[i], orderIds[j]] = [orderIds[j], orderIds[i]];
+      }
+      isShuffled = true;
+      showToast("카드를 골고루 섞었어요");
+    } else {
+      orderIds = getFiltered().map(c => c.id);
+      isShuffled = false;
+      showToast("최신순으로 돌아왔어요");
     }
     index = 0;
     flipped = false;
-    showToast("카드를 골고루 섞었어요");
+    updateShuffleBtn();
     renderDeck();
   });
 
