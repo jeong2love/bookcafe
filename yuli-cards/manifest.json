@@ -1,11 +1,11 @@
 {
-  "name": "율이의 영어·일어 복습카드",
+  "name": "율이의 전화 회화 복습카드",
   "short_name": "율이 복습카드",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#CFEAFB",
-  "theme_color": "#CFEAFB",
+  "background_color": "#FDF6E2",
+  "theme_color": "#E06287",
   "icons": [
     {
       "src": "icon-192.png?v=2",

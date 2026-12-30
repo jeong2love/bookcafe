@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>율이의 영어·일어 복습카드</title>
-<meta name="theme-color" content="#CFEAFB">
-<link rel="manifest" href="manifest.json?v=2">
+<title>율이의 전화 회화 복습카드</title>
+<meta name="theme-color" content="#E06287">
+<link rel="manifest" href="manifest.json?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="율이 복습카드">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
   /*
     Redesign matching pastel floral Digital Habit Tracker reference:
@@ -1351,6 +1351,489 @@
     font-weight: 400;
   }
 
+
+  /* ===== NORA STUDY-APP LAYOUT OVERRIDE ===== */
+  .botanical-layer { display: none !important; }
+  html, body {
+    background: #E06287 !important;
+  }
+  .app {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 !important;
+    min-height: 100vh;
+    background: #FDF6E2;
+  }
+  .nora-header {
+    background: #E06287;
+    color: #FFFDF7;
+    padding: calc(18px + env(safe-area-inset-top)) 20px 44px;
+    position: relative;
+  }
+  .nora-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .nora-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1C2321;
+    color: #FFFDF7;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 13px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .nora-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 27px;
+    line-height: 1.18;
+    font-weight: 400;
+    color: #FFFDF7;
+  }
+  .nora-sub {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: #FFE9EF;
+    font-weight: 500;
+  }
+  .nora-avatar-wrap {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 3.5px solid #FDF6E2;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #CFEAFB;
+    box-shadow: 0 8px 18px rgba(28, 35, 33, 0.16);
+  }
+  .nora-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .nora-sheet {
+    background: #FDF6E2;
+    border-radius: 30px 30px 0 0;
+    margin-top: -24px;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 2;
+    min-height: calc(100vh - 120px);
+  }
+  .nora-stats-card {
+    background: #FFFDF7;
+    border-radius: 26px;
+    padding: 18px 16px 16px;
+    border: 1.5px solid #E8DCC7;
+    box-shadow: 0 8px 20px rgba(28, 35, 33, 0.05);
+    margin-bottom: 16px;
+  }
+  .nora-chip-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .nora-chip {
+    border-radius: 18px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .nora-chip.en { background: #D4ECE8; color: #124C44; }
+  .nora-chip.jp { background: #FAD6E1; color: #7A1F3C; }
+  .nora-chip.done { background: #FDE7CA; color: #7A4607; }
+  .nora-chip-num {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 24px;
+    line-height: 1.1;
+  }
+  .nora-chip-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 3px;
+    opacity: 0.9;
+  }
+  .nora-prog-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .nora-big-pct {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 42px;
+    line-height: 0.95;
+    color: #1C2321;
+  }
+  .nora-prog-meta {
+    font-size: 12.5px;
+    color: #4F5A56;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .nora-pill-badge {
+    background: #1C2321;
+    color: #FFFDF7;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .nora-bar-track {
+    height: 12px;
+    background: #F4E6D8;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .nora-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #E06287 0%, #F3A94E 55%, #1E6F64 100%);
+    transition: width 0.3s ease;
+  }
+  .nora-wave-deco {
+    margin: 14px -16px -16px;
+    height: 36px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 24px 24px;
+    pointer-events: none;
+  }
+  .nora-wave-deco svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hero-card { display: none !important; }
+  .toolbar {
+    margin: 0 0 14px !important;
+    gap: 10px !important;
+  }
+  .tabs {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .tab {
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    font-family: "Jua", "Pretendard", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    border: 1.5px solid #E8DCC7 !important;
+    background: #FFFDF7 !important;
+    color: #1C2321 !important;
+  }
+  .tab.active {
+    background: #1E6F64 !important;
+    border-color: #1E6F64 !important;
+    color: #FFFDF7 !important;
+  }
+  .view-switch {
+    background: #F4E6D8 !important;
+    border-radius: 999px !important;
+    padding: 3px !important;
+  }
+  .view-btn.active {
+    background: #1C2321 !important;
+    color: #FFFDF7 !important;
+  }
+  .flashcard {
+    border-radius: 26px !important;
+    border: 2px solid #E8DCC7 !important;
+    background: #FFFDF7 !important;
+    overflow: hidden;
+  }
+  /* Calendar view */
+  .cal-card {
+    background: #FFFDF7;
+    border: 1.5px solid #E8DCC7;
+    border-radius: 26px;
+    padding: 18px 14px;
+    box-shadow: 0 8px 20px rgba(28, 35, 33, 0.05);
+    margin-bottom: 14px;
+  }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+  .cal-title {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 20px;
+    color: #1C2321;
+  }
+  .cal-legend {
+    display: flex;
+    gap: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #4F5A56;
+  }
+  .cal-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .dot-en { width: 8px; height: 8px; border-radius: 50%; background: #1E6F64; display: inline-block; }
+  .dot-jp { width: 8px; height: 8px; border-radius: 50%; background: #E06287; display: inline-block; }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-dow {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6B7571;
+    padding-bottom: 4px;
+  }
+  .cal-dow.sun { color: #D14D72; }
+  .cal-dow.sat { color: #1E6F64; }
+  .cal-cell {
+    aspect-ratio: 1 / 1.05;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    background: #FBF4EA;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 14px;
+    color: #1C2321;
+    cursor: pointer;
+    padding: 0;
+  }
+  .cal-cell.empty {
+    background: transparent;
+    cursor: default;
+  }
+  .cal-cell.has-study {
+    background: #FFFFFF;
+    border-color: #E8DCC7;
+  }
+  .cal-cell.today {
+    border-color: #F3A94E;
+    box-shadow: inset 0 0 0 1.5px #F3A94E;
+  }
+  .cal-cell.selected {
+    background: #1E6F64;
+    border-color: #1E6F64;
+    color: #FFFDF7;
+  }
+  .cal-cell.selected .dot-en { background: #FFFDF7; }
+  .cal-cell.selected .dot-jp { background: #F3A94E; }
+  .cal-dots {
+    display: flex;
+    gap: 3px;
+    height: 7px;
+    align-items: center;
+  }
+  .cal-day-detail-title {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 17px;
+    color: #1C2321;
+    margin: 4px 4px 10px;
+  }
+  .cal-empty-msg {
+    background: #FFFDF7;
+    border: 1.5px dashed #E0D3BC;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    color: #6B7571;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+
+  .cal-big-card {
+    background: #FFFDF7;
+    border: 2px solid #E8DCC7;
+    border-radius: 26px;
+    padding: 18px 16px 16px;
+    box-shadow: 0 10px 24px rgba(28, 35, 33, 0.06);
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.18s ease;
+    position: relative;
+  }
+  .cal-big-card:active { transform: scale(0.985); }
+  .cal-big-card.en-card { border-color: #A7D7CE; }
+  .cal-big-card.jp-card { border-color: #F2B5C7; }
+  .cal-big-card.is-done {
+    background: #F4FBF8;
+    border-color: #1E6F64;
+  }
+  .cal-big-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cal-big-hint {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6B7571;
+    background: #F4E6D8;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .cal-big-expr {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1C2321;
+    line-height: 1.3;
+    text-align: center;
+    margin: 4px 0 6px;
+  }
+  .cal-big-pron {
+    text-align: center;
+    display: inline-block;
+    background: #FDE7CA;
+    color: #7A4607;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin: 0 auto 8px;
+  }
+  .cal-big-center { text-align: center; }
+  .cal-big-back {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1.5px dashed #E8DCC7;
+    text-align: center;
+  }
+  .cal-big-meaning {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #1E6F64;
+    margin-bottom: 6px;
+  }
+  .cal-big-note {
+    font-size: 12.5px;
+    color: #5C6561;
+    line-height: 1.45;
+  }
+  .cal-big-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .cal-big-btn {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid #E8DCC7;
+    background: #FFFFFF;
+    color: #1C2321;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .cal-big-btn.done-btn {
+    background: #F4E6D8;
+    border-color: #E8DCC7;
+    color: #1C2321;
+  }
+  .cal-big-btn.done-btn.active {
+    background: #1E6F64;
+    border-color: #1E6F64;
+    color: #FFFDF7;
+  }
+  .cal-cell.all-done {
+    background: #D4ECE8 !important;
+    border-color: #1E6F64 !important;
+    color: #124C44 !important;
+  }
+  .cal-cell.all-done.selected {
+    background: #1E6F64 !important;
+    color: #FFFDF7 !important;
+  }
+
+  /* Prominent big date tag on top of flashcards */
+  .date-tag {
+    font-family: "Jua", "Pretendard", sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    background: #FDE7CA !important;
+    color: #7A4607 !important;
+    border: 1.5px solid #F3A94E !important;
+    letter-spacing: 0.2px;
+  }
+  .lang-badge {
+    font-family: "Jua", "Pretendard", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    padding: 7px 13px !important;
+  }
+  #calView { display: none !important; }
+
+  .alpha-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .alpha-tile {
+    border: 1.5px solid #E8DCC7;
+    background: #FFFDF7;
+    border-radius: 16px;
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(28, 35, 33, 0.04);
+  }
+  .alpha-tile.col-0 { background: #FFFDF7; }
+  .alpha-tile.col-1 { background: #D4ECE8; }
+  .alpha-tile.col-2 { background: #FAD6E1; }
+  .alpha-tile.col-3 { background: #FDE7CA; }
+  .alpha-tile.col-4 { background: #E9F3E4; }
+  .alpha-tile.selected {
+    border: 2.5px solid #1E6F64 !important;
+    background: #1E6F64 !important;
+    color: #FFFDF7 !important;
+  }
+  .alpha-tile.selected .kana-ko,
+  .alpha-tile.selected .alpha-low { color: #FFE8B5 !important; }
+  .alpha-char {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 21px;
+    line-height: 1.1;
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .alpha-low {
+    font-size: 18px;
+    color: #7A1F3C;
+  }
+
 </style>
 </head>
 <body>
@@ -1395,6 +1878,20 @@
   </div>
 
   <main class="app">
+    <header class="nora-header">
+      <div class="nora-top-row">
+        <div>
+          <span class="nora-tag">🍣 EN · JP 복습노트</span>
+          <h1 class="nora-title">율이의 전화 회화 복습카드</h1>
+          <p class="nora-sub">연어초밥이랑 매일 한 마디씩 톡! 눌러서 뒤집어요</p>
+        </div>
+        <div class="nora-avatar-wrap">
+          <img class="nora-avatar" src="icon-192.png?v=2" alt="율이 연어초밥 캐릭터">
+        </div>
+      </div>
+    </header>
+
+    <div class="nora-sheet">
     <header class="hero-card">
       <svg class="hero-sparkle tr" viewBox="0 0 100 100" fill="none" aria-hidden="true">
         <circle cx="72" cy="24" r="24" fill="#FAD6E1" opacity="0.65"/>
@@ -1412,7 +1909,7 @@
           </div>
           <div>
             <div class="hero-title-row">
-              <h1>율이의 영어·일어 복습카드</h1>
+              <h1>율이의 전화 회화 복습카드</h1>
             </div>
             <p class="hero-sub">연어초밥이랑 매일 한 마디씩 톡! 🍣✨ <span class="hero-lang-chip en">EN</span> <span class="hero-lang-chip jp">JP</span></p>
           </div>
@@ -1435,6 +1932,7 @@
         <button class="tab active" data-filter="all" type="button">전체</button>
         <button class="tab" data-filter="en" type="button">영어</button>
         <button class="tab" data-filter="jp" type="button">일본어</button>
+        <button class="tab" data-filter="alpha" type="button">알파벳</button>
         <button class="tab" data-filter="kana" type="button">50음도</button>
         <button class="tab" data-filter="star" type="button">별표</button>
       </div>
@@ -1466,6 +1964,16 @@
       <div id="listGrid" class="list-grid"></div>
     </section>
 
+    <section id="alphaView" class="kana-stage hidden">
+      <div class="kana-switch-row" role="tablist" aria-label="알파벳 종류">
+        <button class="alpha-mode-btn kana-mode-btn active" data-amode="both" type="button">같이 보기</button>
+        <button class="alpha-mode-btn kana-mode-btn" data-amode="u" type="button">대문자</button>
+        <button class="alpha-mode-btn kana-mode-btn" data-amode="l" type="button">소문자</button>
+      </div>
+      <div class="kana-detail" id="alphaDetail"></div>
+      <div class="alpha-grid" id="alphaGrid"></div>
+    </section>
+
     <section id="kanaView" class="kana-stage hidden">
       <div class="kana-switch-row" role="tablist" aria-label="문자 종류">
         <button class="kana-mode-btn active" data-kmode="both" type="button">같이 보기</button>
@@ -1475,6 +1983,55 @@
       <div class="kana-detail" id="kanaDetail"></div>
       <div class="kana-grid" id="kanaGrid"></div>
     </section>
+
+    <section id="calView" class="hidden" aria-label="12월 공부 달력">
+      <div class="cal-card">
+        <div class="cal-head">
+          <div class="cal-title">📅 2026년 12월</div>
+          <div class="cal-legend">
+            <span><i class="dot-en"></i>영어</span>
+            <span><i class="dot-jp"></i>일본어</span>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="cal-day-detail-title" id="calDayTitle">날짜를 눌러 복습할 카드를 보세요</div>
+      <div id="calDayList" class="list-grid"></div>
+    </section>
+
+      <section class="nora-stats-card" aria-label="복습 현황" style="margin-top:20px;margin-bottom:0;">
+        <div class="nora-chip-row">
+          <div class="nora-chip en">
+            <div class="nora-chip-num" id="statEn">21</div>
+            <div class="nora-chip-lbl">영어 카드</div>
+          </div>
+          <div class="nora-chip jp">
+            <div class="nora-chip-num" id="statJp">21</div>
+            <div class="nora-chip-lbl">일본어 카드</div>
+          </div>
+          <div class="nora-chip done">
+            <div class="nora-chip-num" id="statDone">0</div>
+            <div class="nora-chip-lbl">외운 카드</div>
+          </div>
+        </div>
+        <div class="nora-prog-row">
+          <div>
+            <div class="nora-big-pct" id="bigPct">0%</div>
+            <div class="nora-prog-meta">오늘까지 복습 진행률</div>
+          </div>
+          <div class="nora-pill-badge" id="noraProgressPill">0 / 43</div>
+        </div>
+        <div class="nora-bar-track">
+          <div class="nora-bar-fill" id="noraProgressFill" style="width:0%"></div>
+        </div>
+        <div class="nora-wave-deco" aria-hidden="true">
+          <svg viewBox="0 0 400 40" preserveAspectRatio="none">
+            <path d="M0,26 Q90,2 200,24 T400,18 L400,40 L0,40 Z" fill="#F3A94E"/>
+            <path d="M0,32 Q110,10 230,30 T400,24 L400,40 L0,40 Z" fill="#1E6F64"/>
+          </svg>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div class="bottom-bar" style="display:none;">
@@ -1590,6 +2147,14 @@
   let activeBtn = null;
 
   function stopAudio() {
+    if (typeof alphaStopTimer !== "undefined" && alphaStopTimer) {
+      clearTimeout(alphaStopTimer);
+      alphaStopTimer = null;
+    }
+    if (typeof kanaStopTimer !== "undefined" && kanaStopTimer) {
+      clearTimeout(kanaStopTimer);
+      kanaStopTimer = null;
+    }
     if (activeAudio) {
       try {
         activeAudio.pause();
@@ -1675,17 +2240,57 @@
     });
   }
 
-  function playKanaAudio(char, btnEl) {
-    if (activeBtn === btnEl) {
+  const KANA_SPRITE_MAP = {"あ": [0.0, 0.317], "い": [0.832, 1.178], "う": [1.735, 2.076], "え": [2.668, 2.984], "お": [3.585, 3.898], "か": [4.458, 4.851], "き": [5.321, 5.697], "く": [6.252, 6.615], "け": [7.161, 7.522], "こ": [8.074, 8.418], "さ": [8.916, 9.373], "し": [9.807, 10.269], "す": [10.727, 11.188], "せ": [11.644, 12.108], "そ": [12.566, 13.022], "た": [13.563, 13.925], "ち": [14.386, 14.797], "つ": [15.232, 15.667], "て": [16.132, 16.471], "と": [16.964, 17.321], "な": [17.814, 18.208], "に": [18.669, 19.036], "ぬ": [19.49, 19.86], "ね": [20.312, 20.67], "の": [21.129, 21.49], "は": [21.932, 22.348], "ひ": [22.753, 23.142], "ふ": [23.621, 23.972], "へ": [24.427, 24.799], "ほ": [25.187, 25.568], "ま": [26.011, 26.386], "み": [26.807, 27.172], "む": [27.581, 27.943], "め": [28.372, 28.72], "も": [29.139, 29.478], "や": [29.9, 30.276], "ゆ": [30.647, 31.038], "よ": [31.44, 31.791], "ら": [32.204, 32.6], "り": [32.96, 33.343], "る": [33.712, 34.089], "れ": [34.497, 34.847], "ろ": [35.245, 35.583], "わ": [36.001, 36.351], "を": [36.733, 37.045], "ん": [37.483, 37.74]};
+  let kanaSpriteAudio = null;
+  let kanaStopTimer = null;
+
+  function playKanaAudio(text, btnEl) {
+    if (kanaStopTimer) { clearTimeout(kanaStopTimer); kanaStopTimer = null; }
+    if (activeBtn === btnEl && activeAudio) {
       stopAudio();
       return;
     }
     stopAudio();
-    if (btnEl) {
-      btnEl.classList.add("playing");
-      activeBtn = btnEl;
+    const seg = KANA_SPRITE_MAP[text];
+    if (!seg) {
+      speakFallback(text, "ja-JP", btnEl, "50음도 음성을 재생하지 못했어요");
+      return;
     }
-    speakFallback(char, "ja-JP", btnEl, "이 기기에서는 50음도 음성을 지원하지 않아요");
+    if (!kanaSpriteAudio) {
+      kanaSpriteAudio = new Audio("audio/kana-all.mp3");
+      kanaSpriteAudio.preload = "auto";
+    }
+    activeAudio = kanaSpriteAudio;
+    activeBtn = btnEl;
+    if (btnEl) btnEl.classList.add("playing");
+
+    const startPlay = () => {
+      try {
+        kanaSpriteAudio.currentTime = seg[0];
+        const p = kanaSpriteAudio.play();
+        const durMs = Math.max(250, Math.round((seg[1] - seg[0]) * 1000) + 40);
+        kanaStopTimer = setTimeout(() => {
+          try { kanaSpriteAudio.pause(); } catch (e) {}
+          if (activeBtn === btnEl) {
+            btnEl.classList.remove("playing");
+            activeBtn = null;
+            activeAudio = null;
+          }
+        }, durMs);
+        if (p && p.catch) {
+          p.catch(() => speakFallback(text, "ja-JP", btnEl, "50음도 음성을 재생하지 못했어요"));
+        }
+      } catch (e) {
+        speakFallback(text, "ja-JP", btnEl, "50음도 음성을 재생하지 못했어요");
+      }
+    };
+
+    if (kanaSpriteAudio.readyState >= 1) {
+      startPlay();
+    } else {
+      kanaSpriteAudio.addEventListener("loadedmetadata", startPlay, { once: true });
+      kanaSpriteAudio.load();
+    }
   }
 
   function isDone(id) {
@@ -1721,8 +2326,39 @@
     return out;
   }
 
+  function formatFullDate(d) {
+    const raw = String(d || "").trim();
+    if (!raw) return "";
+    const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+    const withDow = (y, m, day) => {
+      const dt = new Date(y, m - 1, day);
+      if (isNaN(dt.getTime())) return `${y}.${String(m).padStart(2,"0")}.${String(day).padStart(2,"0")}`;
+      return `${y}.${String(m).padStart(2,"0")}.${String(day).padStart(2,"0")}(${DOW[dt.getDay()]})`;
+    };
+    const mFull = raw.match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})(.*)$/);
+    if (mFull) {
+      return withDow(Number(mFull[1]), Number(mFull[2]), Number(mFull[3])) + (mFull[4] || "");
+    }
+    const mShort = raw.match(/^(\d{1,2})\/(\d{1,2})(.*)$/);
+    if (mShort) {
+      return withDow(2026, Number(mShort[1]), Number(mShort[2])) + (mShort[3] || "");
+    }
+    return "2026." + raw.replace(/\//g, ".");
+  }
+
+  function cardSortDay(c) {
+    const days = extractDays(c.date);
+    return days.length ? Math.max(...days) : 0;
+  }
+
   function getAllCards() {
-    return [...getCustomCards(), ...SEEDS];
+    const seedsSorted = [...SEEDS].sort((a, b) => {
+      const dd = cardSortDay(b) - cardSortDay(a);
+      if (dd !== 0) return dd;
+      if (a.lang !== b.lang) return a.lang === "en" ? -1 : 1;
+      return String(b.id).localeCompare(String(a.id));
+    });
+    return [...getCustomCards(), ...seedsSorted];
   }
 
   function getFiltered() {
@@ -1754,9 +2390,160 @@
   function renderProgress() {
     const all = getAllCards();
     const doneCount = all.filter(c => isDone(c.id)).length;
-    document.getElementById("progressPill").textContent = `${doneCount} / ${all.length}`;
+    const enCount = all.filter(c => c.lang === "en").length;
+    const jpCount = all.filter(c => c.lang === "jp").length;
     const pct = all.length ? Math.round((doneCount / all.length) * 100) : 0;
-    document.getElementById("progressFill").style.width = pct + "%";
+    const pill = document.getElementById("progressPill");
+    if (pill) pill.textContent = `${doneCount} / ${all.length}`;
+    const fill = document.getElementById("progressFill");
+    if (fill) fill.style.width = pct + "%";
+    const se = document.getElementById("statEn");
+    if (se) se.textContent = enCount;
+    const sj = document.getElementById("statJp");
+    if (sj) sj.textContent = jpCount;
+    const sd = document.getElementById("statDone");
+    if (sd) sd.textContent = doneCount;
+    const bp = document.getElementById("bigPct");
+    if (bp) bp.textContent = pct + "%";
+    const np = document.getElementById("noraProgressPill");
+    if (np) np.textContent = `${doneCount} / ${all.length}`;
+    const nf = document.getElementById("noraProgressFill");
+    if (nf) nf.style.width = pct + "%";
+  }
+
+  let selectedCalDay = null;
+  const calFlippedMap = {};
+  function extractDays(dateStr) {
+    if (!dateStr) return [];
+    const days = [];
+    const m = String(dateStr).match(/12\/(\d{2})(?:[·,]\s*(\d{2}))?/);
+    if (m) {
+      days.push(parseInt(m[1], 10));
+      if (m[2]) days.push(parseInt(m[2], 10));
+    }
+    return days;
+  }
+
+  function renderCalendar() {
+    const grid = document.getElementById("calGrid");
+    const dayTitle = document.getElementById("calDayTitle");
+    const dayList = document.getElementById("calDayList");
+    if (!grid || !dayTitle || !dayList) return;
+
+    const all = getAllCards();
+    const byDay = {};
+    all.forEach(c => {
+      extractDays(c.date).forEach(d => {
+        if (!byDay[d]) byDay[d] = { en: false, jp: false, cards: [] };
+        if (c.lang === "en") byDay[d].en = true;
+        if (c.lang === "jp") byDay[d].jp = true;
+        byDay[d].cards.push(c);
+      });
+    });
+
+    const availableDays = Object.keys(byDay).map(Number).sort((a, b) => b - a);
+    if (!selectedCalDay || !byDay[selectedCalDay]) {
+      selectedCalDay = availableDays.length ? availableDays[0] : 30;
+    }
+
+    const dows = ["일", "월", "화", "수", "목", "금", "토"];
+    let html = dows.map((d, i) => `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join("");
+    // Dec 1, 2026 is Tuesday (index 2)
+    for (let i = 0; i < 2; i++) html += `<div class="cal-cell empty"></div>`;
+    for (let day = 1; day <= 31; day++) {
+      const info = byDay[day];
+      const cls = ["cal-cell"];
+      if (info) {
+        cls.push("has-study");
+        if (info.cards.length && info.cards.every(c => isDone(c.id))) cls.push("all-done");
+      }
+      if (day === 30) cls.push("today");
+      if (day === selectedCalDay) cls.push("selected");
+      const dots = info ? `${info.en ? '<i class="dot-en"></i>' : ''}${info.jp ? '<i class="dot-jp"></i>' : ''}` : '';
+      html += `<button class="${cls.join(" ")}" type="button" data-cal-day="${day}"><span>${day}</span><span class="cal-dots">${dots}</span></button>`;
+    }
+    grid.innerHTML = html;
+
+    grid.querySelectorAll("[data-cal-day]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopAudio();
+        selectedCalDay = parseInt(btn.getAttribute("data-cal-day"), 10);
+        renderCalendar();
+      });
+    });
+
+    const sel = byDay[selectedCalDay];
+    if (!sel || !sel.cards.length) {
+      dayTitle.textContent = `12월 ${selectedCalDay}일 복습 카드`;
+      dayList.innerHTML = `<div class="cal-empty-msg">이날은 저장된 복습 카드가 없어요. 점 있는 날짜를 눌러 보세요!</div>`;
+      return;
+    }
+
+    const doneInDay = sel.cards.filter(c => isDone(c.id)).length;
+    dayTitle.textContent = `12월 ${selectedCalDay}일 영어·일어 (${doneInDay}/${sel.cards.length} 완료)`;
+
+    dayList.innerHTML = sel.cards.map(c => {
+      const langLabel = c.lang === "en" ? "영어" : "일본어";
+      const badgeCls = c.lang === "en" ? "en" : "jp";
+      const cardCls = c.lang === "en" ? "en-card" : "jp-card";
+      const done = isDone(c.id);
+      const isFlipped = !!calFlippedMap[c.id];
+      return `
+        <article class="cal-big-card ${cardCls} ${done ? "is-done" : ""}" data-cal-flip="${c.id}">
+          <div class="cal-big-top">
+            <span class="badge ${badgeCls}">${langLabel}</span>
+            <span class="date-label">${c.date || ""}</span>
+            <span class="cal-big-hint">${isFlipped ? "뜻 보기 중" : "톡 눌러 뜻 보기"}</span>
+          </div>
+          <div class="cal-big-center">
+            <div class="cal-big-expr">${c.q}</div>
+            <div class="cal-big-expr" style="font-size:19px;color:#4F5A56;margin-top:2px;">→ ${c.a}</div>
+            <div class="cal-big-pron">${c.pron || ""}</div>
+          </div>
+          ${isFlipped ? `
+            <div class="cal-big-back">
+              <div class="cal-big-meaning">${c.meaning || ""}</div>
+              ${c.note ? `<div class="cal-big-note">${c.note}</div>` : ""}
+            </div>` : ""}
+          <div class="cal-big-actions">
+            <button class="cal-big-btn" type="button" data-cal-play="${c.id}" aria-label="발음 듣기">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-speaker"></use></svg>
+              듣기
+            </button>
+            <button class="cal-big-btn done-btn ${done ? "active" : ""}" type="button" data-cal-done="${c.id}">
+              ${done ? "완료! ✓" : "알았어요!"}
+            </button>
+          </div>
+        </article>`;
+    }).join("");
+
+    dayList.querySelectorAll("[data-cal-flip]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        const cid = el.getAttribute("data-cal-flip");
+        calFlippedMap[cid] = !calFlippedMap[cid];
+        renderCalendar();
+      });
+    });
+
+    dayList.querySelectorAll("[data-cal-play]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const cid = btn.getAttribute("data-cal-play");
+        const found = sel.cards.find(x => x.id === cid);
+        if (found) playCardAudio(found, btn);
+      });
+    });
+
+    dayList.querySelectorAll("[data-cal-done]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const cid = btn.getAttribute("data-cal-done");
+        setDone(cid, !isDone(cid));
+        renderProgress();
+        renderCalendar();
+      });
+    });
   }
 
   function renderDeck() {
@@ -1807,7 +2594,7 @@
             <div class="card-top">
               <div class="badge-group">
                 <span class="lang-badge ${card.lang}">${langLabel}</span>
-                <span class="date-tag">${esc(card.date)}</span>
+                <span class="date-tag">${esc(formatFullDate(card.date))}</span>
               </div>
               <button class="icon-btn ${star ? "starred" : ""}" data-star-btn="${esc(card.id)}" type="button" aria-label="별표">
                 <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
@@ -1840,7 +2627,7 @@
             <div class="card-top">
               <div class="badge-group">
                 <span class="lang-badge ${card.lang}">${langLabel} 풀이</span>
-                <span class="date-tag">${esc(card.date)}</span>
+                <span class="date-tag">${esc(formatFullDate(card.date))}</span>
               </div>
               <button class="icon-btn ${star ? "starred" : ""}" data-star-btn="${esc(card.id)}" type="button" aria-label="별표">
                 <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
@@ -1985,7 +2772,7 @@
           <div class="list-head">
             <div class="badge-group">
               <span class="lang-badge ${card.lang}">${card.lang === "en" ? "영어" : "일본어"}</span>
-              <span class="date-tag">${esc(card.date)}</span>
+              <span class="date-tag">${esc(formatFullDate(card.date))}</span>
             </div>
             <button class="icon-btn ${star ? "starred" : ""}" style="width:36px;height:36px" data-list-star="${esc(card.id)}" type="button" aria-label="별표">
               <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-star"></use></svg>
@@ -2197,19 +2984,167 @@
     });
   }
 
+
+  const ALPHA_SPRITE_MAP = {"A": [0.0, 0.46], "B": [1.169, 1.613], "C": [2.251, 2.849], "D": [3.662, 4.096], "E": [4.924, 5.375], "F": [6.194, 6.688], "G": [7.36, 7.843], "H": [8.622, 9.156], "I": [9.844, 10.338], "J": [11.11, 11.563], "K": [12.356, 12.806], "L": [13.591, 13.998], "M": [14.818, 15.253], "N": [16.027, 16.479], "O": [17.257, 17.713], "P": [18.481, 18.949], "Q": [19.732, 20.19], "R": [20.965, 21.377], "S": [22.165, 22.644], "T": [23.398, 23.823], "U": [24.629, 25.071], "V": [25.854, 26.31], "W": [27.07, 27.645], "X": [28.415, 28.927], "Y": [29.692, 30.127], "Z": [30.924, 31.2]};
+  const ALPHA_DATA = [
+    { u: "A", l: "a", ko: "에이", ex: "Apple (애플 · 사과)" },
+    { u: "B", l: "b", ko: "비", ex: "Banana (바나나 · 바나나)" },
+    { u: "C", l: "c", ko: "씨", ex: "Cat (캣 · 고양이)" },
+    { u: "D", l: "d", ko: "디", ex: "Dog (독 · 강아지)" },
+    { u: "E", l: "e", ko: "이", ex: "Egg (에그 · 달걀)" },
+    { u: "F", l: "f", ko: "에프", ex: "Fish (피시 · 물고기)" },
+    { u: "G", l: "g", ko: "지", ex: "Green (그린 · 초록색)" },
+    { u: "H", l: "h", ko: "에이치", ex: "Hamster (햄스터 · 햄스터)" },
+    { u: "I", l: "i", ko: "아이", ex: "Ice cream (아이스크림)" },
+    { u: "J", l: "j", ko: "제이", ex: "Juice (주스 · 주스)" },
+    { u: "K", l: "k", ko: "케이", ex: "Key (키 · 열쇠)" },
+    { u: "L", l: "l", ko: "엘", ex: "Lion (라이언 · 사자)" },
+    { u: "M", l: "m", ko: "엠", ex: "Milk (밀크 · 우유)" },
+    { u: "N", l: "n", ko: "엔", ex: "Name (네임 · 이름)" },
+    { u: "O", l: "o", ko: "오", ex: "Orange (오렌지 · 오렌지)" },
+    { u: "P", l: "p", ko: "피", ex: "Play (플레이 · 놀다)" },
+    { u: "Q", l: "q", ko: "큐", ex: "Queen (퀸 · 여왕)" },
+    { u: "R", l: "r", ko: "알", ex: "Rabbit (래빗 · 토끼)" },
+    { u: "S", l: "s", ko: "에스", ex: "Salmon (새먼 · 연어!)" },
+    { u: "T", l: "t", ko: "티", ex: "Thank you (땡큐 · 고마워)" },
+    { u: "U", l: "u", ko: "유", ex: "Umbrella (엄브렐라 · 우산)" },
+    { u: "V", l: "v", ko: "브이", ex: "Violin (바이올린)" },
+    { u: "W", l: "w", ko: "더블유", ex: "Water (워터 · 물)" },
+    { u: "X", l: "x", ko: "엑스", ex: "Xylophone (실로폰)" },
+    { u: "Y", l: "y", ko: "와이", ex: "Yuli (율이!)" },
+    { u: "Z", l: "z", ko: "지", ex: "Zoo (주 · 동물원)" }
+  ];
+  let alphaMode = sessionStorage.getItem("ddaal_amode") || "both";
+  let selectedAlpha = ALPHA_DATA[0];
+  let alphaSpriteAudio = null;
+  let alphaStopTimer = null;
+
+  function playAlphaAudio(letter, btnEl) {
+    if (alphaStopTimer) { clearTimeout(alphaStopTimer); alphaStopTimer = null; }
+    if (activeBtn === btnEl && activeAudio) {
+      stopAudio();
+      return;
+    }
+    stopAudio();
+    const seg = ALPHA_SPRITE_MAP[letter];
+    if (!seg) {
+      speakFallback(letter, "en-US", btnEl, "알파벳 음성을 재생하지 못했어요");
+      return;
+    }
+    if (!alphaSpriteAudio) {
+      alphaSpriteAudio = new Audio("audio/alpha-all.mp3");
+      alphaSpriteAudio.preload = "auto";
+    }
+    activeAudio = alphaSpriteAudio;
+    activeBtn = btnEl;
+    if (btnEl) btnEl.classList.add("playing");
+
+    const startPlay = () => {
+      try {
+        alphaSpriteAudio.currentTime = seg[0];
+        const p = alphaSpriteAudio.play();
+        const durMs = Math.max(280, Math.round((seg[1] - seg[0]) * 1000) + 40);
+        alphaStopTimer = setTimeout(() => {
+          try { alphaSpriteAudio.pause(); } catch (e) {}
+          if (activeBtn === btnEl) {
+            btnEl.classList.remove("playing");
+            activeBtn = null;
+            activeAudio = null;
+          }
+        }, durMs);
+        if (p && p.catch) {
+          p.catch(() => speakFallback(letter, "en-US", btnEl, "알파벳 음성을 재생하지 못했어요"));
+        }
+      } catch (e) {
+        speakFallback(letter, "en-US", btnEl, "알파벳 음성을 재생하지 못했어요");
+      }
+    };
+
+    if (alphaSpriteAudio.readyState >= 1) {
+      startPlay();
+    } else {
+      alphaSpriteAudio.addEventListener("loadedmetadata", startPlay, { once: true });
+      alphaSpriteAudio.load();
+    }
+  }
+
+  function renderAlpha() {
+    document.querySelectorAll(".alpha-mode-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-amode") === alphaMode);
+      if (!btn.dataset.abound) {
+        btn.dataset.abound = "1";
+        btn.addEventListener("click", () => {
+          alphaMode = btn.getAttribute("data-amode");
+          sessionStorage.setItem("ddaal_amode", alphaMode);
+          renderAlpha();
+        });
+      }
+    });
+    const d = selectedAlpha;
+    const glyphHtml = alphaMode === "u"
+      ? `<span class="kana-detail-h">${d.u}</span>`
+      : alphaMode === "l"
+      ? `<span class="kana-detail-k" style="font-size:38px;">${d.l}</span>`
+      : `<span class="kana-detail-h">${d.u}</span><span class="kana-detail-k">${d.l}</span>`;
+    const readSub = alphaMode === "u" ? d.u : alphaMode === "l" ? d.l : `${d.u}${d.l}`;
+    document.getElementById("alphaDetail").innerHTML = `
+      <div class="kana-detail-glyphs">
+        ${glyphHtml}
+      </div>
+      <div class="kana-detail-info">
+        <div class="kana-detail-read">${d.ko}<span>${readSub}</span></div>
+        <div class="kana-detail-ex">${esc(d.ex)}</div>
+      </div>
+      <button class="kana-listen-btn" id="alphaSpeakBtn" type="button" aria-label="발음 듣기">
+        <svg class="glyph" style="width:20px;height:20px" aria-hidden="true"><use href="#glyph-speaker"></use></svg>
+      </button>
+    `;
+    const alphaSpeakBtn = document.getElementById("alphaSpeakBtn");
+    if (alphaSpeakBtn) {
+      alphaSpeakBtn.addEventListener("click", () => playAlphaAudio(d.u, alphaSpeakBtn));
+    }
+    const grid = document.getElementById("alphaGrid");
+    grid.innerHTML = ALPHA_DATA.map((cell, idx) => {
+      const isSel = cell.u === selectedAlpha.u;
+      let charHtml = "";
+      if (alphaMode === "u") charHtml = `<div class="alpha-char">${cell.u}</div>`;
+      else if (alphaMode === "l") charHtml = `<div class="alpha-char alpha-low">${cell.l}</div>`;
+      else charHtml = `<div class="alpha-char"><span>${cell.u}</span><span class="alpha-low">${cell.l}</span></div>`;
+      return `
+        <button class="alpha-tile col-${idx % 5} ${isSel ? "selected" : ""}" data-ai="${idx}" type="button">
+          ${charHtml}
+          <div class="kana-ko">${cell.ko}</div>
+        </button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-ai]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedAlpha = ALPHA_DATA[Number(btn.getAttribute("data-ai"))];
+        renderAlpha();
+      });
+    });
+  }
+
   function render() {
     document.querySelectorAll(".tab").forEach(btn => {
       btn.classList.toggle("active", btn.getAttribute("data-filter") === filter);
     });
+    if (filter === "cal") filter = "all";
     const isKana = filter === "kana";
-    document.querySelector(".view-switch").classList.toggle("hidden", isKana);
+    const isAlpha = filter === "alpha";
+    const isCal = false;
+    document.querySelector(".view-switch").classList.toggle("hidden", isKana || isAlpha || isCal);
     document.getElementById("modeDeckBtn").classList.toggle("active", mode === "deck");
     document.getElementById("modeListBtn").classList.toggle("active", mode === "list");
-    document.getElementById("deckView").classList.toggle("hidden", isKana || mode !== "deck");
-    document.getElementById("listView").classList.toggle("hidden", isKana || mode !== "list");
+    document.getElementById("deckView").classList.toggle("hidden", isKana || isAlpha || isCal || mode !== "deck");
+    document.getElementById("listView").classList.toggle("hidden", isKana || isAlpha || isCal || mode !== "list");
     document.getElementById("kanaView").classList.toggle("hidden", !isKana);
+    document.getElementById("alphaView").classList.toggle("hidden", !isAlpha);
+    document.getElementById("calView").classList.toggle("hidden", !isCal);
     renderProgress();
     if (isKana) renderKana();
+    else if (isAlpha) renderAlpha();
+    else if (isCal) renderCalendar();
     else if (mode === "deck") renderDeck();
     else renderList();
   }
