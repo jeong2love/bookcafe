@@ -14,7 +14,7 @@
 <style>
   /*
     Redesign matching pastel floral Digital Habit Tracker reference:
-    - Soft blush pink (#F7E2E6), sage mint (#FFF1CC), gentle lavender (#E4DFF4), warm olive-cream (#EBF0D9)
+    - Soft blush pink (#F7E2E6), sage mint (#D4ECE8), gentle lavender (#E4DFF4), warm olive-cream (#EBF0D9)
     - Airy white rounded surfaces with ultra-soft shadows & delicate hairline borders
     - Translucent rose/peony & lavender botanical SVG accents
     - Blush-arch daily progress summary echoing the reference "Daily progress" screen
@@ -22,79 +22,79 @@
     - Gentle plum-charcoal dark mode preserving the soft floral identity
   */
   :root {
-    --bg-a: #FBF4EA;
-    --bg-b: #FBF4EA;
-    --bg-c: #FBF4EA;
-    --surface: #FFFFFF;
-    --surface-soft: #F7EFE3;
-    --ink: #1E1B1A;
-    --ink-sub: #5E554E;
-    --line: #E6DDD1;
+    --bg-a: #FDF6E2;
+    --bg-b: #FDF6E2;
+    --bg-c: #FCEEEB;
+    --surface: #FFFDF7;
+    --surface-soft: #F9EAD8;
+    --ink: #1C2321;
+    --ink-sub: #4F5A56;
+    --line: #E8DCC7;
 
-    --blush: #FAD6EC;
-    --blush-deep: #E6A3CE;
-    --blush-ink: #63244D;
+    --blush: #FAD6E1;
+    --blush-deep: #E06287;
+    --blush-ink: #7A1F3C;
 
-    --mint: #DDF3E5;
-    --mint-deep: #82C49B;
-    --mint-ink: #1E5434;
+    --mint: #D4ECE8;
+    --mint-deep: #1E6F64;
+    --mint-ink: #124C44;
 
-    --lav: #DFE9FC;
-    --lav-deep: #7BA7EA;
-    --lav-ink: #1E3E73;
+    --lav: #FDE7CA;
+    --lav-deep: #F3A94E;
+    --lav-ink: #7A4607;
 
-    --olive: #FFF1CC;
-    --olive-deep: #F8C455;
-    --olive-ink: #664804;
+    --olive: #DDF0EC;
+    --olive-deep: #2B8275;
+    --olive-ink: #124C44;
 
-    --star-bg: #FFF1CC;
-    --star-border: #F8C455;
-    --star-ink: #664804;
+    --star-bg: #FFF0CC;
+    --star-border: #F3A94E;
+    --star-ink: #7A4607;
 
-    --accent: #F47B5E;
-    --accent-soft: #FFE7DF;
-    --accent-border: #F4A58F;
+    --accent: #E06287;
+    --accent-soft: #FCE5EC;
+    --accent-border: #EE9DB4;
 
-    --shadow-soft: 0 8px 20px rgba(30, 27, 26, 0.06);
-    --shadow-card: 0 10px 24px rgba(30, 27, 26, 0.08);
+    --shadow-soft: 0 8px 20px rgba(28, 35, 33, 0.06);
+    --shadow-card: 0 12px 26px rgba(30, 111, 100, 0.10);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg-a: #181615;
-      --bg-b: #181615;
-      --bg-c: #181615;
-      --surface: #24211F;
-      --surface-soft: #2D2926;
-      --ink: #FBF4EA;
-      --ink-sub: #C4BAB0;
-      --line: #3E3935;
+      --bg-a: #12211F;
+      --bg-b: #12211F;
+      --bg-c: #192624;
+      --surface: #1B302C;
+      --surface-soft: #233C38;
+      --ink: #FDF6E2;
+      --ink-sub: #BDD1CB;
+      --line: #314E49;
 
-      --blush: #422638;
-      --blush-deep: #E6A3CE;
-      --blush-ink: #FAD6EC;
+      --blush: #4A2130;
+      --blush-deep: #E06287;
+      --blush-ink: #FFD5E2;
 
-      --mint: #1D3828;
-      --mint-deep: #82C49B;
-      --mint-ink: #DDF3E5;
+      --mint: #16403A;
+      --mint-deep: #48A899;
+      --mint-ink: #CEF2EC;
 
-      --lav: #1C2B47;
-      --lav-deep: #7BA7EA;
-      --lav-ink: #DFE9FC;
+      --lav: #463016;
+      --lav-deep: #F3A94E;
+      --lav-ink: #FFE4B8;
 
-      --olive: #3F3214;
-      --olive-deep: #F8C455;
-      --olive-ink: #FFF1CC;
+      --olive: #1B423C;
+      --olive-deep: #48A899;
+      --olive-ink: #CEF2EC;
 
-      --star-bg: #3F3214;
-      --star-border: #F8C455;
-      --star-ink: #FFF1CC;
+      --star-bg: #463016;
+      --star-border: #F3A94E;
+      --star-ink: #FFE4B8;
 
-      --accent: #F47B5E;
-      --accent-soft: #42251E;
-      --accent-border: #A85540;
+      --accent: #E06287;
+      --accent-soft: #4A2130;
+      --accent-border: #A84463;
 
-      --shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.28);
+      --shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.30);
       --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
     }
   }
@@ -1317,26 +1317,38 @@
   }
 
   /* Salmon sushi kid-friendly overrides */
-  
   html, body {
     background: var(--bg-a) !important;
   }
+  .hero {
+    background: #FFFDF7 !important;
+    border: 2px solid #E8DCC7 !important;
+    box-shadow: var(--shadow-soft);
+  }
   .hero-icon-wrap {
-    background: #F47B5E !important;
-    border: 2px solid #1E1B1A !important;
-    box-shadow: none !important;
+    background: #E06287 !important;
+    border: 2.5px solid #FDF6E2 !important;
+    box-shadow: 0 6px 14px rgba(224, 98, 135, 0.25) !important;
   }
   .progress-bar-fill, .progress-fill {
-    background: #F47B5E !important;
+    background: linear-gradient(90deg, #E06287 0%, #F3A94E 55%, #1E6F64 100%) !important;
   }
-  .card, .flashcard, .hero {
+  .card, .flashcard {
     border: 1.5px solid var(--line);
     box-shadow: var(--shadow-soft);
   }
   .pill.active {
-    background: #F47B5E !important;
-    border-color: #F47B5E !important;
+    background: #1E6F64 !important;
+    border-color: #1E6F64 !important;
     color: #FFFFFF !important;
+  }
+  h1, .hero-title-row h1 {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-weight: 400 !important;
+  }
+  .pill, .mode-btn, .badge, .progress-label, .progress-count {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-weight: 400;
   }
 
 </style>
@@ -1363,8 +1375,8 @@
   <div class="botanical-layer" aria-hidden="true">
     <svg class="botanical-top" viewBox="0 0 200 200" fill="none">
       <path d="M175 18 C155 48, 140 65, 118 98" stroke="#B79FA9" stroke-width="1.4"/>
-      <path d="M148 56 C125 46, 108 58, 106 76 C124 79, 142 71, 148 56 Z" fill="#FFF1CC" stroke="#8FB5A7" stroke-width="1"/>
-      <path d="M122 86 C144 96, 152 114, 138 128 C122 119, 116 102, 122 86 Z" fill="#FFF1CC" stroke="#8FB5A7" stroke-width="1"/>
+      <path d="M148 56 C125 46, 108 58, 106 76 C124 79, 142 71, 148 56 Z" fill="#D4ECE8" stroke="#8FB5A7" stroke-width="1"/>
+      <path d="M122 86 C144 96, 152 114, 138 128 C122 119, 116 102, 122 86 Z" fill="#D4ECE8" stroke="#8FB5A7" stroke-width="1"/>
       <circle cx="116" cy="98" r="24" fill="#F8DCE2" fill-opacity="0.85"/>
       <path d="M116 74 C130 78, 138 92, 132 108 C124 120, 108 124, 96 114 C88 102, 92 84, 116 74 Z" stroke="#D18E9D" stroke-width="1.2" fill="#FDECEF" fill-opacity="0.7"/>
       <path d="M108 90 C118 88, 124 96, 120 105 C112 110, 104 104, 108 90 Z" stroke="#C97E90" stroke-width="1.1" fill="none"/>
@@ -1378,20 +1390,20 @@
       <ellipse cx="78" cy="104" rx="6" ry="10" transform="rotate(28 78 104)" fill="#BFB2E3"/>
       <ellipse cx="58" cy="116" rx="6" ry="11" transform="rotate(-24 58 116)" fill="#C9BEE8"/>
       <ellipse cx="70" cy="130" rx="6" ry="10" transform="rotate(24 70 130)" fill="#B2A2DA"/>
-      <path d="M48 164 C24 152, 18 134, 24 118 C40 132, 46 148, 48 164 Z" fill="#FFF1CC" stroke="#8FB5A7" stroke-width="1"/>
+      <path d="M48 164 C24 152, 18 134, 24 118 C40 132, 46 148, 48 164 Z" fill="#D4ECE8" stroke="#8FB5A7" stroke-width="1"/>
     </svg>
   </div>
 
   <main class="app">
     <header class="hero-card">
       <svg class="hero-sparkle tr" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <circle cx="72" cy="24" r="24" fill="#FAD6EC" opacity="0.65"/>
-        <circle cx="48" cy="14" r="14" fill="#DFE9FC" opacity="0.7"/>
+        <circle cx="72" cy="24" r="24" fill="#FAD6E1" opacity="0.65"/>
+        <circle cx="48" cy="14" r="14" fill="#FDE7CA" opacity="0.7"/>
         <path d="M74 20l2.2 6.8L83 29l-6.8 2.2L74 38l-2.2-6.8L65 29l6.8-2.2L74 20z" fill="#EABAC4"/>
         <path d="M46 14l1.4 4.1 4.1 1.4-4.1 1.4L46 25l-1.4-4.1-4.1-1.4 4.1-1.4L46 14z" fill="#BCB0E0"/>
       </svg>
       <svg class="hero-sparkle bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-        <circle cx="20" cy="60" r="26" fill="#FFF1CC" opacity="0.7"/>
+        <circle cx="20" cy="60" r="26" fill="#D4ECE8" opacity="0.7"/>
       </svg>
       <div class="hero-top">
         <div class="hero-left">
